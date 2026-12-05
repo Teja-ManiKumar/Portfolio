@@ -2,19 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Teja ManiKumar | Apps, Games & Engineering Projects</title>
-  
-  <!-- SEO Meta Tags -->
-  <meta name="description" content="Teja ManiKumar publishes Android apps and games and builds terminal tools and engineering simulation software. Explore the real releases, source and interactive experiments.">
-  <meta name="keywords" content="Teja ManiKumar, Android developer, Flutter, mobile games, MEG, Aerodynamics Lab, simulation software">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060912">
+  <title>Teja ManiKumar | Developer Portfolio</title>
   <meta name="author" content="Teja ManiKumar">
-
-  <!-- Premium Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+  <meta name="description" content="Software by Teja ManiKumar, an independent developer in Visakhapatnam. Explore MEG, Aerodynamics Lab, and five Android apps and games on Google Play.">
+  <link rel="preload" as="font" href="media/fonts/outfit.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="media/fonts/inter.woff2" type="font/woff2" crossorigin>
   <style>
     /* ----------------------------------------------------
        Premium Space-Theme Variables & Cosmic CSS Variables
@@ -917,271 +911,353 @@
       }
     }
   </style>
-<style>
-/* The entire original theme stylesheet above remains byte-for-byte unchanged.
-   All new components borrow the SAME neon-cyan, cosmic-violet, stellar-gold,
-   nebula-pink, borders, and translucent panels from the original. */
-.project-search-wrap{text-align:center;margin:-1.4rem auto 2.8rem;max-width:440px}
-.project-search-wrap label{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;color:var(--accent-purple);margin-bottom:.6rem}
-#project-search{width:100%;background:var(--card-bg);border:1px solid var(--card-hover-border);color:var(--text-main);font:inherit;border-radius:40px;padding:.9rem 1.3rem;outline-offset:3px}
-#project-search:focus{outline:2px solid var(--accent-neon)}
-.project-count{margin-top:.7rem;font-size:.79rem;color:var(--text-muted)}
-.project-visual{height:147px;display:grid;place-items:center;position:relative;overflow:hidden;isolation:isolate;margin-bottom:1.5rem;border:1px solid var(--card-border);border-radius:17px;background:radial-gradient(circle at 50% 50%,rgba(0,242,255,.05),transparent 63%),rgba(3,4,10,.47)}
-.project-visual:after{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.4) .7px,transparent .7px);background-size:24px 24px;opacity:.11;pointer-events:none}
-.visual-orbit{position:absolute;width:175px;height:175px;border:1px solid var(--visual-accent);opacity:.27;border-radius:50%;transform:rotate(-28deg) scaleY(.6)}
-.visual-orbit-two{width:110px;height:110px;transform:rotate(30deg) scaleY(.75)}
-.visual-glyph{position:relative;z-index:1;color:var(--visual-accent);font:800 3.1rem 'Outfit',sans-serif;text-shadow:0 0 20px var(--visual-accent);letter-spacing:.06em}
-.project-visual small{position:absolute;bottom:10px;left:12px;letter-spacing:2px;font-weight:700;font-size:.58rem;color:var(--text-muted)}
-.project-card .project-desc{margin-bottom:1.4rem}
-.project-link-group{gap:.7rem;flex-wrap:wrap}
-.details-trigger{cursor:pointer;background:transparent;border:0;padding:0;font-family:inherit}
-.project-secondary{font-size:.82rem;color:var(--accent-purple);font-weight:700;text-decoration:none;display:inline-block;margin-top:1rem}
-.project-secondary:hover{color:var(--accent-neon);text-decoration:underline}
-.project-card[hidden]{display:none!important}
-.project-note{text-align:center;color:var(--text-muted);font-size:.86rem;margin:-85px auto 105px;max-width:850px}
-.project-dialog{width:min(580px,calc(100vw - 2rem));max-height:85vh;overflow:auto;background:#060814;color:var(--text-main);border:1px solid var(--accent-neon);border-radius:24px;padding:2.4rem;box-shadow:0 15px 70px rgba(0,0,0,.85),0 0 25px rgba(0,242,255,.12)}
-.project-dialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(8px)}
-.dialog-top{display:flex;align-items:center;justify-content:space-between;gap:1rem}.dialog-close{width:38px;height:38px;border-radius:50%;background:rgba(0,242,255,.05);border:1px solid var(--card-hover-border);color:var(--accent-neon);cursor:pointer}
-.project-dialog h2{margin:1.5rem 0 1rem;font-size:2rem}.project-dialog p{color:var(--text-muted);margin-bottom:1.2rem}.dialog-action{margin-top:1rem}
-.tap-game{display:flex;flex-direction:column;gap:.75rem;width:min(100%,380px)}
-.tap-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;text-align:center}
-.tap-metrics>div{padding:.55rem;background:rgba(0,242,255,.04);border:1px solid var(--card-border);border-radius:12px}
-.tap-metrics b{display:block;color:var(--accent-neon);font:800 1.5rem 'Outfit',sans-serif}.tap-metrics small{font-size:.59rem;letter-spacing:.5px;color:var(--text-muted)}
-#tap-target{height:68px;border:1px solid var(--accent-purple);background:rgba(189,147,249,.08);border-radius:16px;color:var(--text-main);font:700 1rem 'Outfit',sans-serif;cursor:pointer;touch-action:manipulation}
-#tap-target:disabled{opacity:.45;cursor:default}#tap-target:not(:disabled):active{background:rgba(0,242,255,.17)}#tap-start{border-radius:18px}
-.tap-feedback{color:var(--text-muted);font-size:.78rem;text-align:center}.contact-small{font-size:.8rem!important;margin:2rem auto 0!important}
-.mobile-nav-toggle{display:none;background:rgba(0,242,255,.05);border:1px solid var(--card-hover-border);border-radius:18px;color:var(--accent-neon);font:700 .85rem 'Inter',sans-serif;padding:.6rem .9rem;cursor:pointer}
-@media(max-width:600px){.mobile-nav-toggle{display:block}.nav-links.mobile-open{display:flex;flex-direction:column;align-items:flex-start;position:absolute;top:65px;left:1rem;right:1rem;gap:1.1rem;padding:1.35rem;background:rgba(3,4,10,.97);border:1px solid var(--card-hover-border);border-radius:16px}.project-card{padding:1.6rem}.logo{font-size:1.1rem}.tap-game{width:100%}}
-@media(prefers-reduced-motion:reduce){.project-card:hover{transform:none}}
-</style>
+  <link rel="stylesheet" href="styles/portfolio.css">
 </head>
-<body>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+  <div class="bg-glow-nebula-blue" aria-hidden="true"></div>
+  <div class="bg-glow-nebula-purple" aria-hidden="true"></div>
 
-  <!-- Twinkling Star Field Engine -->
-  <canvas id="particles-canvas"></canvas>
-
-  <!-- Nebulae Blobs -->
-  <div class="bg-glow-nebula-blue"></div>
-  <div class="bg-glow-nebula-purple"></div>
-
-  <!-- Telemetry Navigation -->
   <header>
-    <div class="container nav-bar">
-      <a href="#" class="logo">Teja ManiKumar<span>//</span></a>
+    <nav class="container nav-bar" aria-label="Main navigation">
+      <a class="wordmark" href="#top"><span class="orbit-mark" aria-hidden="true"></span>Teja ManiKumar</a>
+      <button class="mobile-nav-toggle" type="button" id="mobile-nav-toggle" aria-controls="main-navigation" aria-expanded="false" hidden>Menu</button>
       <ul class="nav-links" id="main-navigation">
-        <li><a href="#about">Telemetry</a></li>
-        <li><a href="#highlights">Matrix</a></li>
-        <li><a href="#projects">Constellations</a></li>
-        <li><a href="#contact">Coordinates</a></li>
-        <li><a href="resume.txt" target="_blank" style="color: var(--accent-neon);">Plain CV (TXT)</a></li>
+        <li><a href="#terminal">Terminal</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#highlights">About</a></li>
+        <li><a href="#soundtrack">Soundtrack</a></li>
+        <li><a class="nav-github" href="https://github.com/Teja-ManiKumar" target="_blank" rel="noopener noreferrer">GitHub</a></li>
       </ul>
-      <button class="mobile-nav-toggle" type="button" id="mobile-nav-toggle" aria-controls="main-navigation" aria-expanded="false">Menu ☰</button>
-    </div>
+    </nav>
   </header>
 
-  <!-- Hero Space Station -->
-  <main class="container">
-    <section class="hero-section" id="about">
+  <main class="container" id="main">
+    <section class="hero-section" id="about" aria-labelledby="hero-name">
       <div class="hero-text">
-        <div class="hero-subtitle">
-          <span class="telemetry-node"></span>
-          <span>ORBITAL SECTOR // FRONT-END & MOBILE SYSTEMS</span>
-        </div>
-        <h1>Teja ManiKumar. Building the Digital Cosmos.</h1>
-        <p class="hero-desc">I publish Android apps and games, build local-first software and native terminal tooling, and explore engineering simulation. Visit the real releases, source repositories, and working examples below.</p>
+        <p class="location"><span class="locator" aria-hidden="true"></span>Visakhapatnam, India</p>
+        <h1 id="hero-name">Teja <em>ManiKumar</em></h1>
+        <p class="hero-desc">I build MEG, a coding agent for the terminal, and Aerodynamics Lab, a workbench for testing aircraft designs. I publish Android apps and games as GodDolphin.</p>
         <div class="hero-buttons">
-          <a href="#projects" class="btn btn-primary" id="btn-view-projects">Scan Constellations</a>
-          <a href="resume.txt" target="_blank" class="btn btn-secondary" id="btn-download-resume">
-            <svg style="margin-right: 8px;" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-            plain CV (TXT)
-          </a>
+          <a href="#projects" class="btn btn-primary" id="btn-view-projects">Explore projects <span aria-hidden="true">↓</span></a>
+          <a href="#terminal" class="text-link">Try the terminal <span aria-hidden="true">↓</span></a>
         </div>
+        <dl class="stats-bar" aria-label="Portfolio at a glance">
+          <div><dt>Android releases</dt><dd>5</dd></div>
+          <div><dt>Featured repositories</dt><dd>8</dd></div>
+        </dl>
       </div>
-            <div class="hero-graphic-card">
+      <figure class="solar-view" aria-label="Animated solar system">
+        <div class="hero-graphic-card">
         <canvas id="hero-cosmos"></canvas>
       </div>
+        <figcaption><span>Solar system</span><span>Canvas study</span></figcaption>
+      </figure>
     </section>
 
-    <!-- Telemetry Stats -->
-    <section class="stats-bar" aria-label="Project overview"><div class="stat-item"><div class="stat-num">05</div><div class="stat-label">Google Play Releases</div></div><div class="stat-item"><div class="stat-num">13</div><div class="stat-label">Featured Projects</div></div><div class="stat-item"><div class="stat-num">02</div><div class="stat-label">GitHub Accounts</div></div><div class="stat-item"><div class="stat-num">03</div><div class="stat-label">Engineering Labs &amp; Tools</div></div></section>
-
-    <!-- Personal Matrix Highlights (National Boxer & Analytical Logic) -->
-    <section id="highlights" class="highlight-grid">
-      
-      <div class="highlight-card">
-        <span class="highlight-badge">STRENGTH & FOCUS</span>
-        <h3>National-Level Boxer</h3>
-        <p>
-          Competed at the national level in boxing. This competitive athlete background brings intense focus, absolute self-discipline, swift reaction times, and high-energy drive directly into the software engineering process.
-        </p>
+    <section id="terminal" class="terminal" aria-labelledby="terminal-heading" hidden>
+      <div class="terminal-bar">
+        <h2 id="terminal-heading"><span class="prompt-mark" aria-hidden="true">›_</span> Project terminal</h2>
+        <div class="project-switch" role="group" aria-label="Featured project">
+          <button type="button" data-feature="aero" aria-pressed="true">Aerodynamics Lab</button>
+          <button type="button" data-feature="meg" aria-pressed="false">MEG</button>
+          <button type="button" data-feature="notes" aria-pressed="false">Snap Notes</button>
+        </div>
       </div>
-
-      <div class="highlight-card">
-        <span class="highlight-badge neon">COGNITIVE SYSTEMS</span>
-        <h3>Analytical & Spatial Logic</h3>
-        <p>
-          Expert Sudoku solver and logic puzzle enthusiast. Possesses high-level spatial reasoning and cognitive pattern recognition capabilities, allowing rapid comprehension of complex algorithmic models and database layouts.
-        </p>
+      <div class="terminal-body">
+        <div class="instrument" data-model="aero">
+          <div class="instrument-heading"><span id="model-label">Glider study</span><span id="model-angle" aria-hidden="true"></span></div>
+          <div class="model-stage" tabindex="0" role="group" aria-labelledby="model-label" aria-describedby="model-help">
+            <pre class="model-art" aria-hidden="true"></pre>
+          </div>
+          <div class="instrument-foot">
+            <span id="model-help">Drag or use ← → to rotate</span>
+            <button type="button" id="model-motion">Pause rotation</button>
+          </div>
+        </div>
+        <div class="terminal-project" aria-live="polite" aria-atomic="true">
+          <p class="project-category" id="feature-kind"></p>
+          <h3 id="feature-title"></h3>
+          <p id="feature-desc"></p>
+          <p class="project-stack" id="feature-stack"></p>
+          <a id="feature-source" class="text-link" target="_blank" rel="noopener noreferrer"></a>
+        </div>
       </div>
-
+      <form class="command-line" id="command-line">
+        <label for="terminal-command"><span aria-hidden="true">teja ~ $</span><span class="sr-only">Portfolio command</span></label>
+        <input id="terminal-command" name="command" placeholder="Try help" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100">
+        <button type="submit" aria-label="Run command">Run <span aria-hidden="true">↵</span></button>
+      </form>
+      <p id="command-result" role="status" hidden></p>
     </section>
 
-    <!-- Astral Academy (Education Timeline) -->
-    <section class="education-section">
-      <div class="section-title-wrap">
-        <h2 class="section-title">Astral Academy</h2>
-        <p class="section-desc">Formal education coordinates detailing degree tracking, intermediate, and secondary schooling.</p>
+    <section class="index-section" id="projects" aria-labelledby="index-title">
+      <div class="section-head">
+        <h2 id="index-title">Project index<span aria-hidden="true">.</span></h2>
+        <p>Apps, games, and tools I’ve built.</p>
       </div>
-      <div class="education-grid">
-        
-        <div class="edu-card">
-          <div class="edu-year">Undergraduate Studies</div>
-          <h4 class="edu-title">Bachelor's Degree (Undergrad)</h4>
-          <p class="edu-sub">Sri Balaji Degree College</p>
+      <div class="index-tools" hidden>
+        <div class="filters-container" role="group" aria-label="Project categories">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="apps" aria-pressed="false">Apps</button>
+          <button type="button" class="filter-btn" data-filter="games" aria-pressed="false">Games</button>
+          <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">Systems &amp; labs</button>
+          <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
         </div>
-
-        <div class="edu-card">
-          <div class="edu-year">Completed: 2023</div>
-          <h4 class="edu-title">Intermediate Education</h4>
-          <p class="edu-sub">Alwardhas College</p>
-        </div>
-
-        <div class="edu-card">
-          <div class="edu-year">Completed: 2020</div>
-          <h4 class="edu-title">Secondary Schooling</h4>
-          <p class="edu-sub">Victory Public School</p>
-        </div>
-
+        <label class="search-control" for="project-search"><span aria-hidden="true" class="search-mark"></span><span class="sr-only">Search projects</span><input id="project-search" type="search" placeholder="Search projects" autocomplete="off"></label>
       </div>
+      <p class="project-count" id="project-count" role="status">13 projects</p>
+      <div class="projects-grid">
+        <article class="project-card" id="project-aero" data-category="systems" data-keywords="aerospace CAD CFD aircraft glider drone aerodynamics">
+          <div class="project-overview">
+            <p class="project-category">Flight simulation</p>
+            <h3 class="project-title">Aerodynamics Lab</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">Design an aircraft, change its geometry, and see what happens in a simulated flight.</p>
+            <p class="project-stack">C++20 · OpenGL</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://github.com/Teja-ManiKumar/aerodynamics-lab" target="_blank" rel="noopener noreferrer">Source</a>
+            <button class="details-trigger" type="button" aria-label="Details about Aerodynamics Lab" data-status="Engineering workbench" data-summary="The offline desktop workbench brings aircraft design, airflow analysis, and flight simulation into one place. It lets me study how a design behaves under a chosen set of conditions before a physical test.">Details</button>
+          </div>
+        </article>
+        <article class="project-card" id="project-meg" data-category="systems" data-keywords="local models TUI Ollama CLI coding agent harness">
+          <div class="project-overview">
+            <p class="project-category">Developer tools</p>
+            <h3 class="project-title">MEG</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">A coding agent that runs in your terminal and connects to the model you choose.</p>
+            <p class="project-stack">Rust · Terminal</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://github.com/Teja-ManiKumar/MEG" target="_blank" rel="noopener noreferrer">Source</a>
+            <button class="details-trigger" type="button" aria-label="Details about MEG" data-status="Open source" data-summary="MEG ships as one Rust binary. I can work with a local model through Ollama or connect a cloud provider with my own key. The terminal keeps the workspace, tool activity, and conversation together.">Details</button>
+            <a class="extra-link" href="https://github.com/Teja-ManiKumar/MEG/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          </div>
+        </article>
+        <article class="project-card" id="project-notes" data-category="apps" data-keywords="SnapNotes screenshots notes checklist tags local GodDolphin">
+          <div class="project-overview">
+            <p class="project-category">Productivity</p>
+            <h3 class="project-title">Snap Notes</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">Turn a screenshot into a note or checklist you can find again.</p>
+            <p class="project-stack">Android · Offline</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://play.google.com/store/apps/details?id=com.god88.snapnotes" target="_blank" rel="noopener noreferrer">Google Play</a>
+            <button class="details-trigger" type="button" aria-label="Details about Snap Notes" data-status="On Google Play" data-summary="Choose a screenshot, write down the part worth keeping, and add a tag. Notes and checklists stay on the device and are searchable offline.">Details</button>
+          </div>
+        </article>
+        <article class="project-card" id="project-electro" data-category="systems" data-keywords="electronics logic silicon SoC quantum hardware wasm board">
+          <div class="project-overview">
+            <p class="project-category">Circuit simulation</p>
+            <h3 class="project-title">Electrophysics Lab</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">Build circuits and explore how a computing design behaves in simulation.</p>
+            <p class="project-stack">Rust · WebAssembly</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://github.com/Teja-ManiKumar/electrophysics-lab" target="_blank" rel="noopener noreferrer">Source</a>
+            <button class="details-trigger" type="button" aria-label="Details about Electrophysics Lab" data-status="Engineering workbench" data-summary="A shared Rust kernel powers the desktop and browser workbenches. The board view connects a schematic to a 3D breadboard, while the logic tools let me experiment with different number systems.">Details</button>
+          </div>
+        </article>
+        <article class="project-card" id="project-sensi" data-category="apps" data-keywords="FFSensei AI FF Sensi AI sensitivity settings GodDolphin">
+          <div class="project-overview">
+            <p class="project-category">Gaming utility</p>
+            <h3 class="project-title">FF Sensi AI</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">Tune Free Fire sensitivity for a device, then refine it with training feedback.</p>
+            <p class="project-stack">Android · Offline</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://play.google.com/store/apps/details?id=com.ffsensiai.app" target="_blank" rel="noopener noreferrer">Google Play</a>
+            <button class="details-trigger" type="button" aria-label="Details about FF Sensi AI" data-status="On Google Play" data-summary="Start with the device, DPI, and refresh rate. Record how a short training session feels and save the settings locally for the next one.">Details</button>
+          </div>
+        </article>
+        <article class="project-card" id="project-aim" data-category="apps" data-keywords="AimForge AI sensitivity coaching settings GodDolphin">
+          <div class="project-overview">
+            <p class="project-category">Gaming utility</p>
+            <h3 class="project-title">FF AI</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">The AimForge sensitivity coach for players experimenting with their controls.</p>
+            <p class="project-stack">Android · AimForge</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://play.google.com/store/apps/details?id=com.aimforge.aimforge_ai" target="_blank" rel="noopener noreferrer">Google Play</a>
+            <button class="details-trigger" type="button" aria-label="Details about FF AI" data-status="On Google Play" data-summary="Published on Google Play as FF AI, AimForge gives players guidance as they adjust their sensitivity settings and practice a loadout.">Details</button>
+          </div>
+        </article>
+        <article class="project-card" id="project-tap" data-category="games" data-keywords="tap reflex tapping mini game GodDolphin">
+          <div class="project-overview">
+            <p class="project-category">Reflex game</p>
+            <h3 class="project-title">Tap Speed</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">Race the clock and see how many taps you can land.</p>
+            <p class="project-stack">Android · Game</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://play.google.com/store/apps/details?id=com.god88.tap_slice" target="_blank" rel="noopener noreferrer">Google Play</a>
+            <button class="details-trigger" type="button" aria-label="Details about Tap Speed" data-status="On Google Play" data-summary="The Android game tracks taps across timed rounds. The ten-second challenge on this page is a small browser version you can play immediately.">Details</button>
+            <a class="extra-link" href="#interactive">Play browser challenge <span aria-hidden="true">↓</span></a>
+          </div>
+        </article>
+        <article class="project-card" id="project-math" data-category="games" data-keywords="number nest children early education puzzles GodDolphin">
+          <div class="project-overview">
+            <p class="project-category">Puzzle game</p>
+            <h3 class="project-title">Math Nest</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">Five puzzle worlds for children learning to count, add, and spot patterns.</p>
+            <p class="project-stack">Android · Offline</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://play.google.com/store/apps/details?id=com.god88.numbernest" target="_blank" rel="noopener noreferrer">Google Play</a>
+            <button class="details-trigger" type="button" aria-label="Details about Math Nest" data-status="On Google Play" data-summary="One hundred short puzzles introduce early math a little at a time. Children can work through the five worlds offline at their own pace.">Details</button>
+          </div>
+        </article>
+        <article class="project-card" id="project-sync" data-category="apps" data-keywords="audio music local network synchronize nearby Android">
+          <div class="project-overview">
+            <p class="project-category">Local audio</p>
+            <h3 class="project-title">CrowdSync</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">Play the same track across nearby Android phones on a shared timeline.</p>
+            <p class="project-stack">Flutter · Kotlin</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://github.com/saikumar1982/CrowdSync" target="_blank" rel="noopener noreferrer">Source</a>
+            <button class="details-trigger" type="button" aria-label="Details about CrowdSync" data-status="Prototype" data-summary="One phone hosts a room over Wi-Fi or a hotspot. Nearby Connections transfers the music, and a native Kotlin timing module helps keep playback in sync.">Details</button>
+          </div>
+        </article>
+        <article class="project-card" id="project-bus" data-category="apps" data-keywords="Visakhapatnam Vizag routes ETA transport tracking">
+          <div class="project-overview">
+            <p class="project-category">Public transit</p>
+            <h3 class="project-title">Where Is My Bus</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">Look up Vizag bus routes by stop and follow the journey in order.</p>
+            <p class="project-stack">Flutter · Dart</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://github.com/Teja-ManiKumar/where-is-my-bus" target="_blank" rel="noopener noreferrer">Source</a>
+            <button class="details-trigger" type="button" aria-label="Details about Where Is My Bus" data-status="In development" data-summary="The app puts stops, route search, and arrival estimates on a timeline. It includes a development mode with simulated buses and an opt-in beacon for sharing a location.">Details</button>
+          </div>
+        </article>
+        <article class="project-card" id="project-decoder" data-category="systems" data-keywords="machine learning AI neural network tensors GGUF">
+          <div class="project-overview">
+            <p class="project-category">Model inspection</p>
+            <h3 class="project-title">Universal Decoder</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">Inspect the tensors, structure, and metadata inside a trained model file.</p>
+            <p class="project-stack">Python · ML</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://github.com/Teja-ManiKumar/universal-decoder" target="_blank" rel="noopener noreferrer">Source</a>
+            <button class="details-trigger" type="button" aria-label="Details about Universal Decoder" data-status="Research project" data-summary="The inspection library reads GGUF, Ollama, and PyTorch formats. A separate experiment in the repository prompts models against a small registry of known facts.">Details</button>
+          </div>
+        </article>
+        <article class="project-card" id="project-level" data-category="web" data-keywords="Level-Up Experiments solar system space animation">
+          <div class="project-overview">
+            <p class="project-category">Web experiments</p>
+            <h3 class="project-title">Level-Up</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">Early browser experiments, including my standalone solar-system study.</p>
+            <p class="project-stack">HTML · CSS</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://github.com/saikumar1982/Level-Up" target="_blank" rel="noopener noreferrer">Source</a>
+            <button class="details-trigger" type="button" aria-label="Details about Level-Up" data-status="Source available" data-summary="This collection explores motion and layout on the web. The solar-system page is available here as a standalone demo.">Details</button>
+            <a class="extra-link" href="demos/solar-system.html" target="_blank" rel="noopener noreferrer">Open solar demo</a>
+          </div>
+        </article>
+        <article class="project-card" id="project-store" data-category="web" data-keywords="jewelry jewellery store storefront design">
+          <div class="project-overview">
+            <p class="project-category">Storefront design</p>
+            <h3 class="project-title">Trinkets Shore</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">A jewelry storefront study in typography, product layout, and color.</p>
+            <p class="project-stack">HTML · CSS</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://github.com/saikumar1982/store" target="_blank" rel="noopener noreferrer">Source</a>
+            <button class="details-trigger" type="button" aria-label="Details about Trinkets Shore" data-status="Source available" data-summary="An early HTML storefront for a handcrafted jewelry collection. Its product sections pair a navy-and-gold palette with serif type.">Details</button>
+            <a class="extra-link" href="https://github.com/saikumar1982/store/blob/main/trinkets.html" target="_blank" rel="noopener noreferrer">View HTML</a>
+          </div>
+        </article>
+      </div>
+      <div id="empty-results" hidden><p>No projects match this search.</p><button type="button" class="text-link" id="reset-search">Clear filters</button></div>
     </section>
 
-    <!-- Projects Portfolio Showcase (Constellations) -->
-    <section id="projects" style="padding: 40px 0;">
- <div class="section-title-wrap"><h2 class="section-title">Project Constellations</h2><p class="section-desc">Published Android apps and games, authentic repositories and interactive experiments. Every project links to something real you can explore.</p></div>
- <div class="filters-container" role="group" aria-label="Project categories">
-  <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Ecosystems</button>
-  <button type="button" class="filter-btn" data-filter="apps" aria-pressed="false">Mobile Apps</button>
-  <button type="button" class="filter-btn" data-filter="games" aria-pressed="false">Games</button>
-  <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">Systems &amp; Labs</button>
-  <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Stellar Web</button>
- </div>
- <div class="project-search-wrap"><label for="project-search">Find a constellation</label><input id="project-search" type="search" placeholder="Search projects…" autocomplete="off"><p class="project-count" id="project-count" aria-live="polite">13 projects in orbit</p></div>
- <div class="projects-grid"><article class="project-card" data-category="apps" data-search="ff sensi ai a local-first sensitivity tuning companion with device-based starting points, training feedback, and saved sessions. it helps players experiment with settings; it does not change game files or promise gameplay results. android offline tuning gaming">
-  <div class="project-visual" aria-label="Decorative cosmic illustration, not an app screenshot" style="--visual-accent:var(--accent-neon)"><span class="visual-orbit visual-orbit-one"></span><span class="visual-orbit visual-orbit-two"></span><span class="visual-glyph">FF</span><small>PROJECT // APPS</small></div>
-  <div class="project-header"><span class="project-category">Gaming utility</span><span class="project-status">Published</span></div>
-  <h3 class="project-title">FF Sensi AI</h3><p class="project-desc">A local-first sensitivity tuning companion with device-based starting points, training feedback, and saved sessions. It helps players experiment with settings; it does not change game files or promise gameplay results.</p>
-  <div class="tech-stack-wrap"><span class="tech-tag">Android</span><span class="tech-tag">Offline tuning</span><span class="tech-tag">Gaming</span></div>
-  <div class="project-link-group"><a class="project-link" href="https://play.google.com/store/apps/details?id=com.ffsensiai.app" target="_blank" rel="noopener noreferrer">Official Google Play ↗</a><button type="button" class="project-link details-trigger" data-name="FF Sensi AI" data-summary="A local-first sensitivity tuning companion with device-based starting points, training feedback, and saved sessions. It helps players experiment with settings; it does not change game files or promise gameplay results." data-status="Published" data-url="https://play.google.com/store/apps/details?id=com.ffsensiai.app">Details +</button></div>
-</article><article class="project-card" data-category="apps" data-search="ff ai a sensitivity coaching companion with guided adjustment, loadout considerations, and natural-language guidance described in its play store listing. an independent settings tool, not a game modification. android coaching gaming">
-  <div class="project-visual" aria-label="Decorative cosmic illustration, not an app screenshot" style="--visual-accent:var(--accent-neon)"><span class="visual-orbit visual-orbit-one"></span><span class="visual-orbit visual-orbit-two"></span><span class="visual-glyph">AI</span><small>PROJECT // APPS</small></div>
-  <div class="project-header"><span class="project-category">Gaming utility · AimForge project</span><span class="project-status">Published</span></div>
-  <h3 class="project-title">FF AI</h3><p class="project-desc">A sensitivity coaching companion with guided adjustment, loadout considerations, and natural-language guidance described in its Play Store listing. An independent settings tool, not a game modification.</p>
-  <div class="tech-stack-wrap"><span class="tech-tag">Android</span><span class="tech-tag">Coaching</span><span class="tech-tag">Gaming</span></div>
-  <div class="project-link-group"><a class="project-link" href="https://play.google.com/store/apps/details?id=com.aimforge.aimforge_ai" target="_blank" rel="noopener noreferrer">Official Google Play ↗</a><button type="button" class="project-link details-trigger" data-name="FF AI" data-summary="A sensitivity coaching companion with guided adjustment, loadout considerations, and natural-language guidance described in its Play Store listing. An independent settings tool, not a game modification." data-status="Published" data-url="https://play.google.com/store/apps/details?id=com.aimforge.aimforge_ai">Details +</button></div>
-</article><article class="project-card" data-category="apps" data-search="snap notes turns screenshots into organized notes and checklists. choose an image, write what matters, add tags, and search your saved notes locally—no account or cloud backend in this release. flutter local-first notes">
-  <div class="project-visual" aria-label="Decorative cosmic illustration, not an app screenshot" style="--visual-accent:var(--accent-neon)"><span class="visual-orbit visual-orbit-one"></span><span class="visual-orbit visual-orbit-two"></span><span class="visual-glyph">SN</span><small>PROJECT // APPS</small></div>
-  <div class="project-header"><span class="project-category">Productivity</span><span class="project-status">Published</span></div>
-  <h3 class="project-title">Snap Notes</h3><p class="project-desc">Turns screenshots into organized notes and checklists. Choose an image, write what matters, add tags, and search your saved notes locally—no account or cloud backend in this release.</p>
-  <div class="tech-stack-wrap"><span class="tech-tag">Flutter</span><span class="tech-tag">Local-first</span><span class="tech-tag">Notes</span></div>
-  <div class="project-link-group"><a class="project-link" href="https://play.google.com/store/apps/details?id=com.god88.snapnotes" target="_blank" rel="noopener noreferrer">Official Google Play ↗</a><button type="button" class="project-link details-trigger" data-name="Snap Notes" data-summary="Turns screenshots into organized notes and checklists. Choose an image, write what matters, add tags, and search your saved notes locally—no account or cloud backend in this release." data-status="Published" data-url="https://play.google.com/store/apps/details?id=com.god88.snapnotes">Details +</button></div>
-</article><article class="project-card" data-category="games" data-search="tap speed a quick-play tapping challenge: race the clock, test your reflexes, and chase a better score across time modes. try the original on google play—or the small browser challenge below. android arcade reflex">
-  <div class="project-visual" aria-label="Decorative cosmic illustration, not an app screenshot" style="--visual-accent:var(--accent-sun)"><span class="visual-orbit visual-orbit-one"></span><span class="visual-orbit visual-orbit-two"></span><span class="visual-glyph">TAP</span><small>PROJECT // GAMES</small></div>
-  <div class="project-header"><span class="project-category">Reflex game</span><span class="project-status">Published</span></div>
-  <h3 class="project-title">Tap Speed</h3><p class="project-desc">A quick-play tapping challenge: race the clock, test your reflexes, and chase a better score across time modes. Try the original on Google Play—or the small browser challenge below.</p>
-  <div class="tech-stack-wrap"><span class="tech-tag">Android</span><span class="tech-tag">Arcade</span><span class="tech-tag">Reflex</span></div>
-  <div class="project-link-group"><a class="project-link" href="https://play.google.com/store/apps/details?id=com.god88.tap_slice" target="_blank" rel="noopener noreferrer">Official Google Play ↗</a><button type="button" class="project-link details-trigger" data-name="Tap Speed" data-summary="A quick-play tapping challenge: race the clock, test your reflexes, and chase a better score across time modes. Try the original on Google Play—or the small browser challenge below." data-status="Published" data-url="https://play.google.com/store/apps/details?id=com.god88.tap_slice">Details +</button></div>
-</article><article class="project-card" data-category="games" data-search="math nest a gentle, offline early-math game for children under eight, with 100 short puzzles across five worlds covering counting, patterns, arithmetic, and number confidence. android 100 puzzles offline">
-  <div class="project-visual" aria-label="Decorative cosmic illustration, not an app screenshot" style="--visual-accent:var(--accent-sun)"><span class="visual-orbit visual-orbit-one"></span><span class="visual-orbit visual-orbit-two"></span><span class="visual-glyph">123</span><small>PROJECT // GAMES</small></div>
-  <div class="project-header"><span class="project-category">Educational game</span><span class="project-status">Published</span></div>
-  <h3 class="project-title">Math Nest</h3><p class="project-desc">A gentle, offline early-math game for children under eight, with 100 short puzzles across five worlds covering counting, patterns, arithmetic, and number confidence.</p>
-  <div class="tech-stack-wrap"><span class="tech-tag">Android</span><span class="tech-tag">100 puzzles</span><span class="tech-tag">Offline</span></div>
-  <div class="project-link-group"><a class="project-link" href="https://play.google.com/store/apps/details?id=com.god88.numbernest" target="_blank" rel="noopener noreferrer">Official Google Play ↗</a><button type="button" class="project-link details-trigger" data-name="Math Nest" data-summary="A gentle, offline early-math game for children under eight, with 100 short puzzles across five worlds covering counting, patterns, arithmetic, and number confidence." data-status="Published" data-url="https://play.google.com/store/apps/details?id=com.god88.numbernest">Details +</button></div>
-</article><article class="project-card" data-category="systems" data-search="meg · agent cli a native terminal agent harness built with rust and a bun control plane. it connects local and cloud model providers, with workspaces, sessions, tools, and explicit action modes. rust bun windows">
-  <div class="project-visual" aria-label="Decorative cosmic illustration, not an app screenshot" style="--visual-accent:var(--accent-purple)"><span class="visual-orbit visual-orbit-one"></span><span class="visual-orbit visual-orbit-two"></span><span class="visual-glyph">&gt;_</span><small>PROJECT // SYSTEMS</small></div>
-  <div class="project-header"><span class="project-category">Terminal software</span><span class="project-status">In development</span></div>
-  <h3 class="project-title">MEG · Agent CLI</h3><p class="project-desc">A native terminal agent harness built with Rust and a Bun control plane. It connects local and cloud model providers, with workspaces, sessions, tools, and explicit action modes.</p>
-  <div class="tech-stack-wrap"><span class="tech-tag">Rust</span><span class="tech-tag">Bun</span><span class="tech-tag">Windows</span></div>
-  <div class="project-link-group"><a class="project-link" href="https://github.com/god88844-hub/MEG" target="_blank" rel="noopener noreferrer">View source ↗</a><button type="button" class="project-link details-trigger" data-name="MEG · Agent CLI" data-summary="A native terminal agent harness built with Rust and a Bun control plane. It connects local and cloud model providers, with workspaces, sessions, tools, and explicit action modes." data-status="In development" data-url="https://github.com/god88844-hub/MEG">Details +</button></div><a class="project-secondary" href="https://github.com/god88844-hub/MEG/releases" target="_blank" rel="noopener noreferrer">Releases ↗ ↗</a>
-</article><article class="project-card" data-category="systems" data-search="aerodynamics lab a desktop engineering lab for exploring and testing flying machines. its validation-first roadmap distinguishes simulated evidence from real-world flight qualification. godot python simulation">
-  <div class="project-visual" aria-label="Decorative cosmic illustration, not an app screenshot" style="--visual-accent:var(--accent-purple)"><span class="visual-orbit visual-orbit-one"></span><span class="visual-orbit visual-orbit-two"></span><span class="visual-glyph">AERO</span><small>PROJECT // SYSTEMS</small></div>
-  <div class="project-header"><span class="project-category">Flight simulation</span><span class="project-status">In development</span></div>
-  <h3 class="project-title">Aerodynamics Lab</h3><p class="project-desc">A desktop engineering lab for exploring and testing flying machines. Its validation-first roadmap distinguishes simulated evidence from real-world flight qualification.</p>
-  <div class="tech-stack-wrap"><span class="tech-tag">Godot</span><span class="tech-tag">Python</span><span class="tech-tag">Simulation</span></div>
-  <div class="project-link-group"><a class="project-link" href="https://github.com/god88844-hub/aerodynamics-lab" target="_blank" rel="noopener noreferrer">View source ↗</a><button type="button" class="project-link details-trigger" data-name="Aerodynamics Lab" data-summary="A desktop engineering lab for exploring and testing flying machines. Its validation-first roadmap distinguishes simulated evidence from real-world flight qualification." data-status="In development" data-url="https://github.com/god88844-hub/aerodynamics-lab">Details +</button></div>
-</article><article class="project-card" data-category="systems" data-search="electrophysics lab an experimental environment for studying computing designs, logic, circuits, and chip concepts—with model assumptions and physical validation limits made explicit. javascript rust research">
-  <div class="project-visual" aria-label="Decorative cosmic illustration, not an app screenshot" style="--visual-accent:var(--accent-purple)"><span class="visual-orbit visual-orbit-one"></span><span class="visual-orbit visual-orbit-two"></span><span class="visual-glyph">∑</span><small>PROJECT // SYSTEMS</small></div>
-  <div class="project-header"><span class="project-category">Computing simulation</span><span class="project-status">Research software</span></div>
-  <h3 class="project-title">Electrophysics Lab</h3><p class="project-desc">An experimental environment for studying computing designs, logic, circuits, and chip concepts—with model assumptions and physical validation limits made explicit.</p>
-  <div class="tech-stack-wrap"><span class="tech-tag">JavaScript</span><span class="tech-tag">Rust</span><span class="tech-tag">Research</span></div>
-  <div class="project-link-group"><a class="project-link" href="https://github.com/god88844-hub/electrophysics-lab" target="_blank" rel="noopener noreferrer">View source ↗</a><button type="button" class="project-link details-trigger" data-name="Electrophysics Lab" data-summary="An experimental environment for studying computing designs, logic, circuits, and chip concepts—with model assumptions and physical validation limits made explicit." data-status="Research software" data-url="https://github.com/god88844-hub/electrophysics-lab">Details +</button></div>
-</article><article class="project-card" data-category="systems" data-search="crowdsync android-first flutter project for synchronized audio rooms over local wi-fi or a hotspot, using nearby connections and a native kotlin timing module. flutter kotlin nearby">
-  <div class="project-visual" aria-label="Decorative cosmic illustration, not an app screenshot" style="--visual-accent:var(--accent-purple)"><span class="visual-orbit visual-orbit-one"></span><span class="visual-orbit visual-orbit-two"></span><span class="visual-glyph">♫</span><small>PROJECT // SYSTEMS</small></div>
-  <div class="project-header"><span class="project-category">Local audio system</span><span class="project-status">Prototype</span></div>
-  <h3 class="project-title">CrowdSync</h3><p class="project-desc">Android-first Flutter project for synchronized audio rooms over local Wi-Fi or a hotspot, using Nearby Connections and a native Kotlin timing module.</p>
-  <div class="tech-stack-wrap"><span class="tech-tag">Flutter</span><span class="tech-tag">Kotlin</span><span class="tech-tag">Nearby</span></div>
-  <div class="project-link-group"><a class="project-link" href="https://github.com/saikumar1982/CrowdSync" target="_blank" rel="noopener noreferrer">View source ↗</a><button type="button" class="project-link details-trigger" data-name="CrowdSync" data-summary="Android-first Flutter project for synchronized audio rooms over local Wi-Fi or a hotspot, using Nearby Connections and a native Kotlin timing module." data-status="Prototype" data-url="https://github.com/saikumar1982/CrowdSync">Details +</button></div>
-</article><article class="project-card" data-category="systems" data-search="where is my bus a visakhapatnam bus-tracking project organized around stops, route search, journey timelines, and an opt-in location-sharing beacon. flutter transit maps-free ui">
-  <div class="project-visual" aria-label="Decorative cosmic illustration, not an app screenshot" style="--visual-accent:var(--accent-purple)"><span class="visual-orbit visual-orbit-one"></span><span class="visual-orbit visual-orbit-two"></span><span class="visual-glyph">BUS</span><small>PROJECT // SYSTEMS</small></div>
-  <div class="project-header"><span class="project-category">Transit application</span><span class="project-status">In development</span></div>
-  <h3 class="project-title">Where Is My Bus</h3><p class="project-desc">A Visakhapatnam bus-tracking project organized around stops, route search, journey timelines, and an opt-in location-sharing beacon.</p>
-  <div class="tech-stack-wrap"><span class="tech-tag">Flutter</span><span class="tech-tag">Transit</span><span class="tech-tag">Maps-free UI</span></div>
-  <div class="project-link-group"><a class="project-link" href="https://github.com/god88844-hub/where-is-my-bus" target="_blank" rel="noopener noreferrer">View source ↗</a><button type="button" class="project-link details-trigger" data-name="Where Is My Bus" data-summary="A Visakhapatnam bus-tracking project organized around stops, route search, journey timelines, and an opt-in location-sharing beacon." data-status="In development" data-url="https://github.com/god88844-hub/where-is-my-bus">Details +</button></div>
-</article><article class="project-card" data-category="web" data-search="trinkets shore an early jewelry storefront experiment. inspect the actual html and assets in the public repository rather than an unrelated example site. html css storefront">
-  <div class="project-visual" aria-label="Decorative cosmic illustration, not an app screenshot" style="--visual-accent:var(--accent-neon)"><span class="visual-orbit visual-orbit-one"></span><span class="visual-orbit visual-orbit-two"></span><span class="visual-glyph">◇</span><small>PROJECT // WEB</small></div>
-  <div class="project-header"><span class="project-category">Web design</span><span class="project-status">Source available</span></div>
-  <h3 class="project-title">Trinkets Shore</h3><p class="project-desc">An early jewelry storefront experiment. Inspect the actual HTML and assets in the public repository rather than an unrelated example site.</p>
-  <div class="tech-stack-wrap"><span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">Storefront</span></div>
-  <div class="project-link-group"><a class="project-link" href="https://github.com/saikumar1982/store" target="_blank" rel="noopener noreferrer">View source ↗</a><button type="button" class="project-link details-trigger" data-name="Trinkets Shore" data-summary="An early jewelry storefront experiment. Inspect the actual HTML and assets in the public repository rather than an unrelated example site." data-status="Source available" data-url="https://github.com/saikumar1982/store">Details +</button></div><a class="project-secondary" href="https://github.com/saikumar1982/store/blob/main/trinkets.html" target="_blank" rel="noopener noreferrer">View HTML ↗ ↗</a>
-</article><article class="project-card" data-category="web" data-search="level-up experiments a collection of early interactive html experiments, including a solar-system page and an iron man-inspired page. html css javascript">
-  <div class="project-visual" aria-label="Decorative cosmic illustration, not an app screenshot" style="--visual-accent:var(--accent-neon)"><span class="visual-orbit visual-orbit-one"></span><span class="visual-orbit visual-orbit-two"></span><span class="visual-glyph">☉</span><small>PROJECT // WEB</small></div>
-  <div class="project-header"><span class="project-category">Web experiments</span><span class="project-status">Source available</span></div>
-  <h3 class="project-title">Level-Up Experiments</h3><p class="project-desc">A collection of early interactive HTML experiments, including a solar-system page and an Iron Man-inspired page.</p>
-  <div class="tech-stack-wrap"><span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JavaScript</span></div>
-  <div class="project-link-group"><a class="project-link" href="https://github.com/saikumar1982/Level-Up" target="_blank" rel="noopener noreferrer">View source ↗</a><button type="button" class="project-link details-trigger" data-name="Level-Up Experiments" data-summary="A collection of early interactive HTML experiments, including a solar-system page and an Iron Man-inspired page." data-status="Source available" data-url="https://github.com/saikumar1982/Level-Up">Details +</button></div><a class="project-secondary" href="demos/solar-system.html" target="_blank" rel="noopener noreferrer">Launch solar demo ↗ ↗</a>
-</article><article class="project-card" data-category="systems" data-search="universal decoder a research repository with model-file inspection tools and a separate elicitation pipeline. the documentation explicitly states what has—and has not—been demonstrated. python model inspection research">
-  <div class="project-visual" aria-label="Decorative cosmic illustration, not an app screenshot" style="--visual-accent:var(--accent-purple)"><span class="visual-orbit visual-orbit-one"></span><span class="visual-orbit visual-orbit-two"></span><span class="visual-glyph">01</span><small>PROJECT // SYSTEMS</small></div>
-  <div class="project-header"><span class="project-category">AI research</span><span class="project-status">Research · ongoing</span></div>
-  <h3 class="project-title">Universal Decoder</h3><p class="project-desc">A research repository with model-file inspection tools and a separate elicitation pipeline. The documentation explicitly states what has—and has not—been demonstrated.</p>
-  <div class="tech-stack-wrap"><span class="tech-tag">Python</span><span class="tech-tag">Model inspection</span><span class="tech-tag">Research</span></div>
-  <div class="project-link-group"><a class="project-link" href="https://github.com/god88844-hub/universal-decoder" target="_blank" rel="noopener noreferrer">View source ↗</a><button type="button" class="project-link details-trigger" data-name="Universal Decoder" data-summary="A research repository with model-file inspection tools and a separate elicitation pipeline. The documentation explicitly states what has—and has not—been demonstrated." data-status="Research · ongoing" data-url="https://github.com/god88844-hub/universal-decoder">Details +</button></div>
-</article></div>
- <p class="project-note">Decorative cosmic illustrations are not application screenshots. Open the Google Play listings for genuine product imagery. Private app source is not presented as open-source.</p>
-</section>
-
-    <!-- Space Background Music Player -->
-    <section class="bgm-panel" id="interactive"><div class="bgm-info"><div class="bgm-icon-glowing" aria-hidden="true">🪐</div><div class="bgm-text"><span class="highlight-badge neon">INTERACTIVE EXAMPLE</span><h4>Ten-Second Tap Challenge</h4><p>A small browser experiment inspired by Tap Speed, not the complete Android game.</p><a class="project-secondary" href="https://play.google.com/store/apps/details?id=com.god88.tap_slice" target="_blank" rel="noopener noreferrer">Get the real Android game ↗</a></div></div><div class="tap-game"><div class="tap-metrics"><div><b id="tap-time">10.0</b><small>SECONDS</small></div><div><b id="tap-count">0</b><small>TAPS</small></div><div><b id="tap-rate">0.0</b><small>TAPS / SECOND</small></div></div><button id="tap-target" type="button" disabled>Press Start to play</button><button class="btn btn-primary" id="tap-start" type="button">Start Challenge</button><p class="tap-feedback" id="tap-feedback" aria-live="polite">Your reflexes, your score. No account needed.</p></div></section>
-
-    <!-- Restored original soundtrack: only plays when the visitor presses Play. -->
-    <section class="bgm-panel" id="soundtrack" aria-labelledby="soundtrack-title">
-      <div class="bgm-info">
-        <div class="bgm-icon-glowing" aria-hidden="true">🪐</div>
-        <div class="bgm-text"><h4 id="soundtrack-title">Deep Space Sound Stream</h4>
-          <p>Your original portfolio soundtrack is back. Play it whenever you want.</p></div>
-      </div>
-      <div class="bgm-player">
-        <audio id="cosmic-audio" controls loop preload="none" aria-label="Original portfolio soundtrack">
+    <div class="extras">
+      <section class="play-panel" id="interactive" aria-labelledby="tap-heading">
+        <h2 id="tap-heading">The ten-second tap test</h2>
+        <p>How many taps can you land in one round?</p>
+        <div class="tap-game" hidden>
+          <dl class="tap-metrics"><div><dt>Seconds</dt><dd id="tap-time">10.0</dd></div><div><dt>Taps</dt><dd id="tap-count">0</dd></div><div><dt>Taps / sec</dt><dd id="tap-rate">0.0</dd></div></dl>
+          <div class="tap-controls"><button type="button" id="tap-start">Start round</button><button id="tap-target" type="button" disabled>Tap here</button></div>
+          <p id="tap-feedback" role="status"></p>
+        </div>
+        <a class="text-link" href="https://play.google.com/store/apps/details?id=com.god88.tap_slice" target="_blank" rel="noopener noreferrer">Tap Speed on Google Play</a>
+      </section>
+      <section class="sound-panel" id="soundtrack" aria-labelledby="soundtrack-title">
+        <h2 id="soundtrack-title">Deep Space Sound Stream</h2>
+        <p>The track I chose for this little corner of space.</p>
+        <canvas class="sound-lines" id="track-wave" height="48" aria-hidden="true"></canvas>
+        <audio id="cosmic-audio" controls loop preload="none" aria-label="Portfolio soundtrack">
           <source src="media/audio khaleja.mp3" type="audio/mpeg">
-          Your browser does not support audio playback.
+          Download the MP3 to listen.
         </audio>
-        <a href="media/audio khaleja.mp3" download class="bgm-download-btn">Get Sound</a>
-      </div>
-    </section>
+        <a href="media/audio khaleja.mp3" download class="text-link">Download the track <span aria-hidden="true">↓</span></a>
+      </section>
+    </div>
 
-    <!-- Telemetry Coordinates -->
-    <section class="contact-section" id="contact"><div class="contact-card"><h2>Establish Telemetry Connection</h2><p>Explore the real code and published apps, or follow along as the next desktop engineering tools take shape.</p><div class="contact-grid"><a href="https://github.com/god88844-hub" target="_blank" rel="noopener noreferrer" class="contact-item-btn">Primary GitHub ↗</a><a href="https://github.com/saikumar1982" target="_blank" rel="noopener noreferrer" class="contact-item-btn">Earlier Repositories ↗</a></div><p class="contact-small">Contact and support details for my Android apps are listed on Google Play.</p></div></section>
+    <section class="highlight-grid" id="highlights" aria-labelledby="about-title">
+      <div class="about-copy">
+        <h2 id="about-title">Away from the keyboard<span aria-hidden="true">.</span></h2>
+        <p>I live in Visakhapatnam. I’ve competed at the national level in boxing, and I enjoy working through a difficult Sudoku.</p>
+        <a href="resume.txt" class="text-link" id="btn-download-resume" target="_blank" rel="noopener noreferrer">Read my résumé</a>
+      </div>
+      <section class="education-section" aria-labelledby="education-title">
+        <h3 id="education-title">Education</h3>
+        <dl class="education-list">
+          <div><dt>Sri Balaji Degree College</dt><dd>Undergraduate studies</dd></div>
+          <div><dt>Alwardhas College</dt><dd>Intermediate · 2023</dd></div>
+          <div><dt>Victory Public School</dt><dd>Secondary · 2020</dd></div>
+        </dl>
+      </section>
+    </section>
   </main>
 
-  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="highlight-badge neon" id="dialog-status">Project</span><button class="dialog-close" type="button" id="dialog-close" aria-label="Close details">×</button></div><h2 id="dialog-title">Project</h2><p id="dialog-summary"></p><p>Each app is linked to its real Google Play listing, and each source link points to the actual public repository. Cosmic illustrations are decorative previews.</p><a class="btn btn-primary dialog-action" id="dialog-link" href="https://github.com/god88844-hub" rel="noopener noreferrer" target="_blank">Explore ↗</a></dialog>
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <p>Teja ManiKumar</p>
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-summary">
+    <div class="dialog-top"><span id="dialog-status"></span><button type="button" id="dialog-close" aria-label="Close project details">×</button></div>
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-summary"></p>
+    <p class="project-stack" id="dialog-stack"></p>
+    <a class="btn btn-primary" id="dialog-link" target="_blank" rel="noopener noreferrer">View project</a>
+  </dialog>
+
+  <footer id="contact">
+    <div class="container footer-inner">
+      <a class="wordmark" href="#top"><span class="orbit-mark" aria-hidden="true"></span>Teja ManiKumar</a>
+      <div class="footer-links">
+        <a href="https://github.com/Teja-ManiKumar" target="_blank" rel="noopener noreferrer">@Teja-ManiKumar</a>
+        <a href="https://github.com/saikumar1982" target="_blank" rel="noopener noreferrer">Earlier GitHub projects</a>
+        <a href="https://play.google.com/store/apps/developer?id=GodDolphin" target="_blank" rel="noopener noreferrer">GodDolphin on Google Play</a>
+      </div>
     </div>
   </footer>
 
-  <!-- ----------------------------------------------------
-       Twinkling Star Field Engine - Custom JavaScript
-       ---------------------------------------------------- -->
   <script>
     const canvas = document.getElementById('particles-canvas');
     const ctx = canvas.getContext('2d');
@@ -1536,53 +1612,8 @@
     initHeroCosmos();
     setTimeout(initHeroCosmos, 200);
     animateHeroCosmos();
-
-    // ----------------------------------------------------
-
-    // Search and filters reuse the ORIGINAL cosmic-card layout and classes.
-    const filterButtons=document.querySelectorAll('.filter-btn');
-    const projectCards=Array.from(document.querySelectorAll('.project-card'));
-    const projectSearch=document.getElementById('project-search');
-    const projectCount=document.getElementById('project-count');
-    function updateProjects(){
-      const filter=document.querySelector('.filter-btn.active')?.dataset.filter||'all';
-      const query=projectSearch.value.toLowerCase().trim();
-      let visible=0;
-      for(const card of projectCards){
-        const show=(filter==='all'||card.dataset.category===filter)&&(!query||card.dataset.search.includes(query));
-        card.hidden=!show;
-        if(show)visible++;
-      }
-      projectCount.textContent=visible+(visible===1?' project in orbit':' projects in orbit');
-    }
-    for(const btn of filterButtons)btn.addEventListener('click',()=>{
-      for(const b of filterButtons){b.classList.remove('active');b.setAttribute('aria-pressed','false');}
-      btn.classList.add('active');btn.setAttribute('aria-pressed','true');updateProjects();
-    });
-    projectSearch.addEventListener('input',updateProjects);
-    const dialog=document.getElementById('project-dialog');
-    for(const btn of document.querySelectorAll('.details-trigger'))btn.addEventListener('click',()=>{
-      document.getElementById('dialog-title').textContent=btn.dataset.name;
-      document.getElementById('dialog-status').textContent=btn.dataset.status;
-      document.getElementById('dialog-summary').textContent=btn.dataset.summary;
-      const link=document.getElementById('dialog-link');link.href=btn.dataset.url;
-      link.textContent=btn.dataset.url.includes('play.google.com')?'See real app on Google Play ↗':'Browse project source ↗';
-      dialog.showModal();
-    });
-    document.getElementById('dialog-close').addEventListener('click',()=>dialog.close());
-    dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
-    const navToggle=document.getElementById('mobile-nav-toggle');
-    const navLinks=document.querySelector('.nav-links');
-    navToggle.addEventListener('click',()=>{const open=navLinks.classList.toggle('mobile-open');navToggle.setAttribute('aria-expanded',String(open));});
-    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('mobile-open');navToggle.setAttribute('aria-expanded','false');}));
-    const tapStart=document.getElementById('tap-start'),tapTarget=document.getElementById('tap-target');
-    const tapCount=document.getElementById('tap-count'),tapTime=document.getElementById('tap-time'),tapRate=document.getElementById('tap-rate');
-    let tapStarted=0,taps=0,tapTimer=null;
-    function renderTap(){const elapsed=Math.max(0,(performance.now()-tapStarted)/1000),remaining=Math.max(0,10-elapsed);tapTime.textContent=remaining.toFixed(1);tapRate.textContent=(taps/Math.max(.1,Math.min(elapsed,10))).toFixed(1);
-      if(remaining<=0){clearInterval(tapTimer);tapTimer=null;tapTarget.disabled=true;tapTarget.textContent='Time is up';tapStart.disabled=false;tapStart.textContent='Play Again';document.getElementById('tap-feedback').textContent='Finished: '+taps+' taps in 10 seconds.';}}
-    tapStart.addEventListener('click',()=>{clearInterval(tapTimer);taps=0;tapStarted=performance.now();tapCount.textContent='0';tapTime.textContent='10.0';tapRate.textContent='0.0';tapTarget.disabled=false;tapTarget.textContent='TAP HERE';tapStart.disabled=true;tapTimer=setInterval(renderTap,50);});
-    tapTarget.addEventListener('click',()=>{if(tapTarget.disabled)return;if(performance.now()-tapStarted>=10000){renderTap();return;}taps++;tapCount.textContent=String(taps);renderTap();});
-
   </script>
+  <script src="js/portfolio.js"></script>
+  <script src="js/project-terminal.js"></script>
 </body>
 </html>

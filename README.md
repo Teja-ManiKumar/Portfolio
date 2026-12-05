@@ -1,42 +1,15 @@
-# Teja ManiKumar · Cosmic Portfolio
+# Teja ManiKumar
 
-This is a **theme-faithful restoration**, not a visual redesign. The original user-supplied HTML portfolio is the styling and layout foundation.
+My portfolio brings together five Android releases and eight public projects. The homepage pairs my original animated solar system with a small terminal for exploring three of those projects. [Visit the portfolio](https://teja-manikumar.github.io/Portfolio/) · [GitHub](https://github.com/Teja-ManiKumar) · [Google Play](https://play.google.com/store/apps/developer?id=GodDolphin)
 
-## Visual identity intentionally preserved
+## Explore
 
-- The **entire first CSS stylesheet** is byte-for-byte identical to the original uploaded portfolio source.
-- The original deep-space photo reference: `media/another space img.jpg`, already retained in the repository.
-- Original palette: cyan `#00f2ff`, purple `#bd93f9`, gold `#ffcc00`, and pink `#ff79c6`.
-- Original orbiting solar-system hero, twinkling star canvas, translucent project cards, typography, stat bar, educational section, and visual rhythm.
-- Additional functional elements are scoped to a **second stylesheet** using the original color variables.
+- Choose Aerodynamics Lab, MEG, or Snap Notes in the project terminal. Drag the character model or focus it and use the arrow keys to turn it. Rotation can be paused and starts paused when the visitor prefers reduced motion.
+- Enter `help` for the command list, `view meg` to switch models, or `find offline` to search the full index. Each project links to its repository or Play listing.
+- The ten-second tap challenge, standalone solar study, and original soundtrack are available on the page. Playback starts when the visitor presses Play.
 
-## Functional improvements
+## Run locally
 
-- Corrected owner name: **Teja ManiKumar**, including metadata and page title.
-- 5 direct Google Play releases, 8 actual public source repositories across both GitHub accounts.
-- 13 searchable/filterable cosmic project cards and project details dialog.
-- 10-second tapping mini-game (a browser example, not a copy of the full Android game).
-- Launchable original solar-system HTML demo at `demos/solar-system.html`.
-- Responsive mobile navigation and accurate project descriptions.
-- No links to unrelated TejaAlla repositories or invented contact information.
+Open `index.html` in a browser, or serve the repository directory with `python -m http.server`. Run `npm test` for the repository checks. The site uses plain HTML, CSS, and JavaScript and has no build step.
 
-Card visuals are decorative **not actual app screenshots**; official product imagery is available on Google Play. Research software is not represented as physically validated.
-
-## Run and verify
-
-This is a static HTML site. Open `index.html` or serve it using a static web server. Run:
-
-```bash
-npm test
-```
-
-The GitHub workflow runs these checks on PRs and pushes to `main`.
-
-
-## Original soundtrack restored
-
-The original **Deep Space Sound Stream** player uses the existing `media/audio khaleja.mp3` with native play/pause/volume controls, looping, and its original download link. Audio does not autoplay. Verify that you have distribution rights for this recording before publicly hosting or offering it for download.
-
-## Original solar animation retained
-
-The animated 2D solar-system canvas is kept exactly as it was before the Three.js enhancement, with the original background, palette, layout, and source JavaScript untouched. No Three.js runtime or 3D controls are loaded.
+The project index in `index.html` supplies the text and destinations for the cards, detail dialogs, search, and featured terminal. The original 2D solar renderer and theme stylesheet are in the same file. The project terminal draws its own character models in `js/project-terminal.js`.
