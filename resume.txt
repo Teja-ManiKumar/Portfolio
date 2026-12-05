@@ -1,55 +1,73 @@
-TEJA MANIKUMAR
-Software Developer | Android Apps, Games & Engineering Tools
+Teja ManiKumar
+Independent software developer
 Visakhapatnam, Andhra Pradesh, India
 
-PORTFOLIO: https://github.com/god88844-hub/Portfolio
-PRIMARY GITHUB: https://github.com/god88844-hub
-EARLIER PUBLIC REPOSITORIES: https://github.com/saikumar1982
-CONTACT: See the current support contact in the Google Play developer profile.
+GitHub   https://github.com/Teja-ManiKumar
+Work     https://teja-manikumar.github.io/Portfolio/
+Android  https://play.google.com/store/apps/developer?id=GodDolphin
+Archive  https://github.com/saikumar1982
 
 PROFILE
-I publish Android apps and games, build terminal-based software and experiment
-with engineering simulations. My public source repositories document both
-software progress and remaining engineering validation work.
 
-PUBLISHED ANDROID APPS AND GAMES
-FF Sensi AI — Mobile sensitivity tuning tool
-https://play.google.com/store/apps/details?id=com.ffsensiai.app
-FF AI (AimForge) — Gaming settings guidance
-https://play.google.com/store/apps/details?id=com.aimforge.aimforge_ai
-Snap Notes — Offline screenshot notes and checklists
+I build tools for working with local AI models and exploring engineering
+designs. I also publish Android apps and games under the name GodDolphin.
+
+SELECTED SOFTWARE
+
+MEG
+A terminal coding agent distributed as one Rust binary. It connects to local
+models and cloud providers and keeps sessions and tool activity in the terminal.
+https://github.com/Teja-ManiKumar/MEG
+
+Aerodynamics Lab
+An offline C++ desktop workbench for aircraft design, airflow analysis, and
+flight simulation.
+https://github.com/Teja-ManiKumar/aerodynamics-lab
+
+Electrophysics Lab
+A desktop and browser workbench for simulating circuits, logic, and computing
+architectures with a shared Rust kernel.
+https://github.com/Teja-ManiKumar/electrophysics-lab
+
+ANDROID RELEASES
+
+Snap Notes — Offline screenshot notes and checklists.
 https://play.google.com/store/apps/details?id=com.god88.snapnotes
-Tap Speed — Reflex tapping game
+
+FF Sensi AI — Device-based Free Fire sensitivity tuning.
+https://play.google.com/store/apps/details?id=com.ffsensiai.app
+
+FF AI (AimForge) — A sensitivity coach for mobile players.
+https://play.google.com/store/apps/details?id=com.aimforge.aimforge_ai
+
+Tap Speed — A timed reflex game.
 https://play.google.com/store/apps/details?id=com.god88.tap_slice
-Math Nest — Early-math puzzle game
+
+Math Nest — Early-math puzzles for children.
 https://play.google.com/store/apps/details?id=com.god88.numbernest
 
-SELECTED PUBLIC PROJECTS
-MEG — Native terminal agent harness with Rust and Bun.
-https://github.com/god88844-hub/MEG
-Aerodynamics Lab — Flight simulation and evidence-led validation research.
-https://github.com/god88844-hub/aerodynamics-lab
-Electrophysics Lab — Computing and electronics simulation research.
-https://github.com/god88844-hub/electrophysics-lab
-CrowdSync — Flutter and Kotlin local-network audio synchronization.
+OTHER PUBLIC WORK
+
+CrowdSync — Synchronized audio playback across nearby Android phones.
 https://github.com/saikumar1982/CrowdSync
-Where Is My Bus — Visakhapatnam bus route and ETA project.
-https://github.com/god88844-hub/where-is-my-bus
-Universal Decoder — Neural network model inspection research.
-https://github.com/god88844-hub/universal-decoder
-Trinkets Shore — Jewelry storefront HTML experiment.
-https://github.com/saikumar1982/store
-Level-Up — Original solar-system HTML and web experiments.
+
+Where Is My Bus — Bus routes and stop-by-stop timelines for Visakhapatnam.
+https://github.com/Teja-ManiKumar/where-is-my-bus
+
+Universal Decoder — Tools for inspecting tensors and metadata in model files.
+https://github.com/Teja-ManiKumar/universal-decoder
+
+Level-Up — Browser experiments, including an animated solar system.
 https://github.com/saikumar1982/Level-Up
 
-PROJECT TECHNOLOGIES
-Rust, Bun, Python, JavaScript, HTML/CSS, Flutter/Dart, Kotlin, React,
-Godot, engineering simulation tools, Git and GitHub.
+Trinkets Shore — A jewelry storefront built with HTML and CSS.
+https://github.com/saikumar1982/store
+
+TOOLS
+
+Rust, C++, Python, Flutter, Dart, Kotlin, JavaScript, HTML, CSS, and Git.
 
 EDUCATION AND INTERESTS
-Undergraduate studies: Sri Balaji Degree College.
-Boxing, analytical puzzles and interactive software design.
 
-NOTE
-Private apps are not presented as open-source. Research software is in progress
-and must not be described as physically validated without independent evidence.
+Undergraduate studies at Sri Balaji Degree College.
+National-level boxing and Sudoku.

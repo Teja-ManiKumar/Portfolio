@@ -20,8 +20,13 @@ test('Identity corrected, no unrelated source links',()=>{
 test('Five direct Google Play releases',()=>{
  for(const id of ['com.ffsensiai.app','com.aimforge.aimforge_ai','com.god88.snapnotes','com.god88.tap_slice','com.god88.numbernest'])assert.ok(html.includes('https://play.google.com/store/apps/details?id='+id),id);
 });
-test('Eight authentic repositories',()=>{
- for(const r of ['god88844-hub/MEG','god88844-hub/aerodynamics-lab','god88844-hub/electrophysics-lab','god88844-hub/where-is-my-bus','god88844-hub/universal-decoder','saikumar1982/CrowdSync','saikumar1982/store','saikumar1982/Level-Up'])assert.ok(html.includes('https://github.com/'+r),r);
+test('Project links use the current primary account and the original archive account',()=>{
+ for(const r of ['Teja-ManiKumar/MEG','Teja-ManiKumar/aerodynamics-lab','Teja-ManiKumar/electrophysics-lab','Teja-ManiKumar/where-is-my-bus','Teja-ManiKumar/universal-decoder','saikumar1982/CrowdSync','saikumar1982/store','saikumar1982/Level-Up'])assert.ok(html.includes('https://github.com/'+r),r);
+ for(const file of ['index.html','resume.txt','instagram_bio.txt','README.md']) {
+   const text = readFileSync(new URL('../'+file, import.meta.url),'utf8');
+   assert.ok(text.includes('https://github.com/Teja-ManiKumar'), file);
+   assert.doesNotMatch(text, /github\.com\/god88844-hub\b/i, file);
+ }
 });
 test('Thirteen discoverable projects and playable paths',()=>{
  assert.equal((html.match(/class="project-card"/g)||[]).length,13);

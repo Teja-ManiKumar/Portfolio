@@ -1,12 +1,16 @@
-TEJA MANIKUMAR — SHORT SOCIAL BIO
-Apps & games on Google Play. Building MEG, simulation labs and interactive tools.
-Projects: https://github.com/god88844-hub/Portfolio
+SHORT BIO
+Teja ManiKumar
+I build MEG, flight simulation tools, and Android apps.
+On Google Play as GodDolphin.
+
+PROFILE LINK
+https://teja-manikumar.github.io/Portfolio/
 
 LONG BIO
-I'm Teja ManiKumar, an independent software developer working on Android
-apps, games, local-first tools and engineering simulation research.
-Explore my public source and playable examples at:
-https://github.com/god88844-hub/Portfolio
+I’m Teja ManiKumar, a software developer in Visakhapatnam. I build MEG for
+working with AI models in the terminal and Aerodynamics Lab for exploring
+aircraft designs. I publish Android apps and games as GodDolphin.
 
-Primary GitHub: https://github.com/god88844-hub
-Early public projects: https://github.com/saikumar1982
+GitHub        https://github.com/Teja-ManiKumar
+Earlier work  https://github.com/saikumar1982
+Google Play   https://play.google.com/store/apps/developer?id=GodDolphin
