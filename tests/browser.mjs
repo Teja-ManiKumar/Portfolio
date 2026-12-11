@@ -15,7 +15,7 @@ async function ax(page, label) {
 for (const engine of requested) {
   test(engine + ' portfolio flows at /Portfolio/', {timeout: 120000}, async t => {
     assert.ok(engines[engine], 'Unknown browser: ' + engine);
-    const {server, base} = await openServer();
+    const {server, base} = await openServer({publicTracks:false});
     let browser;
     try {
       const channel = engine === 'chromium' ? process.env.PORTFOLIO_CHROMIUM_CHANNEL : undefined;
@@ -313,7 +313,7 @@ for (const engine of requested) {
 }
 
 test('Active scenes animate, freeze on pause, and respond to touch', {timeout:45000}, async () => {
-  const {server,base}=await openServer();
+  const {server,base}=await openServer({publicTracks:false});
   let browser;
   try {
     browser=await chromium.launch({channel:process.env.PORTFOLIO_CHROMIUM_CHANNEL});
@@ -354,7 +354,7 @@ test('Active scenes animate, freeze on pause, and respond to touch', {timeout:45
   }
 });
 test('Case studies keep every word readable through narrow, wide and enlarged layouts', {timeout:45000}, async () => {
-  const {server,base}=await openServer();
+  const {server,base}=await openServer({publicTracks:false});
   let browser;
   try {
     browser=await chromium.launch({channel:process.env.PORTFOLIO_CHROMIUM_CHANNEL});
@@ -391,7 +391,7 @@ test('Case studies keep every word readable through narrow, wide and enlarged la
 });
 
 test('Project links open the appropriate scenes and preserve browser history', {timeout:65000}, async () => {
-  const {server,base}=await openServer();
+  const {server,base}=await openServer({publicTracks:false});
   let browser;
   try {
     browser=await chromium.launch({channel:process.env.PORTFOLIO_CHROMIUM_CHANNEL});
@@ -462,7 +462,7 @@ test('Project links open the appropriate scenes and preserve browser history', {
 });
 
 test('Selected planets stay centered at zoom and manual panning releases follow', {timeout:35000}, async () => {
-  const {server,base}=await openServer();
+  const {server,base}=await openServer({publicTracks:false});
   let browser;
   try{
     browser=await chromium.launch({channel:process.env.PORTFOLIO_CHROMIUM_CHANNEL});
@@ -501,6 +501,59 @@ test('Selected planets stay centered at zoom and manual panning releases follow'
     await page.getByRole('button',{name:'Reset view'}).click();
     assert.equal(await page.getByRole('slider',{name:'Zoom'}).inputValue(),'1');
   }finally{
+    await browser?.close();
+    await new Promise(resolve=>server.close(resolve));
+  }
+});
+
+test('Hosted Resonance plays both public tracks and reacts without a local companion', {timeout:40000}, async () => {
+  const {server,base}=await openServer();
+  let browser;
+  try {
+    browser=await chromium.launch({channel:process.env.PORTFOLIO_CHROMIUM_CHANNEL});
+    const page=await browser.newPage({viewport:{width:390,height:844}});
+    await page.addInitScript(()=>localStorage.setItem('portfolio-soundtrack-v4','{"paused":true}'));
+    const hosted='http://portfolio.test/Portfolio/';
+    const seen=new Set();
+    await page.route(hosted+'**',async route=>{
+      const relative=route.request().url().slice(hosted.length);
+      seen.add(relative);
+      const response=await route.fetch({url:base+relative});
+      await route.fulfill({response});
+    });
+    await page.goto(hosted);
+    const dock=page.getByRole('complementary',{name:'Soundtrack'});
+    const canvas=dock.locator('canvas');
+    await page.waitForFunction(()=>document.querySelector('#soundtrack canvas')?.dataset.signal==='0');
+    const resting=await canvas.evaluate(el=>el.toDataURL());
+    await dock.getByRole('button',{name:'Play',exact:true}).click();
+    async function liveSignal(name) {
+      await page.waitForFunction(name=>{
+        const audio=document.querySelector('#cosmic-audio'), art=document.querySelector('#soundtrack canvas');
+        return audio.currentSrc.endsWith('/media/audio/'+name+'.mp3') && audio.currentTime>.2 &&
+          !audio.paused && Number(art.dataset.rms)>.005;
+      },name);
+    }
+    await liveSignal('khaleja');
+    assert.notEqual(await canvas.evaluate(el=>el.toDataURL()),resting);
+    await dock.getByRole('button',{name:'Next track'}).click();
+    await liveSignal('interstellar');
+    assert.equal(await dock.locator('#sound-track').textContent(),'Interstellar');
+    assert.equal(await dock.getByRole('link',{name:'Download current track'}).count(),0);
+    await dock.getByRole('button',{name:'Pause',exact:true}).click();
+    await page.waitForFunction(()=>document.querySelector('#soundtrack canvas').dataset.signal==='0');
+    await page.goto(hosted+'#contact');
+    await dock.waitFor();
+    await page.waitForFunction(()=>{
+      const dock=document.querySelector('#soundtrack').getBoundingClientRect();
+      const viewport=document.body.getBoundingClientRect();
+      const phone=document.querySelector('#contact-phone').getBoundingClientRect();
+      return window.scrollY===0 && viewport.top===0 && Math.abs(viewport.bottom-dock.top)<1 &&
+        phone.top>=0 && phone.bottom<=dock.top;
+    });
+    assert.equal(await page.locator('#contact-phone').textContent(),'xxxxxxxxxx');
+    assert.ok(![...seen].some(path=>path.startsWith('media/local-audio')));
+  } finally {
     await browser?.close();
     await new Promise(resolve=>server.close(resolve));
   }

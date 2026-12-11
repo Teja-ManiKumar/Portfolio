@@ -7,7 +7,7 @@ import identityMath from '../js/numerical-identity.js';
 const options = {channel:process.env.PORTFOLIO_CHROMIUM_CHANNEL};
 
 async function withBrowser(run, launch = {}) {
-  const {server,base} = await openServer();
+  const {server,base} = await openServer({publicTracks:false});
   let browser;
   try {
     browser = await chromium.launch({...options, ...launch});

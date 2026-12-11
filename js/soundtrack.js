@@ -20,7 +20,7 @@
     if (local) {
       const manifest = await fetch(new URL('media/local-audio.json', base), {cache:'no-store'})
         .then(response => response.ok ? response.json() : null).catch(() => null);
-      if (manifest?.installed === true) tracks.push(
+      if (manifest?.installed === true) tracks.splice(0, tracks.length,
         {title:'Khaleja', url:'media/local-audio/audio%20khaleja.mp3', download:true},
         {title:'Interstellar', url:'media/local-audio/interstellar.mpeg', download:true}
       );

@@ -25,7 +25,12 @@ test('The soundtrack is configurable and uses one audio element', () => {
   assert.ok(player.includes("window.addEventListener('pagehide'"));
   assert.match(player, /audio%20khaleja\.mp3/);
   assert.match(player, /interstellar\.mpeg/);
-  assert.match(read('js/site-config.js'), /approvedTracks: \[\]/);
+  const config = read('js/site-config.js');
+  const publicTracks = [...config.matchAll(/url:'(media\/audio\/[^']+)'/g)].map(match=>match[1]);
+  assert.deepEqual(publicTracks, ['media/audio/khaleja.mp3','media/audio/interstellar.mp3']);
+  for (const track of publicTracks) {
+    assert.ok(statSync(new URL('../' + track, import.meta.url)).size > 1000, track);
+  }
 });
 
 test('Every terminal model has a project with a real destination and description', () => {

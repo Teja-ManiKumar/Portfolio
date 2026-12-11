@@ -8,7 +8,7 @@ const types = {
   '.woff2': 'font/woff2', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.pdf': 'application/pdf', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.mpeg': 'audio/mpeg'
 };
 
-export function openServer() {
+export function openServer({publicTracks = true} = {}) {
   const server = createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
     const root = '/Portfolio/';
@@ -20,7 +20,10 @@ export function openServer() {
       return;
     }
     try {
-      const body = await readFile(new URL(path, assets));
+      const file = await readFile(new URL(path, assets));
+      const body = !publicTracks && path === 'js/site-config.js'
+        ? Buffer.from(file.toString().replace(/approvedTracks: \[[\s\S]*?\],/, 'approvedTracks: [],'))
+        : file;
       const headers = {'Content-Type': types[extname(path)] ?? 'application/octet-stream', 'Accept-Ranges': 'bytes'};
       const range = req.headers.range?.match(/^bytes=(\d+)-(\d*)$/);
       if (range) {

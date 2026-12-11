@@ -190,7 +190,7 @@ test('Resonance keeps its clock and selected track across documents and stops at
 
 
 test('Contact and all homepage navigation use one viewport with the original soundtrack installed', {timeout:65000}, async () => {
-  const {server,base}=await openServer();
+  const {server,base}=await openServer({publicTracks:false});
   let browser;
   try {
     browser=await chromium.launch({channel:process.env.PORTFOLIO_CHROMIUM_CHANNEL});

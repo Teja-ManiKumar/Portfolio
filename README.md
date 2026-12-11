@@ -14,6 +14,10 @@ Open [the homepage](http://127.0.0.1:8000/) or [its geometry inspector](http://1
 
 The site links to the redacted public résumé at media/teja-resume.pdf.
 
+### Soundtrack and Resonance
+
+The public player ships with the supplied Khaleja and Interstellar recordings. Press **Play** if the browser requires a gesture. The Resonance artwork responds to playback and rests when paused or when reduced motion is enabled.
+
 ### Install the optional local soundtrack
 
 Extract **Portfolio-Release-local-audio.zip** directly into that same **Portfolio** folder. Accept the replacement of `media/local-audio.json`. Then reload the loopback preview. The Resonance dock shows the track, previous and next controls, play, mute, real playback progress, and authorized downloads. Its artwork remains static with reduced motion or without Web Audio. The site attempts playback once when allowed by the browser. Use **Play** if the browser requires a gesture. A manual pause survives reloads.
@@ -22,7 +26,7 @@ Extract **Portfolio-Release-local-audio.zip** directly into that same **Portfoli
 Expand-Archive -LiteralPath 'C:\path\Portfolio-Release-local-audio.zip' -DestinationPath (Get-Location).Path -Force
 ```
 
-Keep this overlay in a separate preview copy. The two original files are at `media/local-audio/audio khaleja.mp3` and `media/local-audio/interstellar.mpeg`. The public repository ZIP ships without them. On loopback, the manifest controls whether the private tracks are offered. On a hosted origin, only `approvedTracks` from `js/site-config.js` can appear.
+Keep this overlay in a separate preview copy. The two original files are at `media/local-audio/audio khaleja.mp3` and `media/local-audio/interstellar.mpeg`. The companion uses its own files and download controls. On loopback, installing it selects the companion copies instead of the public playlist. The hosted site uses `approvedTracks` from `js/site-config.js`.
 
 Before publishing any recording, secure permission to redistribute it, retain the required attribution or license, place it under `media/` on the same origin, and add a record such as `{title: 'Track title', url: 'media/approved-track.mp3', download: false}` to `approvedTracks`. Set `download: true` only for an authorized download. Playback continues across sections of the same homepage. Each route mounts its own audio element. The selected track and explicit pause persist in this browser, while the playback position is saved per track in the current tab. A completed track stays selected and stopped. Press Play to replay it, or choose another track. Case studies and the two studies restore that position and attempt playback only when local pause and browser policy allow it. A document change can cause an audible gap or require Play again.
 

@@ -49,7 +49,7 @@ function differences(old, next, lastRow = old.height) {
 }
 
 test('Desktop and phone compositions match the reviewed screenshots', {timeout: 90000}, async t => {
-  const {server, base} = await openServer();
+  const {server, base} = await openServer({publicTracks:false});
   let browser;
   try {
     browser = await chromium.launch({channel: process.env.PORTFOLIO_CHROMIUM_CHANNEL});
