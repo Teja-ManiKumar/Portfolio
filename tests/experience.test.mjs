@@ -27,7 +27,7 @@ test('The soundtrack is configurable and uses one audio element', () => {
   assert.match(player, /interstellar\.mpeg/);
   const config = read('js/site-config.js');
   const publicTracks = [...config.matchAll(/url:'(media\/audio\/[^']+)'/g)].map(match=>match[1]);
-  assert.deepEqual(publicTracks, ['media/audio/khaleja.mp3','media/audio/interstellar.mp3']);
+  assert.deepEqual(publicTracks, ['media/audio/khaleja.mp3','media/audio/interstellar.mp3','media/audio/oppenheimer.mp3']);
   for (const track of publicTracks) {
     assert.ok(statSync(new URL('../' + track, import.meta.url)).size > 1000, track);
   }

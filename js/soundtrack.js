@@ -1,7 +1,7 @@
 (() => {
   const base = new URL('../', document.currentScript.src);
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-  const tracks = [...portfolioConfig.approvedTracks];
+  let tracks = portfolioConfig.approvedTracks;
   if (!local && !tracks.length) return;
 
   const preferenceKey = 'portfolio-soundtrack-v4';
@@ -20,10 +20,13 @@
     if (local) {
       const manifest = await fetch(new URL('media/local-audio.json', base), {cache:'no-store'})
         .then(response => response.ok ? response.json() : null).catch(() => null);
-      if (manifest?.installed === true) tracks.splice(0, tracks.length,
-        {title:'Khaleja', url:'media/local-audio/audio%20khaleja.mp3', download:true},
-        {title:'Interstellar', url:'media/local-audio/interstellar.mpeg', download:true}
-      );
+      if (manifest?.installed === true) {
+        const companion = [
+          {title:'Khaleja', url:'media/local-audio/audio%20khaleja.mp3', download:true},
+          {title:'Interstellar', url:'media/local-audio/interstellar.mpeg', download:true},
+        ];
+        tracks = [...companion, ...tracks.filter(track => !companion.some(copy => copy.title === track.title))];
+      }
     }
     if (!tracks.length) return;
     const bar = document.createElement('aside');

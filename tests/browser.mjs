@@ -506,7 +506,7 @@ test('Selected planets stay centered at zoom and manual panning releases follow'
   }
 });
 
-test('Hosted Resonance plays both public tracks and reacts without a local companion', {timeout:40000}, async () => {
+test('Hosted Resonance plays all three public tracks and reacts without a local companion', {timeout:40000}, async () => {
   const {server,base}=await openServer();
   let browser;
   try {
@@ -534,11 +534,12 @@ test('Hosted Resonance plays both public tracks and reacts without a local compa
           !audio.paused && Number(art.dataset.rms)>.005;
       },name);
     }
-    await liveSignal('khaleja');
-    assert.notEqual(await canvas.evaluate(el=>el.toDataURL()),resting);
-    await dock.getByRole('button',{name:'Next track'}).click();
-    await liveSignal('interstellar');
-    assert.equal(await dock.locator('#sound-track').textContent(),'Interstellar');
+    for (const [index,title] of ['Khaleja','Interstellar','Oppenheimer','Khaleja'].entries()) {
+      if (index) await dock.getByRole('button',{name:'Next track'}).click();
+      await liveSignal(title.toLowerCase());
+      assert.equal(await dock.locator('#sound-track').textContent(),title);
+      assert.notEqual(await canvas.evaluate(el=>el.toDataURL()),resting);
+    }
     assert.equal(await dock.getByRole('link',{name:'Download current track'}).count(),0);
     await dock.getByRole('button',{name:'Pause',exact:true}).click();
     await page.waitForFunction(()=>document.querySelector('#soundtrack canvas').dataset.signal==='0');
