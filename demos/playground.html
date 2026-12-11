@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <title>Playground | Teja ManiKumar</title>
+  <meta name="description" content="Six interactive studies of fluid flow, lift, electric fields, chaos, ocean waves and RC circuits.">
+  <link rel="canonical" href="https://teja-manikumar.github.io/Portfolio/demos/playground.html">
+  <link rel="icon" href="../media/orbit.png" type="image/png">
+  <link rel="stylesheet" href="../styles/portfolio.css">
+  <link rel="stylesheet" href="../styles/scenes.css">
+
+  <script>
+    (() => {
+      const id = location.hash.slice(1);
+      const legacy = {'circuit-title':'rc','circuit-resistance':'rc','circuit-plot':'rc','flow-control':'flow',
+        'dipole-control':'dipole','lorenz-control':'lorenz','ocean-control':'ocean'};
+      const scene = legacy[id] || id.split('-')[0];
+      document.documentElement.dataset.openingScene = ['flow','wing','dipole','lorenz','ocean','rc'].includes(scene) ? scene : 'flow';
+    })();
+  </script>
+  <noscript><style>.experiment-scene canvas { display: none; }</style></noscript>
+  <script src="../js/visual-math.js" defer></script>
+  <script src="../js/motion.js" defer></script>
+  <script src="../js/waves.js" defer></script>
+  <script src="../js/experiments-math.js" defer></script>
+  <script src="../js/lab-models.js" defer></script>
+  <script src="../js/wing-flow.js" defer></script>
+  <script src="../js/experiments.js" defer></script>
+  <script src="../js/site-config.js" defer></script>
+  <script src="../js/soundtrack.js" defer></script>
+  <script src="../js/inspect.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><nav class="container nav-bar" aria-label="Main navigation">
+    <a class="wordmark" href="../index.html"><span class="orbit-mark" aria-hidden="true"></span>Teja ManiKumar</a>
+    <a class="text-link" href="../index.html#playground">Back to portfolio</a>
+  </nav></header>
+  <main id="main" class="container study-page experiments" tabindex="-1">
+    <div class="study-heading">
+      <h1>Playground</h1>
+      <div class="scene-toolbar">
+        <nav aria-label="Experiments" class="experiment-nav">
+          <a href="#flow">Cylinder</a>
+          <a href="#wing">Wing</a>
+          <a href="#dipole">Electric field</a>
+          <a href="#lorenz">Lorenz</a>
+          <a href="#ocean">Waves</a>
+          <a href="#rc">Capacitor</a>
+        </nav>
+        <div class="scene-actions" hidden><button type="button" id="study-motion">Pause motion</button><button type="button" id="study-reset">Reset</button><button type="button" id="study-visuals">Pause visuals</button></div>
+      </div>
+    </div>
+    <section id="flow" data-experiment="flow" class="experiment" aria-labelledby="flow-title">
+      <figure class="experiment-scene">
+        <canvas width="800" height="480" aria-hidden="true"></canvas>
+        <figcaption>Track the motion of the fluid around a solid cylinder.</figcaption>
+      </figure>
+      <div class="experiment-copy">
+        <h2 id="flow-title">Cylinder flow</h2>
+        <div class="experiment-controls" hidden>
+          <div class="scene-range"><label for="flow-control">Freestream direction</label><span data-value="heading">9°</span>
+            <input id="flow-control" data-param="heading" data-unit="°" type="range" min="-65" max="65" step="1" value="9"></div>
+          <div class="scene-range"><label for="flow-speed">Freestream speed</label><span data-value="speed">1.25 units/s</span>
+            <input id="flow-speed" data-param="speed" data-unit=" units/s" type="range" min="0.35" max="2.8" step="0.05" value="1.25"></div>
+          <div class="scene-range"><label for="flow-circulation">Circulation</label><span data-value="circulation">0 units²/s</span>
+            <input id="flow-circulation" data-param="circulation" data-unit=" units²/s" type="range" min="-6" max="6" step="0.25" value="0"></div>
+
+          <p class="scene-readout" id="flow-readout"></p>
+        </div>
+        <details class="scene-notes"><summary>Model notes</summary><p>The ideal model is incompressible, inviscid and two-dimensional. Circulation adds Γ/(2πr) to tangential velocity. Tracers integrate the calculated velocity and are reseeded outside the obstacle. This model omits a boundary layer, viscous wake and separation.</p></details>
+      </div>
+    </section>
+    <section id="wing" data-experiment="wing" class="experiment" aria-labelledby="wing-title">
+      <figure class="experiment-scene">
+        <canvas width="800" height="480" aria-hidden="true"></canvas>
+        <figcaption>Potential-flow streamlines and tracers around a symmetric Joukowski airfoil.</figcaption>
+      </figure>
+      <div class="experiment-copy">
+        <h2 id="wing-title">Thin airfoil</h2>
+        <div class="experiment-controls" hidden>
+          <div class="scene-range"><label for="wing-angle">Angle of attack</label><span data-value="angle">5°</span>
+            <input id="wing-angle" data-param="angle" data-unit="°" type="range" min="-10" max="10" step="0.5" value="5"></div>
+          <div class="scene-range"><label for="wing-speed">Airspeed</label><span data-value="speed">20 m/s</span>
+            <input id="wing-speed" data-param="speed" data-unit=" m/s" type="range" min="0" max="35" step="1" value="20"></div>
+          <p class="scene-readout" id="wing-readout"></p>
+        </div>
+        <details class="scene-notes"><summary>Model notes</summary><p>The outline and velocity field use the same conformal map of a shifted circle. The Kutta condition sets circulation so flow leaves the sharp trailing edge with finite velocity. The lower plot and lift arrow use the separate thin-airfoil approximation, with angle in radians, a one-metre chord, and density 1.225 kg/m³. This educational model assumes inviscid, incompressible flow and small angles. It does not simulate viscosity, turbulence, stall or drag.</p></details>
+      </div>
+    </section>
+    <section id="dipole" data-experiment="dipole" class="experiment" aria-labelledby="dipole-title">
+      <figure class="experiment-scene">
+        <canvas width="800" height="480" aria-hidden="true"></canvas>
+        <figcaption>Drag either charge or use its position sliders.</figcaption>
+      </figure>
+      <div class="experiment-copy">
+        <h2 id="dipole-title">Electric field</h2>
+        <div id="dipole-control" class="experiment-controls" hidden>
+          <div class="scene-range"><label for="dipole-px">Positive charge X</label><span data-value="px">-1.45</span>
+            <input id="dipole-px" data-param="px" data-unit="" type="range" min="-3.5" max="3.5" step="0.05" value="-1.45"></div>
+          <div class="scene-range"><label for="dipole-py">Positive charge Y</label><span data-value="py">0</span>
+            <input id="dipole-py" data-param="py" data-unit="" type="range" min="-1.65" max="1.65" step="0.05" value="0"></div>
+          <div class="scene-range"><label for="dipole-nx">Negative charge X</label><span data-value="nx">1.45</span>
+            <input id="dipole-nx" data-param="nx" data-unit="" type="range" min="-3.5" max="3.5" step="0.05" value="1.45"></div>
+          <div class="scene-range"><label for="dipole-ny">Negative charge Y</label><span data-value="ny">0</span>
+            <input id="dipole-ny" data-param="ny" data-unit="" type="range" min="-1.65" max="1.65" step="0.05" value="0"></div>
+          <div class="scene-range"><label for="dipole-strength">Negative charge magnitude</label><span data-value="strength">1</span>
+            <input id="dipole-strength" data-param="strength" data-unit="" type="range" min="0.35" max="2" step="0.05" value="1"></div>
+
+          <p class="scene-readout" id="dipole-readout"></p>
+        </div>
+        <details class="scene-notes"><summary>Model notes</summary><p>The contours follow the combined softened field. Moving markers show its direction at a fixed drawing speed. They represent neither charge trajectories nor a physical motion of field lines. Softening length is 0.055 model units.</p></details>
+      </div>
+    </section>
+    <section id="lorenz" data-experiment="lorenz" class="experiment" aria-labelledby="lorenz-title">
+      <figure class="experiment-scene">
+        <canvas width="800" height="480" aria-hidden="true"></canvas>
+        <figcaption>Solid and dashed trails start almost at the same point.</figcaption>
+      </figure>
+      <div class="experiment-copy">
+        <h2 id="lorenz-title">Lorenz attractor</h2>
+        <div class="experiment-controls" hidden>
+          <div class="scene-range"><label for="lorenz-control">Initial separation</label><span data-value="delta">0.006</span>
+            <input id="lorenz-control" data-param="delta" data-unit="" type="range" min="0.001" max="0.03" step="0.001" value="0.006"></div>
+          <div class="scene-range"><label for="lorenz-camera">Camera angle</label><span data-value="camera">18°</span>
+            <input id="lorenz-camera" data-param="camera" data-unit="°" type="range" min="-85" max="85" step="1" value="-19"></div>
+
+          <p class="scene-readout" id="lorenz-readout"></p>
+        </div>
+        <details class="scene-notes"><summary>Model notes</summary><p>Fourth-order Runge–Kutta, step 0.01, with σ = 10, ρ = 28 and β = 8/3. The trajectories illustrate sensitive dependence. Long predictions are outside the numerical comparison.</p></details>
+      </div>
+    </section>
+    <section id="ocean" data-experiment="ocean" class="experiment" aria-labelledby="ocean-title">
+      <figure class="experiment-scene">
+        <canvas width="800" height="480" aria-hidden="true"></canvas>
+        <figcaption>Turn the crossing wave or shift its phase to change where crests meet.</figcaption>
+      </figure>
+      <div class="experiment-copy">
+        <h2 id="ocean-title">Crossing waves</h2>
+        <div class="experiment-controls" hidden>
+          <div class="scene-range"><label for="ocean-amplitude">Primary amplitude</label><span data-value="amplitude">0.58</span>
+            <input id="ocean-amplitude" data-param="amplitude" data-unit="" type="range" min="0.1" max="1" step="0.05" value="0.58"></div>
+          <div class="scene-range"><label for="ocean-control">Crossing-wave amplitude</label><span data-value="crossing">0.58</span>
+            <input id="ocean-control" data-param="crossing" data-unit="" type="range" min="0" max="1" step="0.01" value="0.58"></div>
+          <div class="scene-range"><label for="ocean-phase">Relative phase</label><span data-value="phase">60°</span>
+            <input id="ocean-phase" data-param="phase" data-unit="°" type="range" min="0" max="360" step="1" value="60"></div>
+          <div class="scene-range"><label for="ocean-direction">Crossing direction</label><span data-value="direction">-66°</span>
+            <input id="ocean-direction" data-param="direction" data-unit="°" type="range" min="-175" max="175" step="1" value="-66"></div>
+          <div class="scene-range"><label for="ocean-frequency">Crossing-wave frequency</label><span data-value="frequency">1×</span>
+            <input id="ocean-frequency" data-param="frequency" data-unit="×" type="range" min="0.5" max="1.8" step="0.05" value="1"></div>
+
+          <p class="scene-readout" id="ocean-readout"></p>
+        </div>
+        <details class="scene-notes"><summary>Model notes</summary><p>Two linear wave components combine in a dimensionless height field. The surface normal is proportional to (−∂h/∂x, −∂h/∂y, 1). This illustration omits breaking, viscosity and currents.</p></details>
+      </div>
+    </section>
+    <section id="rc" data-experiment="rc" class="experiment" aria-labelledby="circuit-title">
+      <figure class="experiment-scene">
+        <canvas id="circuit-plot" width="800" height="480" aria-hidden="true"></canvas>
+        <figcaption>Change the charge switch and watch current and voltage respond.</figcaption>
+      </figure>
+      <div class="experiment-copy">
+        <h2 id="circuit-title">RC capacitor</h2>
+        <div class="experiment-controls" hidden>
+          <div class="scene-range"><label for="circuit-resistance">Resistance in kΩ</label><span data-value="resistance">10 kΩ</span>
+            <input id="circuit-resistance" data-param="resistance" data-unit=" kΩ" type="range" min="1" max="20" step="1" value="10"></div>
+          <button type="button" id="circuit-mode" aria-pressed="true">Charge circuit</button>
+          <p class="scene-readout" id="rc-readout"></p>
+        </div>
+        <details class="scene-notes"><summary>Model notes</summary><p>A 100 µF capacitor starts uncharged. The resistor and capacitor determine τ = RC. Switching preserves the voltage at the instant of the change. The 5 V supply and components are ideal.</p></details>
+      </div>
+    </section>
+    <p class="experiment-return"><a class="text-link" href="../index.html#terminal">Project terminal</a> <a class="text-link" href="../index.html#interactive">Tap test</a> <a class="text-link" href="solar-system.html">Solar system study</a></p>
+  </main>
+</body>
+</html>

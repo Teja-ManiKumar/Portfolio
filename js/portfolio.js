@@ -1,4 +1,19 @@
 (() => {
+  const relocated = new Map([
+    ['#wing-demo', 'demos/playground.html#wing'],
+    ['#circuit-demo', 'demos/playground.html#rc'],
+    ['#code-meg', 'projects/meg.html#code-meg'],
+    ['#code-aero', 'projects/aerodynamics-lab.html#code-aero'],
+    ['#code-electro', 'projects/electrophysics-lab.html#code-electro'],
+  ]);
+  function redirectLegacyFragment() {
+    const destination = relocated.get(location.hash);
+    if (destination) location.replace(new URL(destination, location.href));
+  }
+  redirectLegacyFragment();
+  window.addEventListener('hashchange',redirectLegacyFragment);
+})();
+(() => {
   const byId = id => document.getElementById(id);
   document.documentElement.classList.add('js-enabled');
 
@@ -13,7 +28,14 @@
 
   menu.addEventListener('click', () => setMenu(!navigation.classList.contains('mobile-open')));
   navigation.addEventListener('click', event => {
-    if (event.target.closest('a')) setMenu(false);
+    const link = event.target.closest('a');
+    if (!link || !navigation.classList.contains('mobile-open')) return;
+    setMenu(false);
+    if (!link.getAttribute('href').startsWith('#')) return;
+    const section = byId(link.hash.slice(1));
+    if (!section) return;
+    section.tabIndex = -1;
+    section.focus({preventScroll: true});
   });
   document.addEventListener('click', event => {
     if (!event.target.closest('.nav-bar')) setMenu(false);
@@ -24,7 +46,7 @@
       menu.focus();
     }
   });
-  matchMedia('(max-width: 600px)').addEventListener('change', () => setMenu(false));
+  matchMedia('(max-width: 670px)').addEventListener('change', () => setMenu(false));
 
   const search = byId('project-search');
   const filters = Array.from(document.querySelectorAll('.filter-btn'));
@@ -81,6 +103,8 @@
 
   const dialog = byId('project-dialog');
   const dialogLink = byId('dialog-link');
+  const preview = byId('dialog-preview');
+  const previewImage = byId('dialog-image');
   document.querySelector('.projects-grid').addEventListener('click', event => {
     const trigger = event.target.closest('.details-trigger');
     if (!trigger) return;
@@ -92,8 +116,14 @@
     byId('dialog-stack').textContent = card.querySelector('.project-stack').textContent;
     dialogLink.href = source.href;
     dialogLink.textContent = source.hostname === 'play.google.com' ? 'View on Google Play' : 'Open repository';
+    preview.hidden = !card.dataset.screenshot;
+    if (!preview.hidden) {
+      previewImage.alt = card.dataset.screenshotAlt;
+      previewImage.src = card.dataset.screenshot;
+    }
     dialog.showModal();
   });
+  dialog.addEventListener('close', () => previewImage.removeAttribute('src'));
   byId('dialog-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
@@ -110,6 +140,10 @@
   let taps = 0;
   let timer;
   document.querySelector('.tap-game').hidden = false;
+  const tap = document.getElementById('interactive');
+  function openTapLink() { if (location.hash === '#interactive') { tap.hidden = false; tap.open = true; tap.scrollIntoView(); } }
+  window.addEventListener('hashchange', openTapLink);
+  openTapLink();
 
   function updateRound() {
     const elapsed = Math.min(performance.now() - startedAt, duration);
@@ -141,31 +175,4 @@
     updateRound();
   });
 
-  // Relative RMS levels from 72 equal sections of the original recording.
-  const levels = [72,90,82,96,81,70,75,72,100,82,67,67,88,92,84,63,72,89,65,74,66,68,87,78,
-    66,73,93,80,73,64,68,66,61,54,54,79,75,54,62,59,59,48,47,63,86,89,71,64,
-    57,63,62,58,43,64,80,57,58,54,46,54,61,60,60,88,80,69,60,64,51,58,63,64];
-  const audio = byId('cosmic-audio');
-  const wave = byId('track-wave');
-  const pen = wave.getContext('2d');
-  if (pen) {
-    function drawTrack() {
-      const fraction = audio.duration ? audio.currentTime / audio.duration : 0;
-      pen.clearRect(0, 0, wave.width, wave.height);
-      const step = wave.width / levels.length;
-      levels.forEach((level, i) => {
-        const height = wave.height * level / 100;
-        pen.fillStyle = i < levels.length * fraction ? '#cfc0ff' : '#766a9b';
-        pen.fillRect(Math.round(i * step), (wave.height - height) / 2, Math.max(1, Math.round(step * .4)), height);
-      });
-    }
-    const resizeWave = new ResizeObserver(() => {
-      const density = Math.min(window.devicePixelRatio || 1, 2);
-      wave.width = Math.round(wave.clientWidth * density);
-      wave.height = Math.round(wave.clientHeight * density);
-      drawTrack();
-    });
-    resizeWave.observe(wave);
-    audio.addEventListener('timeupdate', drawTrack);
-  }
 })();

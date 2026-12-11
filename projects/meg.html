@@ -1,0 +1,129 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <title>MEG | Teja ManiKumar</title>
+  <meta name="description" content="A terminal coding agent that works with local models and cloud APIs.">
+  <link rel="canonical" href="https://teja-manikumar.github.io/Portfolio/projects/meg.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MEG | Teja ManiKumar">
+  <meta property="og:description" content="A terminal coding agent that works with local models and cloud APIs.">
+  <meta property="og:url" content="https://teja-manikumar.github.io/Portfolio/projects/meg.html">
+  <meta property="og:image" content="https://teja-manikumar.github.io/Portfolio/media/projects/meg-workstation.webp">
+  <meta property="og:image:alt" content="MEG workstation showing the local model picker, conversation and background task panes">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../media/orbit.png" type="image/png">
+  <link rel="stylesheet" href="../styles/portfolio.css">
+  <link rel="stylesheet" href="../styles/editorial.css">
+  <script src="../js/site-config.js" defer></script>
+  <script src="../js/soundtrack.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container nav-bar" aria-label="Main navigation">
+      <a class="wordmark" href="../index.html"><span class="orbit-mark" aria-hidden="true"></span>Teja ManiKumar</a>
+      <a class="text-link" href="../index.html#work">All selected work</a>
+    </nav>
+  </header>
+  <main class="container case-page" id="main" tabindex="-1">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div>
+        <div class="exhibit-meta"><span class="project-emblem meg-emblem"><img src="../media/projects/meg.webp" alt="MEG emblem" width="361" height="276"></span><p class="eyebrow">Rust / Terminal</p></div>
+        <h1 id="case-title">MEG</h1>
+        <p class="lede">A terminal coding agent that works with local models and cloud APIs.</p>
+        <a class="btn btn-primary" href="https://github.com/Teja-ManiKumar/MEG">View source on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="exhibit-media">
+        <a href="../media/projects/meg-workstation.webp">
+          <img src="../media/projects/meg-workstation.webp" alt="MEG workstation showing the local model picker, conversation and background task panes" width="1350" height="769" decoding="async">
+        </a>
+        <figcaption>MEG v0.1.0 · Original workstation capture</figcaption>
+      </figure>
+    </section>
+    <div class="case-body">
+      <div>
+        <section aria-labelledby="intent-title">
+          <h2 id="intent-title">What I wanted to explore</h2>
+          <p>I wanted the conversation, commands, and workspace to stay visible while I code. A common interface lets me work with a local model or switch to a cloud provider without changing the editor I use.</p>
+        </section>
+        <section aria-labelledby="design-title">
+          <h2 id="design-title">How it’s built</h2>
+          <p>The Rust application puts provider adapters behind a common interface. The terminal UI and command line share session and tool state through the core. The project documents credential storage per operating system and a local route through Ollama or a compatible server.</p>
+          <ol class="system-flow" aria-label="System flow" role="list">
+            <li>Terminal or CLI</li>
+            <li>Rust session core</li>
+            <li>Provider adapter</li>
+            <li>Local model or cloud API</li>
+          </ol>
+        </section>
+        <section aria-labelledby="challenge-title">
+          <h2 id="challenge-title">Technical challenge</h2>
+          <p>Provider APIs expose different request, streaming, and tool-call formats. The terminal has to keep that activity legible and preserve the working session when a request fails or changes provider.</p>
+        </section>
+      </div>
+      <section id="verification" aria-labelledby="result-title">
+        <h2 id="result-title">Evidence and limits</h2>
+        <p>The v0.5.0 release lists Windows, Linux, and macOS builds alongside SHA-256 checksums. The older screenshot records the local model picker in use. Model quality and tool behavior depend on the selected provider, model, and project configuration.</p>
+        <ul>
+          <li><a href="https://github.com/Teja-ManiKumar/MEG/releases">Published releases</a></li>
+          <li><a href="https://github.com/Teja-ManiKumar/MEG/blob/5ebd4a65980a10b01c005b17f4bad5d742f5be19/README.md#core-capabilities">Architecture and supported providers</a></li>
+          <li><a href="../index.html?model=meg#terminal">Explore the illustrative terminal</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="case-recording" id="coding-run" aria-labelledby="meg-run-title">
+      <h2 id="meg-run-title">A local coding run</h2>
+      <p>MEG v0.5.0, built from revision <a href="https://github.com/Teja-ManiKumar/MEG/tree/5ebd4a65980a10b01c005b17f4bad5d742f5be19"><code>5ebd4a6</code></a>, used a local Ollama model to repair whitespace normalization in a small Node.js fixture. It edited the implementation. The independent test run went from two passing tests to three.</p>
+      <p>The runner stopped with exit 1 after two invalid model actions, so its own verification did not finish. The three passing tests are the result of a separate <code>node --test</code> run.</p>
+      <details class="run-evidence">
+        <summary>View the actual source diff</summary>
+        <pre tabindex="0" aria-label="Diff made during the MEG coding run"><code>--- src/heading.js (before)
++++ src/heading.js (after)
+@@ -1,3 +1,3 @@
+ export function normalizeHeading(text) {
+-  return text.trim();
++  return text.trim().replace(/\s+/g, &#x27; &#x27;);
+ }</code></pre>
+      </details>
+      <p><a class="text-link" href="../media/editorial/meg-local-run.txt">Read the runner output and test results</a></p>
+    </section>
+  <article class="code-article case-source" id="code-meg">
+          <div class="code-story">
+            <p class="eyebrow">MEG</p>
+            <h3>Tool dispatch and mode guard</h3>
+            <p>This portion of MEG’s CLI adapter checks cancellation and rejects tools outside its Plan-mode allowlist. It is one guard within tool execution. It does not show the entire agent loop, tool authorization outside this mode or the operating-system isolation layer.</p>
+            <div class="evidence-links"><a href="https://github.com/Teja-ManiKumar/MEG/releases/tag/v0.5.0">Release v0.5.0</a><a href="#coding-run">Local coding run</a></div>
+          </div>
+          <details class="code-excerpt">
+            <summary>View Rust excerpt</summary>
+            <pre tabindex="0" aria-label="Rust source excerpt"><code>    <span class="syntax-keyword">async</span> fn execute_tool(&amp;self, tool: &amp;str, args: &amp;serde_json::Value) -&gt; Result&lt;String&gt; {
+        anyhow::ensure!(!self.cancel.is_cancelled(), &quot;Run cancelled&quot;);
+        anyhow::ensure!(
+            self.mode != meg_tui::Mode::Plan
+                || matches!(
+                    tool,
+                    &quot;read_file&quot;
+                        | &quot;search_files&quot;
+                        | &quot;grep_files&quot;
+                        | &quot;glob_grep&quot;
+                        | &quot;list_dir&quot;
+                        | &quot;web_fetch&quot;
+                        | &quot;load_mcp_tool&quot;
+                        | &quot;todo&quot;
+                        | &quot;read_skill&quot;
+                        | &quot;delegate&quot;
+                )
+                || tool.starts_with(&quot;mcp:&quot;),
+            &quot;{tool} is disabled in Plan mode; switch to Act with /code&quot;</code></pre>
+            <p><a href="https://github.com/Teja-ManiKumar/MEG/blob/5ebd4a65980a10b01c005b17f4bad5d742f5be19/meg-rs/crates/meg-cli/src/engine.rs#L63-L81">meg-rs/crates/meg-cli/src/engine.rs</a></p>
+            <p class="license-caption"><a href="https://github.com/Teja-ManiKumar/MEG/blob/5ebd4a65980a10b01c005b17f4bad5d742f5be19/LICENSE">MIT · The Meg team</a> <code>5ebd4a6</code> · lines 63–81</p>
+          </details>
+        </article>
+  </main>
+</body>
+</html>

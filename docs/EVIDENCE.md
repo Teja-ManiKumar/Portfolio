@@ -1,0 +1,27 @@
+# Engineering evidence and image provenance
+
+Repository data checked on 11 December 2026. GitHub's classifications are source bytes on the public repository at the time of lookup. They can include generated or vendored files and do not measure personal language proficiency or authorship. Code links are pinned to revisions and the displayed excerpts come from them verbatim. The case screenshots show the versions named in their own captions.
+
+- **MEG.** [Exact source](https://github.com/Teja-ManiKumar/MEG/blob/5ebd4a65980a10b01c005b17f4bad5d742f5be19/meg-rs/crates/meg-cli/src/engine.rs#L63-L81) and [license](https://github.com/Teja-ManiKumar/MEG/blob/5ebd4a65980a10b01c005b17f4bad5d742f5be19/LICENSE). The excerpt is project source credited to The Meg team. Language bytes came from [GitHub's language endpoint](https://api.github.com/repos/Teja-ManiKumar/MEG/languages). [Inspected recent commit](https://github.com/Teja-ManiKumar/MEG/commit/5ebd4a65980a10b01c005b17f4bad5d742f5be19).
+- **Aerodynamics Lab.** [Exact source](https://github.com/Teja-ManiKumar/aerodynamics-lab/blob/63528f64229de71654313ff20c19726332d004a5/packages/engineering-core/src/live_aero_vlm_cad.cpp#L211-L217) and [license](https://github.com/Teja-ManiKumar/aerodynamics-lab/blob/63528f64229de71654313ff20c19726332d004a5/LICENSE). The excerpt is project source credited to Teja-ManiKumar. Language bytes came from [GitHub's language endpoint](https://api.github.com/repos/Teja-ManiKumar/aerodynamics-lab/languages). [Inspected recent commit](https://github.com/Teja-ManiKumar/aerodynamics-lab/commit/63528f64229de71654313ff20c19726332d004a5).
+- **Electrophysics Lab.** [Exact source](https://github.com/Teja-ManiKumar/electrophysics-lab/blob/449cd00582bb69ed0e8db77168444d7d8bc436e4/crates/ep-kernel/ep-circuit/src/transient.rs#L1030-L1037) and [license](https://github.com/Teja-ManiKumar/electrophysics-lab/blob/449cd00582bb69ed0e8db77168444d7d8bc436e4/LICENSE). The excerpt is project source credited to Invention Lab contributors. Language bytes came from [GitHub's language endpoint](https://api.github.com/repos/Teja-ManiKumar/electrophysics-lab/languages). [Inspected recent commit](https://github.com/Teja-ManiKumar/electrophysics-lab/commit/bf768d2c0cc4d9ba47d7b0c8a95e748792ddbb98).
+
+The three excerpts are now in the case studies. MEG shows cancellation and Plan-mode tool dispatch, Aerodynamics Lab shows its vortex-lattice influence matrix, and Electrophysics Lab shows current stamping in the transient solver. The homepage links directly to each excerpt.
+
+The original UIUC PNG was copied byte for byte from the Aerodynamics Lab revision shown on the case study. The verified figure concerns the reported propeller and tunnel conditions.
+
+## Portraits
+
+- Nikola Tesla, photograph by Napoleon Sarony, c. 1893. Public Domain Mark. [Wikimedia Commons description and rights](https://commons.wikimedia.org/wiki/File:Nikola_Tesla_by_Sarony_c1893.jpg).
+- Albert Einstein, photograph by Ferdinand Schmutzer, 1921. [Saxon Academy archival record and rights](https://archiv.saw-leipzig.de/saw-archive/publikationen-quellen/quellen/portrait-albert-einstein) and [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Einstein_1921_portrait2.jpg).
+- Leonardo da Vinci, portrait attributed to Francesco Melzi, c. 1515–18, Royal Collection. Public-domain work and reproduction as catalogued on Commons. [Wikimedia Commons description and rights](https://commons.wikimedia.org/wiki/File:A_portrait_of_Leonardo,_by_Francesco_Melzi.jpg).
+- A. P. J. Abdul Kalam, photograph by Lijesh K, 26 August 2008. The site uses a resized WebP from the photographer's original upload, visually displayed in grayscale. The WebP is distributed under CC BY-SA 3.0. [Wikimedia Commons attribution](https://commons.wikimedia.org/wiki/File:A._P._J._Abdul_Kalam_in_2008.jpg) · [Photographer's original upload](https://upload.wikimedia.org/wikipedia/commons/archive/b/b0/20151015004347%21A._P._J._Abdul_Kalam_in_2008.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- Aryabhata, a photograph of the sculpture at Central Kund, IUCAA, Pune. The source history identifies Commons uploader Mukerjee and dates the exposure to May 2006. The photographer released the photograph into the public domain. Commons documents the Indian Copyright Act's freedom-of-panorama provision for the sculpture itself. The site uses a resized WebP displayed in grayscale. [Photograph and rights](https://commons.wikimedia.org/wiki/File:2064_aryabhata-crp.jpg) · [Indian Copyright Act, section 52(1)(t)](https://ipindia.gov.in/acts/copyright-act-1957/section-52-2).
+
+The Aryabhata image depicts a later artistic representation. The five accompanying passages are personal reflections by Teja ManiKumar.
+
+- The supplied Git Wrapped 2026 image is a separate third-party recap. Its statistics are presented as reported and the image is preserved unchanged. The supplied GitHub handle returned public HTTP 404. The portfolio's active GitHub and earlier-project archive were checked separately.
+
+## MEG coding run
+
+MEG edited the isolated fixture with the local qwen2.5-coder:7b model. The tool runner exited 1 on unrecognized actions after the edit. Independent checks went from 2/3 to 3/3. The old workstation picture records the model picker. The [runner output and real diff](../media/editorial/meg-local-run.txt) document the coding run.

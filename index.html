@@ -1,961 +1,475 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#060912">
-  <title>Teja ManiKumar | Developer Portfolio</title>
+  <meta name="theme-color" content="#050505">
   <meta name="author" content="Teja ManiKumar">
-  <meta name="description" content="Software by Teja ManiKumar, an independent developer in Visakhapatnam. Explore MEG, Aerodynamics Lab, and five Android apps and games on Google Play.">
-  <link rel="preload" as="font" href="media/fonts/outfit.woff2" type="font/woff2" crossorigin>
+  <title>Teja ManiKumar | Developer, Builder, Explorer</title>
+  <meta name="description" content="Teja ManiKumar’s portfolio of engineering projects, Android apps, photography, and experiments inspired by space and the ocean.">
+  <link rel="canonical" href="https://teja-manikumar.github.io/Portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Teja ManiKumar | Beyond the Known">
+  <meta property="og:description" content="Engineering projects, photography, and a curiosity for space and the ocean.">
+  <meta property="og:url" content="https://teja-manikumar.github.io/Portfolio/">
+  <meta property="og:image" content="https://teja-manikumar.github.io/Portfolio/media/social-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Teja ManiKumar’s portfolio beside a monochrome illustration of the solar system">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Teja ManiKumar | Beyond the Known">
+  <meta name="twitter:description" content="Engineering workbenches, optical and orbital studies, and original photography.">
+  <meta name="twitter:image" content="https://teja-manikumar.github.io/Portfolio/media/social-preview.jpg">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Teja ManiKumar",
+      "url": "https://teja-manikumar.github.io/Portfolio/",
+      "image": "https://teja-manikumar.github.io/Portfolio/media/gallery/teja-by-the-water.webp",
+      "sameAs": ["https://github.com/Teja-ManiKumar"]
+    }
+  </script>
+  <link rel="icon" href="media/orbit.png" type="image/png">
   <link rel="preload" as="font" href="media/fonts/inter.woff2" type="font/woff2" crossorigin>
-  <style>
-    /* ----------------------------------------------------
-       Premium Space-Theme Variables & Cosmic CSS Variables
-       ---------------------------------------------------- */
-    :root {
-      --bg-dark: hsl(230, 60%, 2%);
-      --card-bg: rgba(6, 8, 20, 0.65);
-      --card-border: rgba(0, 242, 255, 0.08);
-      --card-hover-border: rgba(0, 242, 255, 0.4);
-      
-      --accent-neon: #00f2ff;       /* Space Cyan */
-      --accent-purple: #bd93f9;     /* Cosmic Violet */
-      --accent-sun: #ffcc00;        /* Stellar Gold */
-      --accent-nebula: #ff79c6;     /* Nebula Pink */
-      
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      
-      --transition-orbit: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg-dark);
-      /* Real space photographic background with subtle dark HSL gradient overlay */
-      background-image: linear-gradient(135deg, rgba(3, 4, 10, 0.82) 0%, rgba(5, 7, 16, 0.90) 100%), url('media/another space img.jpg');
-      background-size: cover;
-      background-attachment: fixed;
-      background-position: center;
-      color: var(--text-main);
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
-
-    h1, h2, h3, h4 {
-      font-family: 'Outfit', sans-serif;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    /* Cosmic Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: rgba(0, 0, 0, 0.8);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(0, 242, 255, 0.15);
-      border-radius: 8px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(0, 242, 255, 0.45);
-      box-shadow: 0 0 10px var(--accent-neon);
-    }
-
-    /* ----------------------------------------------------
-       Twinkling Interactive Cosmos Canvas
-       ---------------------------------------------------- */
-    #particles-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    /* Glowing Cosmic Nebulae Blobs */
-    .bg-glow-nebula-blue {
-      position: fixed;
-      width: 700px;
-      height: 700px;
-      background: radial-gradient(circle, rgba(0, 242, 255, 0.05) 0%, rgba(0, 0, 0, 0) 70%);
-      top: -15%;
-      left: -10%;
-      z-index: 1;
-      pointer-events: none;
-      filter: blur(80px);
-    }
-
-    .bg-glow-nebula-purple {
-      position: fixed;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(189, 147, 249, 0.04) 0%, rgba(0, 0, 0, 0) 70%);
-      bottom: 10%;
-      right: -10%;
-      z-index: 1;
-      pointer-events: none;
-      filter: blur(80px);
-    }
-
-    /* ----------------------------------------------------
-       Layout & Telemetry Navigation
-       ---------------------------------------------------- */
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 2rem;
-      position: relative;
-      z-index: 2;
-    }
-
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 100;
-      backdrop-filter: blur(20px);
-      background: rgba(3, 4, 10, 0.75);
-      border-bottom: 1px solid rgba(0, 242, 255, 0.05);
-    }
-
-    .nav-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 75px;
-    }
-
-    .logo {
-      font-size: 1.4rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      background: linear-gradient(to right, var(--text-main), var(--accent-neon));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .logo span {
-      color: var(--accent-neon);
-      text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-      align-items: center;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      transition: var(--transition-orbit);
-      position: relative;
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -6px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--accent-neon);
-      box-shadow: 0 0 8px var(--accent-neon);
-      transition: var(--transition-orbit);
-    }
-
-    .nav-links a:hover {
-      color: var(--text-main);
-      text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
-    }
-
-    .nav-links a:hover::after {
-      width: 100%;
-    }
-
-    /* ----------------------------------------------------
-       Hero Section (Stellar Hub)
-       ---------------------------------------------------- */
-    .hero-section {
-      padding: 200px 0 100px 0;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: center;
-      gap: 4rem;
-    }
-
-    .hero-text h1 {
-      font-size: 3.8rem;
-      line-height: 1.15;
-      margin-bottom: 1.8rem;
-      background: linear-gradient(135deg, #ffffff 40%, var(--accent-neon) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 30px rgba(0, 242, 255, 0.15);
-    }
-
-    .hero-subtitle {
-      font-size: 1.05rem;
-      color: var(--accent-purple);
-      margin-bottom: 1.5rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-
-    .hero-subtitle span.telemetry-node {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-neon);
-      box-shadow: 0 0 10px var(--accent-neon);
-      animation: blink 2s infinite;
-    }
-
-    .hero-desc {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-      margin-bottom: 2.8rem;
-      max-width: 600px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.85rem 2rem;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      text-decoration: none;
-      transition: var(--transition-orbit);
-      cursor: pointer;
-      font-family: 'Inter', sans-serif;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, rgba(0, 242, 255, 0.9) 0%, rgba(123, 97, 255, 0.9) 100%);
-      color: #03040a;
-      box-shadow: 0 0 25px rgba(0, 242, 255, 0.4);
-      border: none;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 0 35px rgba(0, 242, 255, 0.6);
-    }
-
-    .btn-secondary {
-      background: rgba(10, 15, 30, 0.4);
-      color: var(--text-main);
-      border: 1px solid rgba(0, 242, 255, 0.2);
-      backdrop-filter: blur(10px);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(0, 242, 255, 0.08);
-      border-color: var(--accent-neon);
-      box-shadow: 0 0 20px rgba(0, 242, 255, 0.25);
-      transform: translateY(-3px);
-    }
-
-    /* Cosmic Showcase Hero Banner */
-    .hero-graphic-card {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-      aspect-ratio: 1.15;
-      overflow: hidden;
-    }
-
-    .hero-graphic-card canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    /* ----------------------------------------------------
-       Stellar Telemetry Stats
-       ---------------------------------------------------- */
-    .stats-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 2rem;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 24px;
-      padding: 2.2rem;
-      backdrop-filter: blur(15px);
-      margin-bottom: 90px;
-      box-shadow: inset 0 0 20px rgba(0, 242, 255, 0.02);
-    }
-
-    .stat-item {
-      text-align: center;
-      border-right: 1px solid rgba(255, 255, 255, 0.04);
-    }
-
-    .stat-item:last-child {
-      border-right: none;
-    }
-
-    .stat-num {
-      font-size: 2.4rem;
-      font-weight: 800;
-      color: var(--accent-neon);
-      margin-bottom: 0.2rem;
-      font-family: 'Outfit', sans-serif;
-      text-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
-    }
-
-    .stat-label {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    /* ----------------------------------------------------
-       AI-Assisted & Athletic Highlights
-       ---------------------------------------------------- */
-    .highlight-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2.2rem;
-      margin-bottom: 90px;
-    }
-
-    .highlight-card {
-      background: var(--card-bg);
-      border: 1px solid rgba(189, 147, 249, 0.15);
-      border-radius: 24px;
-      padding: 2.5rem;
-      backdrop-filter: blur(15px);
-      position: relative;
-      overflow: hidden;
-      transition: var(--transition-orbit);
-    }
-
-    .highlight-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(189, 147, 249, 0.4);
-      box-shadow: 0 10px 30px rgba(189, 147, 249, 0.1);
-    }
-
-    .highlight-badge {
-      display: inline-block;
-      background: rgba(189, 147, 249, 0.1);
-      border: 1px solid rgba(189, 147, 249, 0.2);
-      color: var(--accent-purple);
-      padding: 0.35rem 0.85rem;
-      border-radius: 30px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 1.2rem;
-    }
-
-    .highlight-badge.neon {
-      background: rgba(0, 242, 255, 0.1);
-      border: 1px solid rgba(0, 242, 255, 0.2);
-      color: var(--accent-neon);
-    }
-
-    .highlight-card h3 {
-      font-size: 1.75rem;
-      margin-bottom: 0.8rem;
-    }
-
-    .highlight-card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.65;
-    }
-
-    /* ----------------------------------------------------
-       Astral Academy (Education Timeline)
-       ---------------------------------------------------- */
-    .education-section {
-      margin-bottom: 90px;
-    }
-
-    .education-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-    }
-
-    .edu-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 2rem;
-      backdrop-filter: blur(15px);
-      transition: var(--transition-orbit);
-    }
-
-    .edu-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(0, 242, 255, 0.25);
-    }
-
-    .edu-year {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--accent-neon);
-      margin-bottom: 0.5rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .edu-title {
-      font-size: 1.25rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .edu-sub {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    /* ----------------------------------------------------
-       Interactive Galaxy Showcase Grid
-       ---------------------------------------------------- */
-    .section-title-wrap {
-      text-align: center;
-      margin-bottom: 4rem;
-    }
-
-    .section-title {
-      font-size: 2.8rem;
-      margin-bottom: 0.8rem;
-      background: linear-gradient(to right, #ffffff, var(--accent-purple));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .section-desc {
-      color: var(--text-muted);
-      max-width: 600px;
-      margin: 0 auto;
-      font-size: 1rem;
-    }
-
-    .filters-container {
-      display: flex;
-      justify-content: center;
-      gap: 1.2rem;
-      margin-bottom: 3.5rem;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      background: rgba(255, 255, 255, 0.01);
-      border: 1px solid rgba(0, 242, 255, 0.1);
-      color: var(--text-muted);
-      padding: 0.65rem 1.6rem;
-      border-radius: 40px;
-      font-weight: 700;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      cursor: pointer;
-      transition: var(--transition-orbit);
-      font-family: 'Inter', sans-serif;
-    }
-
-    .filter-btn:hover, .filter-btn.active {
-      background: linear-gradient(135deg, var(--accent-neon), var(--accent-purple));
-      color: #03040a;
-      border-color: transparent;
-      box-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
-    }
-
-    /* Card Matrix Grid */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
-      gap: 2.2rem;
-      margin-bottom: 120px;
-    }
-
-    /* Interactive Planet Cards */
-    .project-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 24px;
-      padding: 2.4rem;
-      backdrop-filter: blur(25px);
-      transition: var(--transition-orbit);
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .project-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: linear-gradient(to right, var(--accent-neon), var(--accent-purple), var(--accent-nebula));
-      opacity: 0;
-      transition: var(--transition-orbit);
-    }
-
-    .project-card:hover {
-      transform: translateY(-10px) scale(1.01);
-      border-color: var(--card-hover-border);
-      box-shadow: 0 15px 35px rgba(0, 242, 255, 0.12);
-    }
-
-    .project-card:hover::before {
-      opacity: 1;
-    }
-
-    .project-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 1.4rem;
-    }
-
-    .project-category {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--accent-neon);
-      letter-spacing: 2px;
-      text-shadow: 0 0 10px rgba(0, 242, 255, 0.2);
-    }
-
-    .project-status {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      background: rgba(0, 242, 255, 0.05);
-      padding: 0.3rem 0.7rem;
-      border-radius: 30px;
-      border: 1px solid rgba(0, 242, 255, 0.1);
-      color: var(--accent-neon);
-    }
-
-    .project-title {
-      font-size: 1.6rem;
-      margin-bottom: 0.9rem;
-      color: var(--text-main);
-      font-family: 'Outfit', sans-serif;
-    }
-
-    .project-desc {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 2rem;
-      flex-grow: 1;
-      line-height: 1.65;
-    }
-
-    .tech-stack-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 2rem;
-    }
-
-    .tech-tag {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 10px;
-      padding: 0.35rem 0.75rem;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-main);
-      transition: var(--transition-orbit);
-    }
-
-    .project-card:hover .tech-tag {
-      border-color: rgba(0, 242, 255, 0.15);
-      background: rgba(0, 242, 255, 0.02);
-    }
-
-    .project-link-group {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: auto;
-      border-top: 1px solid rgba(255, 255, 255, 0.03);
-      padding-top: 1.4rem;
-    }
-
-    .project-link {
-      color: var(--text-main);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      transition: var(--transition-orbit);
-    }
-
-    .project-link:hover {
-      color: var(--accent-neon);
-      transform: translateX(4px);
-      text-shadow: 0 0 10px rgba(0, 242, 255, 0.4);
-    }
-
-    /* ----------------------------------------------------
-       Space Music Player Panel
-       ---------------------------------------------------- */
-    .bgm-panel {
-      background: var(--card-bg);
-      border: 1px solid rgba(0, 242, 255, 0.1);
-      border-radius: 24px;
-      padding: 2.2rem;
-      margin-bottom: 100px;
-      backdrop-filter: blur(20px);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 2rem;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-    }
-
-    .bgm-info {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    .bgm-icon-glowing {
-      font-size: 2.5rem;
-      animation: rotateScale 4s infinite linear;
-      filter: drop-shadow(0 0 10px var(--accent-neon));
-    }
-
-    .bgm-text h4 {
-      font-size: 1.25rem;
-      margin-bottom: 0.3rem;
-      color: var(--text-main);
-    }
-
-    .bgm-text p {
-      color: var(--text-muted);
-      font-size: 0.88rem;
-    }
-
-    .bgm-player {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      max-width: 100%;
-    }
-
-    .bgm-player audio {
-      filter: invert(1) hue-rotate(180deg);
-      border-radius: 30px;
-      max-width: 100%;
-      width: 100%;
-    }
-
-    .bgm-download-btn {
-      background: rgba(0, 242, 255, 0.05);
-      border: 1px solid rgba(0, 242, 255, 0.2);
-      padding: 0.6rem 1.4rem;
-      border-radius: 30px;
-      color: var(--accent-neon);
-      font-weight: 700;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      text-decoration: none;
-      transition: var(--transition-orbit);
-    }
-
-    .bgm-download-btn:hover {
-      background: var(--accent-neon);
-      color: #03040a;
-      box-shadow: 0 0 15px var(--accent-neon);
-    }
-
-    /* ----------------------------------------------------
-       Contact Section (Stellar Coordinates)
-       ---------------------------------------------------- */
-    .contact-section {
-      padding: 60px 0 120px 0;
-      text-align: center;
-    }
-
-    .contact-card {
-      background: linear-gradient(180deg, var(--card-bg) 0%, rgba(3, 4, 10, 0.6) 100%);
-      border: 1px solid rgba(0, 242, 255, 0.1);
-      border-radius: 30px;
-      padding: 4.5rem 2rem;
-      backdrop-filter: blur(25px);
-      max-width: 850px;
-      margin: 0 auto;
-      position: relative;
-    }
-
-    .contact-card::after {
-      content: '';
-      position: absolute;
-      top: -1px;
-      left: 10%;
-      right: 10%;
-      height: 1px;
-      background: linear-gradient(to right, transparent, var(--accent-neon), transparent);
-    }
-
-    .contact-card h2 {
-      font-size: 2.4rem;
-      margin-bottom: 1rem;
-      letter-spacing: 1px;
-    }
-
-    .contact-card p {
-      color: var(--text-muted);
-      margin-bottom: 3rem;
-      font-size: 1.05rem;
-      max-width: 550px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .contact-grid {
-      display: flex;
-      justify-content: center;
-      gap: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .contact-item-btn {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      background: rgba(0, 242, 255, 0.02);
-      border: 1px solid rgba(0, 242, 255, 0.1);
-      border-radius: 20px;
-      padding: 1.1rem 1.8rem;
-      color: var(--text-main);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.88rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      transition: var(--transition-orbit);
-    }
-
-    .contact-item-btn:hover {
-      background: rgba(0, 242, 255, 0.06);
-      border-color: var(--accent-neon);
-      box-shadow: 0 0 20px rgba(0, 242, 255, 0.25);
-      transform: translateY(-4px);
-    }
-
-    .contact-item-btn svg {
-      width: 20px;
-      height: 20px;
-      fill: currentColor;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid rgba(0, 242, 255, 0.05);
-      padding: 3rem 0;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      position: relative;
-      z-index: 2;
-    }
-
-    /* Animations */
-    @keyframes blink {
-      0%, 100% { opacity: 0.3; }
-      50% { opacity: 1; }
-    }
-
-    @keyframes rotateScale {
-      0% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(180deg) scale(1.1); }
-      100% { transform: rotate(360deg) scale(1); }
-    }
-
-    /* ----------------------------------------------------
-       Responsive Adjustments
-       ---------------------------------------------------- */
-    @media (max-width: 968px) {
-      .hero-section {
-        grid-template-columns: 1fr;
-        text-align: center;
-        padding-top: 150px;
-        gap: 3.5rem;
-      }
-      
-      .hero-text h1 {
-        font-size: 3rem;
-      }
-
-      .hero-subtitle {
-        justify-content: center;
-      }
-
-      .hero-desc {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero-buttons {
-        justify-content: center;
-      }
-
-      .stats-bar {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.5rem;
-      }
-      
-      .stat-item {
-        border-right: none;
-      }
-      
-      .stat-item:nth-child(2n) {
-        border-right: none;
-      }
-
-      .highlight-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .education-grid {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-      }
-
-      .bgm-panel {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .bgm-info {
-        flex-direction: column;
-      }
-
-      .bgm-player {
-        width: 100%;
-        justify-content: center;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .nav-links {
-        display: none;
-      }
-      
-      .hero-text h1 {
-        font-size: 2.3rem;
-      }
-
-      .stats-bar {
-        grid-template-columns: 1fr;
-        padding: 1.5rem;
-      }
-    }
-  </style>
   <link rel="stylesheet" href="styles/portfolio.css">
+  <link rel="stylesheet" href="styles/editorial.css">
+  <script src="js/visual-math.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script>
+    document.documentElement.classList.add('nav-starting');
+    document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('nav-starting'), {once:true});
+  </script>
+  <script src="js/portfolio.js" defer></script>
+  <script src="js/orbits.js" defer></script>
+  <script src="js/sky.js" defer></script>
+  <script src="js/solar.js" defer></script>
+  <script src="js/atmosphere.js" defer></script>
+  <script>
+    if (new URLSearchParams(location.search).get('inspect') === '1') {
+      window.addEventListener('DOMContentLoaded', () => {
+        const script = document.createElement('script');
+        script.src = 'js/inspect.js';
+        document.head.append(script);
+      }, {once:true});
+    }
+  </script>
+  <script src="js/waves.js" defer></script>
+  <script src="js/site-config.js" defer></script>
+  <script src="js/contact.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+  <script src="js/soundtrack.js" defer></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      function load(run) {
+        const script = document.createElement('script');
+        script.src = 'js/' + run;
+        document.head.append(script);
+        return script;
+      }
+      function whenNear(target, file, ready) {
+        const observer = new IntersectionObserver(entries => {
+          if (!entries.some(entry => entry.isIntersecting)) return;
+          observer.disconnect();
+          const script = load(file);
+          if (ready) script.addEventListener('load', ready, {once:true});
+        }, {rootMargin:'900px'});
+        observer.observe(target);
+        return observer;
+      }
+      const terminal = document.getElementById('terminal-disclosure');
+      let terminalScript;
+      const openTerminal = () => {
+        terminal.open = true;
+        if (!terminalScript) terminalScript = load('project-terminal.js');
+        if (location.hash === '#terminal') terminal.scrollIntoView();
+      };
+      terminal.addEventListener('toggle', () => { if (terminal.open) openTerminal(); });
+      const terminalLink = () => { if (location.hash === '#terminal') openTerminal(); };
+      if (new URLSearchParams(location.search).has('model')) openTerminal();
+      terminalLink();
+      window.addEventListener('hashchange', terminalLink);
+
+      whenNear(document.getElementById('numerical-identity'), 'numerical-identity.js');
+      let chaptersLoaded = false;
+      const artwork = new IntersectionObserver(entries => {
+        if (chaptersLoaded || !entries.some(entry=>entry.isIntersecting)) return;
+        chaptersLoaded = true;
+        artwork.disconnect();
+        load('chapters.js');
+      }, {rootMargin:'620px'});
+      for (const canvas of document.querySelectorAll('[data-chapter-art]')) artwork.observe(canvas.parentElement);
+    }, {once:true});
+  </script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
-  <canvas id="particles-canvas" aria-hidden="true"></canvas>
-  <div class="bg-glow-nebula-blue" aria-hidden="true"></div>
-  <div class="bg-glow-nebula-purple" aria-hidden="true"></div>
-
-  <header>
+  <canvas class="site-sky" aria-hidden="true"></canvas>
+  <header class="site-header">
     <nav class="container nav-bar" aria-label="Main navigation">
       <a class="wordmark" href="#top"><span class="orbit-mark" aria-hidden="true"></span>Teja ManiKumar</a>
       <button class="mobile-nav-toggle" type="button" id="mobile-nav-toggle" aria-controls="main-navigation" aria-expanded="false" hidden>Menu</button>
       <ul class="nav-links" id="main-navigation">
-        <li><a href="#terminal">Terminal</a></li>
-        <li><a href="#projects">Projects</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#playground">Playground</a></li>
+        <li><a href="#gallery">Gallery</a></li>
         <li><a href="#highlights">About</a></li>
-        <li><a href="#soundtrack">Soundtrack</a></li>
-        <li><a class="nav-github" href="https://github.com/Teja-ManiKumar" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="nav-resume" href="media/teja-resume.pdf">Résumé <span aria-hidden="true">↗</span></a></li>
       </ul>
     </nav>
   </header>
-
-  <main class="container" id="main">
-    <section class="hero-section" id="about" aria-labelledby="hero-name">
-      <div class="hero-text">
-        <p class="location"><span class="locator" aria-hidden="true"></span>Visakhapatnam, India</p>
-        <h1 id="hero-name">Teja <em>ManiKumar</em></h1>
-        <p class="hero-desc">I build MEG, a coding agent for the terminal, and Aerodynamics Lab, a workbench for testing aircraft designs. I publish Android apps and games as GodDolphin.</p>
-        <div class="hero-buttons">
-          <a href="#projects" class="btn btn-primary" id="btn-view-projects">Explore projects <span aria-hidden="true">↓</span></a>
-          <a href="#terminal" class="text-link">Try the terminal <span aria-hidden="true">↓</span></a>
+  <main id="main" tabindex="-1">
+    <section class="hero-section" id="about" aria-labelledby="hero-name" data-solar>
+      <div class="planet-horizon" aria-hidden="true"><canvas></canvas></div>
+      <div class="container hero-layout">
+        <div class="hero-text">
+          <p class="eyebrow">Beyond the known</p>
+          <h1 id="hero-name">Teja<br>ManiKumar</h1>
+          <p class="hero-role">Developer. Builder. Explorer.</p>
+          <p class="hero-desc">I build with the belief that mathematics, physics, and intelligent systems can help us uncover deeper truths about space, the ocean, and the unknown.</p>
+          <div class="hero-buttons">
+            <a href="#work" class="btn btn-primary" id="btn-view-projects">Explore my work <span aria-hidden="true">↓</span></a>
+            <a href="#gallery" class="text-link">View gallery <span aria-hidden="true">↘</span></a>
+          </div>
         </div>
-        <dl class="stats-bar" aria-label="Portfolio at a glance">
-          <div><dt>Android releases</dt><dd>5</dd></div>
-          <div><dt>Featured repositories</dt><dd>8</dd></div>
-        </dl>
+        <figure class="solar-view hero-solar" aria-hidden="true">
+          <div class="hero-graphic-card">
+            <img class="solar-fallback" src="media/solar-still.webp" width="850" height="522" alt="" fetchpriority="high">
+            <canvas id="hero-cosmos" aria-hidden="true"></canvas>
+          </div>
+        </figure>
       </div>
-      <figure class="solar-view" aria-label="Animated solar system">
-        <div class="hero-graphic-card">
-        <canvas id="hero-cosmos"></canvas>
+      <div class="container hero-foot">
+        <p class="location"><span class="locator" aria-hidden="true"></span>Visakhapatnam, India</p>
+        <p id="solar-legend">Solar system <span aria-hidden="true">·</span> Artistic scale</p>
+        <div class="solar-actions">
+          <button class="quiet-button" type="button" data-solar-motion hidden>Pause motion</button>
+          <a class="text-link" href="demos/solar-system.html">Explore orbits <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-        <figcaption><span>Solar system</span><span>Canvas study</span></figcaption>
-      </figure>
+    </section>
+    <div class="container content-flow">
+      <section id="work" aria-labelledby="work-heading">
+        <div class="section-head">
+          <h2 id="work-heading">Selected work</h2>
+          <p>Three workbenches for code, flight, and circuits.</p>
+        </div>
+        <div class="exhibition">
+          <article class="exhibit" aria-labelledby="exhibit-meg">
+            <div class="exhibit-copy">
+              <div class="exhibit-meta">
+                <span class="project-emblem meg-emblem"><img src="media/projects/meg.webp" alt="MEG emblem" width="361" height="276" loading="lazy"></span>
+                <p class="eyebrow">Rust / Terminal</p>
+              </div>
+              <h3 id="exhibit-meg">MEG</h3>
+              <p>A coding agent built for the terminal. Choose a local model or connect a cloud provider while keeping files, tool calls, and the working conversation in one place.</p>
+              <div class="link-row"><a href="projects/meg.html" aria-label="Case study: MEG">Case study <span aria-hidden="true">↗</span></a><a href="https://github.com/Teja-ManiKumar/MEG/releases" aria-label="MEG releases">Releases</a></div>
+            </div>
+            <figure class="exhibit-media terminal-media">
+              <a href="media/projects/meg-workstation.webp" aria-label="Open the MEG workstation screenshot">
+                <img src="media/projects/meg-workstation.webp" srcset="media/projects/meg-workstation-720.webp 720w, media/projects/meg-workstation.webp 1350w" sizes="(max-width: 670px) 94vw, 56vw" alt="MEG terminal showing its local model picker and task panes" width="1350" height="769" loading="lazy" decoding="async">
+              </a>
+              <figcaption>MEG v0.1.0 · Local model picker</figcaption>
+            </figure>
+          </article>
+          <article class="exhibit exhibit-aero" aria-labelledby="exhibit-aero">
+            <div class="exhibit-copy">
+              <div class="exhibit-meta">
+                <span class="project-emblem aero-emblem"><img src="media/projects/aerodynamics-lab.webp" alt="Aerodynamics Lab aircraft emblem" width="560" height="560" loading="lazy"></span>
+                <p class="eyebrow">C++20 / OpenGL</p>
+              </div>
+              <h3 id="exhibit-aero">Aerodynamics Lab</h3>
+              <p>Design aircraft and study how geometry and operating conditions affect simulated behavior. The workbench brings modeling, airflow analysis, and flight simulation together.</p>
+              <div class="link-row"><a href="projects/aerodynamics-lab.html" aria-label="Case study: Aerodynamics Lab">Case study <span aria-hidden="true">↗</span></a><a href="demos/playground.html#wing">Try the wing model</a></div>
+            </div>
+            <figure class="exhibit-media aero-media">
+              <a href="media/projects/aero-native-morphing.webp" aria-label="Open the Aerodynamics Lab morphing-wing design screenshot">
+                <img src="media/projects/aero-native-morphing.webp" srcset="media/projects/aero-native-morphing-720.webp 720w, media/projects/aero-native-morphing.webp 1530w" sizes="(max-width: 670px) 94vw, 56vw" alt="Aerodynamics Lab native CAD viewport showing a morphing-wing aircraft with a surface pressure overlay" width="1530" height="934" loading="lazy" decoding="async">
+              </a>
+              <figcaption>Native workbench · Morphing-wing study</figcaption>
+            </figure>
+          </article>
+          <article class="exhibit exhibit-electro" aria-labelledby="exhibit-electro">
+            <div class="exhibit-copy">
+              <p class="eyebrow">Rust / WebAssembly</p>
+              <h3 id="exhibit-electro">Electrophysics Lab</h3>
+              <p>An electronics and computing workbench for exploring how the same circuit behaves across schematic, board, and simulation views.</p>
+              <div class="link-row"><a href="projects/electrophysics-lab.html" aria-label="Case study: Electrophysics Lab">Case study <span aria-hidden="true">↗</span></a><a href="demos/playground.html#rc">Try the circuit model</a></div>
+            </div>
+            <figure class="exhibit-media electro-media">
+              <a href="media/projects/electro-board.webp" aria-label="Open the Electrophysics Lab screenshot">
+                <img src="media/projects/electro-board.webp" srcset="media/projects/electro-board-720.webp 720w, media/projects/electro-board.webp 1440w" sizes="(max-width: 670px) 94vw, 56vw" alt="Electrophysics Lab board workspace showing its 3D laboratory and component controls" width="1440" height="900" loading="lazy" decoding="async">
+              </a>
+              <figcaption>Electrophysics Lab · Board workspace running in the browser</figcaption>
+            </figure>
+          </article>
+        </div>
+        <details class="play-panel tap-detail" id="interactive" hidden>
+        <summary>The ten-second tap test</summary>
+        <p>How many taps can you land in one round?</p>
+        <div class="tap-game" hidden>
+          <dl class="tap-metrics"><div><dt>Seconds</dt><dd id="tap-time">10.0</dd></div><div><dt>Taps</dt><dd id="tap-count">0</dd></div><div><dt>Taps / sec</dt><dd id="tap-rate">0.0</dd></div></dl>
+          <div class="tap-controls"><button type="button" id="tap-start">Start round</button><button id="tap-target" type="button" disabled>Tap here</button></div>
+          <p id="tap-feedback" role="status"></p>
+        </div>
+        <a class="text-link" href="https://play.google.com/store/apps/details?id=com.god88.tap_slice" target="_blank" rel="noopener noreferrer">Tap Speed on Google Play</a>
+      </details>
+      </section>
+    <section class="index-section" id="projects" aria-labelledby="index-title">
+      <div class="section-head">
+        <h2 id="index-title">Project archive</h2>
+        <p>Android releases, engineering workbenches, and earlier experiments.</p>
+      </div>
+      <div class="index-tools" hidden>
+        <div class="filters-container" role="group" aria-label="Project categories">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="apps" aria-pressed="false">Apps</button>
+          <button type="button" class="filter-btn" data-filter="games" aria-pressed="false">Games</button>
+          <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">Systems &amp; labs</button>
+          <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+        </div>
+        <label class="search-control" for="project-search"><span aria-hidden="true" class="search-mark"></span><span class="sr-only">Search projects</span><input id="project-search" type="search" placeholder="Search projects" autocomplete="off"></label>
+      </div>
+      <p class="project-count" id="project-count" role="status">13 projects</p>
+      <div class="projects-grid">
+        <article class="project-card" id="project-aero" data-category="systems" data-keywords="aerospace CAD CFD aircraft glider drone aerodynamics">
+          <div class="project-overview">
+            <p class="project-category">Flight simulation</p>
+            <h3 class="project-title">Aerodynamics Lab</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">Design an aircraft, change its geometry, and see what happens in a simulated flight.</p>
+            <p class="project-stack">C++20 · OpenGL</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://github.com/Teja-ManiKumar/aerodynamics-lab" aria-label="Aerodynamics Lab source on GitHub" target="_blank" rel="noopener noreferrer">Source</a>
+            <button class="details-trigger" type="button" aria-label="Details about Aerodynamics Lab" data-status="Engineering workbench" data-summary="The offline desktop workbench brings aircraft design, airflow analysis, and flight simulation into one place. It lets me study how a design behaves under a chosen set of conditions before a physical test.">Details</button>
+          </div>
+        </article>
+        <article class="project-card" id="project-meg" data-category="systems" data-keywords="local models TUI Ollama CLI coding agent harness">
+          <div class="project-overview">
+            <p class="project-category">Developer tools</p>
+            <h3 class="project-title">MEG</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">A coding agent that runs in your terminal and connects to the model you choose.</p>
+            <p class="project-stack">Rust · Terminal</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://github.com/Teja-ManiKumar/MEG" aria-label="MEG source on GitHub" target="_blank" rel="noopener noreferrer">Source</a>
+            <button class="details-trigger" type="button" aria-label="Details about MEG" data-status="Open source" data-summary="MEG ships as one Rust binary. I can work with a local model through Ollama or connect a cloud provider with my own key. The terminal keeps the workspace, tool activity, and conversation together.">Details</button>
+            <a class="extra-link" href="https://github.com/Teja-ManiKumar/MEG/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          </div>
+        </article>
+        <article class="project-card" id="project-notes" data-screenshot="media/apps/notes-screen.webp" data-screenshot-alt="Snap Notes screen showing search and the new-note editor" data-category="apps" data-keywords="SnapNotes screenshots notes checklist tags local GodDolphin">
+          <div class="project-overview">
+            <img class="archive-icon" src="media/apps/notes.webp" alt="" width="36" height="36" loading="lazy">
+            <p class="project-category">Productivity</p>
+            <h3 class="project-title">Snap Notes</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">Turn a screenshot into a note or checklist you can find again.</p>
+            <p class="project-stack">Android · Offline</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://play.google.com/store/apps/details?id=com.god88.snapnotes" aria-label="Snap Notes on Google Play" target="_blank" rel="noopener noreferrer">Google Play</a>
+            <button class="details-trigger" type="button" aria-label="Details about Snap Notes" data-status="On Google Play" data-summary="Choose a screenshot, write down the part worth keeping, and add a tag. Notes and checklists stay on the device and are searchable offline.">Details</button>
+          </div>
+        </article>
+        <article class="project-card" id="project-electro" data-category="systems" data-keywords="electronics logic silicon SoC quantum hardware wasm board">
+          <div class="project-overview">
+            <p class="project-category">Circuit simulation</p>
+            <h3 class="project-title">Electrophysics Lab</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">Build circuits and explore how a computing design behaves in simulation.</p>
+            <p class="project-stack">Rust · WebAssembly</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://github.com/Teja-ManiKumar/electrophysics-lab" aria-label="Electrophysics Lab source on GitHub" target="_blank" rel="noopener noreferrer">Source</a>
+            <button class="details-trigger" type="button" aria-label="Details about Electrophysics Lab" data-status="Engineering workbench" data-summary="A shared Rust kernel powers the desktop and browser workbenches. The board view connects a schematic to a 3D breadboard, while the logic tools let me experiment with different number systems.">Details</button>
+          </div>
+        </article>
+        <article class="project-card" id="project-sensi" data-category="apps" data-keywords="FFSensei AI FF Sensi AI sensitivity settings GodDolphin">
+          <div class="project-overview">
+            <img class="archive-icon" src="media/apps/sensi.webp" alt="" width="36" height="36" loading="lazy">
+            <p class="project-category">Gaming utility</p>
+            <h3 class="project-title">FF Sensi AI</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">Tune Free Fire sensitivity for a device, then refine it with training feedback.</p>
+            <p class="project-stack">Android · Offline</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://play.google.com/store/apps/details?id=com.ffsensiai.app" aria-label="FF Sensi AI on Google Play" target="_blank" rel="noopener noreferrer">Google Play</a>
+            <button class="details-trigger" type="button" aria-label="Details about FF Sensi AI" data-status="On Google Play" data-summary="Start with the device, DPI, and refresh rate. Record how a short training session feels and save the settings locally for the next one.">Details</button>
+          </div>
+        </article>
+        <article class="project-card" id="project-aim" data-category="apps" data-keywords="AimForge AI sensitivity coaching settings GodDolphin">
+          <div class="project-overview">
+            <img class="archive-icon" src="media/apps/aim.webp" alt="" width="36" height="36" loading="lazy">
+            <p class="project-category">Gaming utility</p>
+            <h3 class="project-title">FF AI</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">The AimForge sensitivity coach for players experimenting with their controls.</p>
+            <p class="project-stack">Android · AimForge</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://play.google.com/store/apps/details?id=com.aimforge.aimforge_ai" aria-label="FF AI on Google Play" target="_blank" rel="noopener noreferrer">Google Play</a>
+            <button class="details-trigger" type="button" aria-label="Details about FF AI" data-status="On Google Play" data-summary="Published on Google Play as FF AI, AimForge gives players guidance as they adjust their sensitivity settings and practice a loadout.">Details</button>
+          </div>
+        </article>
+        <article class="project-card" id="project-tap" data-screenshot="media/apps/tap-screen.webp" data-screenshot-alt="Tap Speed during a timed round with its tap counter" data-category="games" data-keywords="tap reflex tapping mini game GodDolphin">
+          <div class="project-overview">
+            <img class="archive-icon" src="media/apps/tap.webp" alt="" width="36" height="36" loading="lazy">
+            <p class="project-category">Reflex game</p>
+            <h3 class="project-title">Tap Speed</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">Race the clock and see how many taps you can land.</p>
+            <p class="project-stack">Android · Game</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://play.google.com/store/apps/details?id=com.god88.tap_slice" aria-label="Tap Speed on Google Play" target="_blank" rel="noopener noreferrer">Google Play</a>
+            <button class="details-trigger" type="button" aria-label="Details about Tap Speed" data-status="On Google Play" data-summary="The Android game tracks taps across timed rounds. The ten-second challenge on this page is a small browser version you can play immediately.">Details</button>
+            <a class="extra-link" href="#interactive">Play browser challenge <span aria-hidden="true">↓</span></a>
+          </div>
+        </article>
+        <article class="project-card" id="project-math" data-screenshot="media/apps/math-screen.webp" data-screenshot-alt="Number Nest addition puzzle and number keypad" data-category="games" data-keywords="number nest children early education puzzles GodDolphin">
+          <div class="project-overview">
+            <img class="archive-icon" src="media/apps/math.webp" alt="" width="36" height="36" loading="lazy">
+            <p class="project-category">Puzzle game</p>
+            <h3 class="project-title">Math Nest</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">Five puzzle worlds for children learning to count, add, and spot patterns.</p>
+            <p class="project-stack">Android · Offline</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://play.google.com/store/apps/details?id=com.god88.numbernest" aria-label="Math Nest on Google Play" target="_blank" rel="noopener noreferrer">Google Play</a>
+            <button class="details-trigger" type="button" aria-label="Details about Math Nest" data-status="On Google Play" data-summary="One hundred short puzzles introduce early math a little at a time. Children can work through the five worlds offline at their own pace.">Details</button>
+          </div>
+        </article>
+        <article class="project-card" id="project-sync" data-category="apps" data-keywords="audio music local network synchronize nearby Android">
+          <div class="project-overview">
+            <p class="project-category">Local audio</p>
+            <h3 class="project-title">CrowdSync</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">Play the same track across nearby Android phones on a shared timeline.</p>
+            <p class="project-stack">Flutter · Kotlin</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://github.com/saikumar1982/CrowdSync" aria-label="CrowdSync source on GitHub" target="_blank" rel="noopener noreferrer">Source</a>
+            <button class="details-trigger" type="button" aria-label="Details about CrowdSync" data-status="Prototype" data-summary="One phone hosts a room over Wi-Fi or a hotspot. Nearby Connections transfers the music, and a native Kotlin timing module helps keep playback in sync.">Details</button>
+          </div>
+        </article>
+        <article class="project-card" id="project-bus" data-category="apps" data-keywords="Visakhapatnam Vizag routes ETA transport tracking">
+          <div class="project-overview">
+            <p class="project-category">Public transit</p>
+            <h3 class="project-title">Where Is My Bus</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">Look up Vizag bus routes by stop and follow the journey in order.</p>
+            <p class="project-stack">Flutter · Dart</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://github.com/Teja-ManiKumar/where-is-my-bus" aria-label="Where Is My Bus source on GitHub" target="_blank" rel="noopener noreferrer">Source</a>
+            <button class="details-trigger" type="button" aria-label="Details about Where Is My Bus" data-status="In development" data-summary="The app puts stops, route search, and arrival estimates on a timeline. It includes a development mode with simulated buses and an opt-in beacon for sharing a location.">Details</button>
+          </div>
+        </article>
+        <article class="project-card" id="project-decoder" data-category="systems" data-keywords="machine learning AI neural network tensors GGUF">
+          <div class="project-overview">
+            <p class="project-category">Model inspection</p>
+            <h3 class="project-title">Universal Decoder</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">Inspect the tensors, structure, and metadata inside a trained model file.</p>
+            <p class="project-stack">Python · ML</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://github.com/Teja-ManiKumar/universal-decoder" aria-label="Universal Decoder source on GitHub" target="_blank" rel="noopener noreferrer">Source</a>
+            <button class="details-trigger" type="button" aria-label="Details about Universal Decoder" data-status="Research project" data-summary="The inspection library reads GGUF, Ollama, and PyTorch formats. A separate experiment in the repository prompts models against a small registry of known facts.">Details</button>
+          </div>
+        </article>
+        <article class="project-card" id="project-level" data-category="web" data-keywords="Level-Up Experiments solar system space animation">
+          <div class="project-overview">
+            <p class="project-category">Web experiments</p>
+            <h3 class="project-title">Level-Up</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">Early browser experiments, including my standalone solar-system study.</p>
+            <p class="project-stack">HTML · CSS</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://github.com/saikumar1982/Level-Up" aria-label="Level-Up source on GitHub" target="_blank" rel="noopener noreferrer">Source</a>
+            <button class="details-trigger" type="button" aria-label="Details about Level-Up" data-status="Source available" data-summary="This collection explores motion and layout on the web. The solar-system page is available here as a standalone demo.">Details</button>
+            <a class="extra-link" href="demos/solar-system.html" target="_blank" rel="noopener noreferrer">Open solar demo</a>
+          </div>
+        </article>
+        <article class="project-card" id="project-store" data-category="web" data-keywords="jewelry jewellery store storefront design">
+          <div class="project-overview">
+            <p class="project-category">Storefront design</p>
+            <h3 class="project-title">Trinkets Shore</h3>
+          </div>
+          <div class="project-copy">
+            <p class="project-desc">A jewelry storefront study in typography, product layout, and color.</p>
+            <p class="project-stack">HTML · CSS</p>
+          </div>
+          <div class="project-actions">
+            <a class="source-link" href="https://github.com/saikumar1982/store" aria-label="Trinkets Shore source on GitHub" target="_blank" rel="noopener noreferrer">Source</a>
+            <button class="details-trigger" type="button" aria-label="Details about Trinkets Shore" data-status="Source available" data-summary="An early HTML storefront for a handcrafted jewelry collection. Its product sections pair a navy-and-gold palette with serif type.">Details</button>
+            <a class="extra-link" href="https://github.com/saikumar1982/store/blob/main/trinkets.html" target="_blank" rel="noopener noreferrer">View HTML</a>
+          </div>
+        </article>
+      </div>
+      <div id="empty-results" hidden><p>No projects match this search.</p><button type="button" class="text-link" id="reset-search">Clear filters</button></div>
     </section>
 
+
+      <section class="development" id="behind-the-code" aria-labelledby="evidence-title">
+        <div class="development-layout">
+          <div>
+            <h2 id="evidence-title" class="literary">Development activity.</h2>
+            <p>13 projects across the archive. Source and engineering notes are in the flagship case studies.</p>
+            <ul class="development-links">
+              <li id="code-meg"><a href="projects/meg.html#code-meg">MEG</a></li><li id="code-aero"><a href="projects/aerodynamics-lab.html#code-aero">Aerodynamics Lab</a></li>
+              <li id="code-electro"><a href="projects/electrophysics-lab.html#code-electro">Electrophysics Lab</a></li>
+              <li><a href="https://play.google.com/store/apps/developer?id=GodDolphin">Android releases</a></li>
+            </ul>
+          </div>
+          <div class="wrapped-evidence">
+            <p class="eyebrow">Git Wrapped 2026 · third-party recap</p>
+            <p>3,058 commits · 19-day streak</p>
+            <a href="media/editorial/git-wrapped-2026.jpg">View the original recap</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="possibility" id="possibility" aria-label="Possibility">
+        <canvas data-chapter-art="possibility" aria-hidden="true"></canvas>
+        <blockquote>What inspires me most is the pursuit of ideas that seem impossible today but may become possible tomorrow.</blockquote>
+      </section>
+      <section id="playground" aria-labelledby="playground-title">
+        <div class="section-head">
+          <h2 id="playground-title">Playground</h2>
+          <p>Explore the mathematics of moving air, intersecting waves, and a system that never quite repeats.</p>
+        </div>
+
+
+        <div class="play-previews">
+          <a href="demos/playground.html#flow"><img src="media/editorial/preview-flow.webp" width="540" height="324" loading="lazy" decoding="async" alt=""><span>Cylinder flow</span></a>
+          <a href="demos/playground.html#ocean"><img src="media/editorial/preview-ocean.webp" width="540" height="324" loading="lazy" decoding="async" alt=""><span>Crossing waves</span></a>
+          <a href="demos/playground.html#lorenz"><img src="media/editorial/preview-lorenz.webp" width="540" height="324" loading="lazy" decoding="async" alt=""><span>Lorenz attractor</span></a>
+        </div>
+        <div class="play-links">
+          <span id="wing-demo" aria-hidden="true"></span><span id="circuit-demo" aria-hidden="true"></span>
+          <a href="demos/playground.html">Enter the Playground <span aria-hidden="true">↗</span></a>
+        </div>
+        <details id="terminal-disclosure" class="terminal-disclosure">
+          <summary>Project terminal</summary>
     <section id="terminal" class="terminal" aria-labelledby="terminal-heading" hidden>
       <div class="terminal-bar">
         <h2 id="terminal-heading"><span class="prompt-mark" aria-hidden="true">›_</span> Project terminal</h2>
@@ -986,634 +500,307 @@
       </div>
       <form class="command-line" id="command-line">
         <label for="terminal-command"><span aria-hidden="true">teja ~ $</span><span class="sr-only">Portfolio command</span></label>
-        <input id="terminal-command" name="command" placeholder="Try help" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100">
+        <input id="terminal-command" name="command" placeholder="Try help" aria-describedby="command-hint" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100">
         <button type="submit" aria-label="Run command">Run <span aria-hidden="true">↵</span></button>
       </form>
+      <p class="command-hint" id="command-hint">Type <kbd>help</kbd> for commands. Use <kbd>↑</kbd> and <kbd>↓</kbd> to recall previous commands.</p>
       <p id="command-result" role="status" hidden></p>
     </section>
-
-    <section class="index-section" id="projects" aria-labelledby="index-title">
-      <div class="section-head">
-        <h2 id="index-title">Project index<span aria-hidden="true">.</span></h2>
-        <p>Apps, games, and tools I’ve built.</p>
-      </div>
-      <div class="index-tools" hidden>
-        <div class="filters-container" role="group" aria-label="Project categories">
-          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="filter-btn" data-filter="apps" aria-pressed="false">Apps</button>
-          <button type="button" class="filter-btn" data-filter="games" aria-pressed="false">Games</button>
-          <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">Systems &amp; labs</button>
-          <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
-        </div>
-        <label class="search-control" for="project-search"><span aria-hidden="true" class="search-mark"></span><span class="sr-only">Search projects</span><input id="project-search" type="search" placeholder="Search projects" autocomplete="off"></label>
-      </div>
-      <p class="project-count" id="project-count" role="status">13 projects</p>
-      <div class="projects-grid">
-        <article class="project-card" id="project-aero" data-category="systems" data-keywords="aerospace CAD CFD aircraft glider drone aerodynamics">
-          <div class="project-overview">
-            <p class="project-category">Flight simulation</p>
-            <h3 class="project-title">Aerodynamics Lab</h3>
-          </div>
-          <div class="project-copy">
-            <p class="project-desc">Design an aircraft, change its geometry, and see what happens in a simulated flight.</p>
-            <p class="project-stack">C++20 · OpenGL</p>
-          </div>
-          <div class="project-actions">
-            <a class="source-link" href="https://github.com/Teja-ManiKumar/aerodynamics-lab" target="_blank" rel="noopener noreferrer">Source</a>
-            <button class="details-trigger" type="button" aria-label="Details about Aerodynamics Lab" data-status="Engineering workbench" data-summary="The offline desktop workbench brings aircraft design, airflow analysis, and flight simulation into one place. It lets me study how a design behaves under a chosen set of conditions before a physical test.">Details</button>
-          </div>
-        </article>
-        <article class="project-card" id="project-meg" data-category="systems" data-keywords="local models TUI Ollama CLI coding agent harness">
-          <div class="project-overview">
-            <p class="project-category">Developer tools</p>
-            <h3 class="project-title">MEG</h3>
-          </div>
-          <div class="project-copy">
-            <p class="project-desc">A coding agent that runs in your terminal and connects to the model you choose.</p>
-            <p class="project-stack">Rust · Terminal</p>
-          </div>
-          <div class="project-actions">
-            <a class="source-link" href="https://github.com/Teja-ManiKumar/MEG" target="_blank" rel="noopener noreferrer">Source</a>
-            <button class="details-trigger" type="button" aria-label="Details about MEG" data-status="Open source" data-summary="MEG ships as one Rust binary. I can work with a local model through Ollama or connect a cloud provider with my own key. The terminal keeps the workspace, tool activity, and conversation together.">Details</button>
-            <a class="extra-link" href="https://github.com/Teja-ManiKumar/MEG/releases" target="_blank" rel="noopener noreferrer">Releases</a>
-          </div>
-        </article>
-        <article class="project-card" id="project-notes" data-category="apps" data-keywords="SnapNotes screenshots notes checklist tags local GodDolphin">
-          <div class="project-overview">
-            <p class="project-category">Productivity</p>
-            <h3 class="project-title">Snap Notes</h3>
-          </div>
-          <div class="project-copy">
-            <p class="project-desc">Turn a screenshot into a note or checklist you can find again.</p>
-            <p class="project-stack">Android · Offline</p>
-          </div>
-          <div class="project-actions">
-            <a class="source-link" href="https://play.google.com/store/apps/details?id=com.god88.snapnotes" target="_blank" rel="noopener noreferrer">Google Play</a>
-            <button class="details-trigger" type="button" aria-label="Details about Snap Notes" data-status="On Google Play" data-summary="Choose a screenshot, write down the part worth keeping, and add a tag. Notes and checklists stay on the device and are searchable offline.">Details</button>
-          </div>
-        </article>
-        <article class="project-card" id="project-electro" data-category="systems" data-keywords="electronics logic silicon SoC quantum hardware wasm board">
-          <div class="project-overview">
-            <p class="project-category">Circuit simulation</p>
-            <h3 class="project-title">Electrophysics Lab</h3>
-          </div>
-          <div class="project-copy">
-            <p class="project-desc">Build circuits and explore how a computing design behaves in simulation.</p>
-            <p class="project-stack">Rust · WebAssembly</p>
-          </div>
-          <div class="project-actions">
-            <a class="source-link" href="https://github.com/Teja-ManiKumar/electrophysics-lab" target="_blank" rel="noopener noreferrer">Source</a>
-            <button class="details-trigger" type="button" aria-label="Details about Electrophysics Lab" data-status="Engineering workbench" data-summary="A shared Rust kernel powers the desktop and browser workbenches. The board view connects a schematic to a 3D breadboard, while the logic tools let me experiment with different number systems.">Details</button>
-          </div>
-        </article>
-        <article class="project-card" id="project-sensi" data-category="apps" data-keywords="FFSensei AI FF Sensi AI sensitivity settings GodDolphin">
-          <div class="project-overview">
-            <p class="project-category">Gaming utility</p>
-            <h3 class="project-title">FF Sensi AI</h3>
-          </div>
-          <div class="project-copy">
-            <p class="project-desc">Tune Free Fire sensitivity for a device, then refine it with training feedback.</p>
-            <p class="project-stack">Android · Offline</p>
-          </div>
-          <div class="project-actions">
-            <a class="source-link" href="https://play.google.com/store/apps/details?id=com.ffsensiai.app" target="_blank" rel="noopener noreferrer">Google Play</a>
-            <button class="details-trigger" type="button" aria-label="Details about FF Sensi AI" data-status="On Google Play" data-summary="Start with the device, DPI, and refresh rate. Record how a short training session feels and save the settings locally for the next one.">Details</button>
-          </div>
-        </article>
-        <article class="project-card" id="project-aim" data-category="apps" data-keywords="AimForge AI sensitivity coaching settings GodDolphin">
-          <div class="project-overview">
-            <p class="project-category">Gaming utility</p>
-            <h3 class="project-title">FF AI</h3>
-          </div>
-          <div class="project-copy">
-            <p class="project-desc">The AimForge sensitivity coach for players experimenting with their controls.</p>
-            <p class="project-stack">Android · AimForge</p>
-          </div>
-          <div class="project-actions">
-            <a class="source-link" href="https://play.google.com/store/apps/details?id=com.aimforge.aimforge_ai" target="_blank" rel="noopener noreferrer">Google Play</a>
-            <button class="details-trigger" type="button" aria-label="Details about FF AI" data-status="On Google Play" data-summary="Published on Google Play as FF AI, AimForge gives players guidance as they adjust their sensitivity settings and practice a loadout.">Details</button>
-          </div>
-        </article>
-        <article class="project-card" id="project-tap" data-category="games" data-keywords="tap reflex tapping mini game GodDolphin">
-          <div class="project-overview">
-            <p class="project-category">Reflex game</p>
-            <h3 class="project-title">Tap Speed</h3>
-          </div>
-          <div class="project-copy">
-            <p class="project-desc">Race the clock and see how many taps you can land.</p>
-            <p class="project-stack">Android · Game</p>
-          </div>
-          <div class="project-actions">
-            <a class="source-link" href="https://play.google.com/store/apps/details?id=com.god88.tap_slice" target="_blank" rel="noopener noreferrer">Google Play</a>
-            <button class="details-trigger" type="button" aria-label="Details about Tap Speed" data-status="On Google Play" data-summary="The Android game tracks taps across timed rounds. The ten-second challenge on this page is a small browser version you can play immediately.">Details</button>
-            <a class="extra-link" href="#interactive">Play browser challenge <span aria-hidden="true">↓</span></a>
-          </div>
-        </article>
-        <article class="project-card" id="project-math" data-category="games" data-keywords="number nest children early education puzzles GodDolphin">
-          <div class="project-overview">
-            <p class="project-category">Puzzle game</p>
-            <h3 class="project-title">Math Nest</h3>
-          </div>
-          <div class="project-copy">
-            <p class="project-desc">Five puzzle worlds for children learning to count, add, and spot patterns.</p>
-            <p class="project-stack">Android · Offline</p>
-          </div>
-          <div class="project-actions">
-            <a class="source-link" href="https://play.google.com/store/apps/details?id=com.god88.numbernest" target="_blank" rel="noopener noreferrer">Google Play</a>
-            <button class="details-trigger" type="button" aria-label="Details about Math Nest" data-status="On Google Play" data-summary="One hundred short puzzles introduce early math a little at a time. Children can work through the five worlds offline at their own pace.">Details</button>
-          </div>
-        </article>
-        <article class="project-card" id="project-sync" data-category="apps" data-keywords="audio music local network synchronize nearby Android">
-          <div class="project-overview">
-            <p class="project-category">Local audio</p>
-            <h3 class="project-title">CrowdSync</h3>
-          </div>
-          <div class="project-copy">
-            <p class="project-desc">Play the same track across nearby Android phones on a shared timeline.</p>
-            <p class="project-stack">Flutter · Kotlin</p>
-          </div>
-          <div class="project-actions">
-            <a class="source-link" href="https://github.com/saikumar1982/CrowdSync" target="_blank" rel="noopener noreferrer">Source</a>
-            <button class="details-trigger" type="button" aria-label="Details about CrowdSync" data-status="Prototype" data-summary="One phone hosts a room over Wi-Fi or a hotspot. Nearby Connections transfers the music, and a native Kotlin timing module helps keep playback in sync.">Details</button>
-          </div>
-        </article>
-        <article class="project-card" id="project-bus" data-category="apps" data-keywords="Visakhapatnam Vizag routes ETA transport tracking">
-          <div class="project-overview">
-            <p class="project-category">Public transit</p>
-            <h3 class="project-title">Where Is My Bus</h3>
-          </div>
-          <div class="project-copy">
-            <p class="project-desc">Look up Vizag bus routes by stop and follow the journey in order.</p>
-            <p class="project-stack">Flutter · Dart</p>
-          </div>
-          <div class="project-actions">
-            <a class="source-link" href="https://github.com/Teja-ManiKumar/where-is-my-bus" target="_blank" rel="noopener noreferrer">Source</a>
-            <button class="details-trigger" type="button" aria-label="Details about Where Is My Bus" data-status="In development" data-summary="The app puts stops, route search, and arrival estimates on a timeline. It includes a development mode with simulated buses and an opt-in beacon for sharing a location.">Details</button>
-          </div>
-        </article>
-        <article class="project-card" id="project-decoder" data-category="systems" data-keywords="machine learning AI neural network tensors GGUF">
-          <div class="project-overview">
-            <p class="project-category">Model inspection</p>
-            <h3 class="project-title">Universal Decoder</h3>
-          </div>
-          <div class="project-copy">
-            <p class="project-desc">Inspect the tensors, structure, and metadata inside a trained model file.</p>
-            <p class="project-stack">Python · ML</p>
-          </div>
-          <div class="project-actions">
-            <a class="source-link" href="https://github.com/Teja-ManiKumar/universal-decoder" target="_blank" rel="noopener noreferrer">Source</a>
-            <button class="details-trigger" type="button" aria-label="Details about Universal Decoder" data-status="Research project" data-summary="The inspection library reads GGUF, Ollama, and PyTorch formats. A separate experiment in the repository prompts models against a small registry of known facts.">Details</button>
-          </div>
-        </article>
-        <article class="project-card" id="project-level" data-category="web" data-keywords="Level-Up Experiments solar system space animation">
-          <div class="project-overview">
-            <p class="project-category">Web experiments</p>
-            <h3 class="project-title">Level-Up</h3>
-          </div>
-          <div class="project-copy">
-            <p class="project-desc">Early browser experiments, including my standalone solar-system study.</p>
-            <p class="project-stack">HTML · CSS</p>
-          </div>
-          <div class="project-actions">
-            <a class="source-link" href="https://github.com/saikumar1982/Level-Up" target="_blank" rel="noopener noreferrer">Source</a>
-            <button class="details-trigger" type="button" aria-label="Details about Level-Up" data-status="Source available" data-summary="This collection explores motion and layout on the web. The solar-system page is available here as a standalone demo.">Details</button>
-            <a class="extra-link" href="demos/solar-system.html" target="_blank" rel="noopener noreferrer">Open solar demo</a>
-          </div>
-        </article>
-        <article class="project-card" id="project-store" data-category="web" data-keywords="jewelry jewellery store storefront design">
-          <div class="project-overview">
-            <p class="project-category">Storefront design</p>
-            <h3 class="project-title">Trinkets Shore</h3>
-          </div>
-          <div class="project-copy">
-            <p class="project-desc">A jewelry storefront study in typography, product layout, and color.</p>
-            <p class="project-stack">HTML · CSS</p>
-          </div>
-          <div class="project-actions">
-            <a class="source-link" href="https://github.com/saikumar1982/store" target="_blank" rel="noopener noreferrer">Source</a>
-            <button class="details-trigger" type="button" aria-label="Details about Trinkets Shore" data-status="Source available" data-summary="An early HTML storefront for a handcrafted jewelry collection. Its product sections pair a navy-and-gold palette with serif type.">Details</button>
-            <a class="extra-link" href="https://github.com/saikumar1982/store/blob/main/trinkets.html" target="_blank" rel="noopener noreferrer">View HTML</a>
-          </div>
-        </article>
-      </div>
-      <div id="empty-results" hidden><p>No projects match this search.</p><button type="button" class="text-link" id="reset-search">Clear filters</button></div>
-    </section>
-
-    <div class="extras">
-      <section class="play-panel" id="interactive" aria-labelledby="tap-heading">
-        <h2 id="tap-heading">The ten-second tap test</h2>
-        <p>How many taps can you land in one round?</p>
-        <div class="tap-game" hidden>
-          <dl class="tap-metrics"><div><dt>Seconds</dt><dd id="tap-time">10.0</dd></div><div><dt>Taps</dt><dd id="tap-count">0</dd></div><div><dt>Taps / sec</dt><dd id="tap-rate">0.0</dd></div></dl>
-          <div class="tap-controls"><button type="button" id="tap-start">Start round</button><button id="tap-target" type="button" disabled>Tap here</button></div>
-          <p id="tap-feedback" role="status"></p>
-        </div>
-        <a class="text-link" href="https://play.google.com/store/apps/details?id=com.god88.tap_slice" target="_blank" rel="noopener noreferrer">Tap Speed on Google Play</a>
+        </details>
       </section>
-      <section class="sound-panel" id="soundtrack" aria-labelledby="soundtrack-title">
-        <h2 id="soundtrack-title">Deep Space Sound Stream</h2>
-        <p>The track I chose for this little corner of space.</p>
-        <canvas class="sound-lines" id="track-wave" height="48" aria-hidden="true"></canvas>
-        <audio id="cosmic-audio" controls loop preload="none" aria-label="Portfolio soundtrack">
-          <source src="media/audio khaleja.mp3" type="audio/mpeg">
-          Download the MP3 to listen.
-        </audio>
-        <a href="media/audio khaleja.mp3" download class="text-link">Download the track <span aria-hidden="true">↓</span></a>
+      <section id="gallery" aria-labelledby="gallery-title">
+        <div class="section-head">
+          <h2 id="gallery-title" class="literary">Through my lens</h2>
+          <p>Open skies, familiar places, and the way light changes both.</p>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-row">
+            <figure>
+          <a href="media/gallery/above-the-ordinary.webp" class="gallery-open" aria-label="Open Above the Ordinary"><img src="media/gallery/above-the-ordinary-768.webp" srcset="media/gallery/above-the-ordinary-768.webp 768w, media/gallery/above-the-ordinary.webp 1600w" sizes="(min-width: 800px) 38vw, 94vw" width="1600" height="724" alt="Towering white clouds above a line of trees" loading="lazy" decoding="async"></a>
+          <figcaption>Above the Ordinary</figcaption>
+        </figure>
+            <figure>
+          <a href="media/gallery/standing-alone.webp" class="gallery-open" aria-label="Open Standing Alone"><img src="media/gallery/standing-alone-768.webp" srcset="media/gallery/standing-alone-768.webp 768w, media/gallery/standing-alone.webp 1600w" sizes="(min-width: 800px) 38vw, 94vw" width="1600" height="1600" alt="A single palm in a green field under a cloud-filled sky" loading="lazy" decoding="async"></a>
+          <figcaption>Standing Alone</figcaption>
+        </figure>
+          </div>
+          <div class="gallery-row">
+            <figure>
+          <a href="media/gallery/echoes-of-time.webp" class="gallery-open" aria-label="Open Echoes of Time"><img src="media/gallery/echoes-of-time-768.webp" srcset="media/gallery/echoes-of-time-768.webp 768w, media/gallery/echoes-of-time.webp 1600w" sizes="(min-width: 800px) 38vw, 94vw" width="1600" height="724" alt="A red-brick building with a tower above the trees" loading="lazy" decoding="async"></a>
+          <figcaption>Echoes of Time</figcaption>
+        </figure>
+            <figure>
+          <a href="media/gallery/where-mountains-meet-history.webp" class="gallery-open" aria-label="Open Where Mountains Meet History"><img src="media/gallery/where-mountains-meet-history-768.webp" srcset="media/gallery/where-mountains-meet-history-768.webp 768w, media/gallery/where-mountains-meet-history.webp 1600w" sizes="(min-width: 800px) 38vw, 94vw" width="1600" height="724" alt="A temple complex and its waterfront beneath a mountain" loading="lazy" decoding="async"></a>
+          <figcaption>Where Mountains Meet History</figcaption>
+        </figure>
+          </div>
+          <div class="gallery-row">
+            <figure>
+          <a href="media/gallery/reflections-after-dark.webp" class="gallery-open" aria-label="Open Reflections After Dark"><img src="media/gallery/reflections-after-dark-768.webp" srcset="media/gallery/reflections-after-dark-768.webp 768w, media/gallery/reflections-after-dark.webp 1600w" sizes="(min-width: 800px) 38vw, 94vw" width="1600" height="724" alt="Temple lights and colored lamps reflected in dark water" loading="lazy" decoding="async"></a>
+          <figcaption>Reflections After Dark</figcaption>
+        </figure>
+            <figure>
+          <a href="media/gallery/unbound.webp" class="gallery-open" aria-label="Open Unbound"><img src="media/gallery/unbound-768.webp" srcset="media/gallery/unbound-768.webp 768w, media/gallery/unbound.webp 1600w" sizes="(min-width: 800px) 38vw, 94vw" width="1600" height="724" alt="A flock of birds above stone buildings and minarets" loading="lazy" decoding="async"></a>
+          <figcaption>Unbound</figcaption>
+        </figure>
+          </div>
+          <div class="gallery-row">
+            <figure>
+          <a href="media/gallery/timeless.webp" class="gallery-open" aria-label="Open Timeless"><img src="media/gallery/timeless-768.webp" srcset="media/gallery/timeless-768.webp 768w, media/gallery/timeless.webp 1600w" sizes="(min-width: 800px) 38vw, 94vw" width="1600" height="724" alt="Temple towers above the surrounding stone structures" loading="lazy" decoding="async"></a>
+          <figcaption>Timeless</figcaption>
+        </figure>
+            <figure>
+          <a href="media/gallery/beneath-the-blue.webp" class="gallery-open" aria-label="Open Beneath the Blue"><img src="media/gallery/beneath-the-blue-768.webp" srcset="media/gallery/beneath-the-blue-768.webp 768w, media/gallery/beneath-the-blue.webp 1600w" sizes="(min-width: 800px) 38vw, 94vw" width="1600" height="724" alt="Coconut palms seen from below against a bright blue sky" loading="lazy" decoding="async"></a>
+          <figcaption>Beneath the Blue</figcaption>
+        </figure>
+          </div>
+        </div>
       </section>
     </div>
+    <div class="depths">
+      <canvas data-chapter-art="descent" aria-hidden="true"></canvas>
+      <div class="container content-flow">
+        <section id="highlights" aria-labelledby="about-title">
+          <div class="about-grid">
+            <div class="about-copy">
+              <p class="eyebrow">Space · Ocean · The unknown</p>
+              <h2 id="about-title" class="literary">Everything is connected.</h2>
+              <p>I see a resemblance between the ocean and space. Both are vast, beautiful, dangerous and mysterious. Both conceal worlds we have barely begun to understand.</p>
+              <p>I believe nature already holds the answers, and mathematics and physics are some of the ways we try to uncover them. I’m fascinated by how intelligent systems and quantum AI might expand our ability to explore the unknown. Could anything ever travel faster than light?</p>
+              <p>My curiosity extends beyond science to time, fate, life, love and human nature. I wonder how our circumstances and choices shape who we become, and how much of existence remains beyond our present understanding.</p>
+              <p>Perhaps what appears to be magic is simply something we have not yet learned to understand.</p>
+              <p>I live in Visakhapatnam, have competed at the national level in boxing, and enjoy a difficult Sudoku.</p>
+              <a href="media/teja-resume.pdf" class="text-link" id="btn-download-resume">Read my résumé <span aria-hidden="true">↗</span></a>
+            </div>
+            <figure class="about-portrait"><img src="media/gallery/teja-by-the-water-768.webp" srcset="media/gallery/teja-by-the-water-768.webp 768w, media/gallery/teja-by-the-water.webp 1600w" sizes="(min-width: 800px) 36vw, 94vw" width="1600" height="1200" alt="Teja in a white shirt standing beside a lake" loading="lazy" decoding="async"><figcaption>By the water</figcaption></figure>
+          </div>
 
-    <section class="highlight-grid" id="highlights" aria-labelledby="about-title">
-      <div class="about-copy">
-        <h2 id="about-title">Away from the keyboard<span aria-hidden="true">.</span></h2>
-        <p>I live in Visakhapatnam. I’ve competed at the national level in boxing, and I enjoy working through a difficult Sudoku.</p>
-        <a href="resume.txt" class="text-link" id="btn-download-resume" target="_blank" rel="noopener noreferrer">Read my résumé</a>
-      </div>
-      <section class="education-section" aria-labelledby="education-title">
+          <section class="numerical-identity" id="numerical-identity" aria-labelledby="identity-title">
+            <h3 id="identity-title" class="literary">Numerical identity</h3>
+            <div class="identity-layout">
+              <table aria-label="Four by four numerical identity">
+                <tbody>
+                  <tr><td>20</td><td>12</td><td>20</td><td>03</td></tr>
+                  <tr><td>04</td><td>19</td><td>09</td><td>23</td></tr>
+                  <tr><td>10</td><td>22</td><td>05</td><td>18</td></tr>
+                  <tr><td>21</td><td>02</td><td>21</td><td>11</td></tr>
+                </tbody>
+              </table>
+              <div class="identity-invariant">
+                <span class="invariant">55</span>
+                <span class="eyebrow">THE INVARIANT</span>
+                <canvas width="115" height="50" aria-hidden="true"></canvas>
+              </div>
+            </div>
+            <div class="identity-controls" hidden>
+              <button id="identity-prev" type="button" aria-label="Previous pattern">‹</button>
+              <output for="identity-prev identity-next" aria-live="polite" aria-atomic="true">
+                <span class="identity-pattern">Explore the pattern</span>
+                <span class="identity-equation"></span>
+              </output>
+              <button id="identity-next" type="button" aria-label="Next pattern">›</button>
+            </div>
+            <div class="identity-words">
+              <p>The pattern always returns to the same truth.</p>
+              <p>Somewhere within these numbers, my story begins.</p>
+            </div>
+          </section>
+
+          <div class="disciplines">
+            <canvas data-chapter-art="connections" aria-hidden="true"></canvas>
+            <ul aria-label="Four disciplines">
+              <li><strong>Science</strong> — the pursuit of understanding.</li>
+              <li><strong>Mathematics</strong> — the language of patterns.</li>
+              <li><strong>Art</strong> — the expression of perspective.</li>
+              <li><strong>Philosophy</strong> — the search for meaning.</li>
+            </ul>
+          </div>
+          <div class="about-details">
+            <div>
+              <h3>Reality / Geometry</h3>
+              <div class="portrait-compare" hidden>
+                <div class="comparison-stage">
+                  <img src="media/gallery/temple-stairs.webp" alt="" draggable="false" width="1080" height="1440" loading="lazy">
+                  <div class="comparison-art"><img src="media/gallery/temple-stairs-low-poly.webp" alt="" draggable="false" width="688" height="1228" loading="lazy"></div>
+                  <span class="comparison-divider" aria-hidden="true"></span>
+                </div>
+                <label for="portrait-reveal">Reveal low-poly artwork</label>
+                <input id="portrait-reveal" type="range" min="0" max="100" value="50">
+              </div>
+              <div class="portrait-pair">
+          <figure>
+          <a href="media/gallery/temple-stairs.webp" class="gallery-open" aria-label="Open Original portrait"><img src="media/gallery/temple-stairs-768.webp" srcset="media/gallery/temple-stairs-768.webp 576w, media/gallery/temple-stairs.webp 1080w" sizes="(min-width: 800px) 21vw, 42vw" width="1080" height="1440" alt="Teja standing in front of the colorful gates of a temple staircase" loading="lazy" decoding="async"></a>
+          <figcaption>Original portrait</figcaption>
+        </figure>
+          <figure>
+          <a href="media/gallery/temple-stairs-low-poly.webp" class="gallery-open" aria-label="Open Low-poly interpretation"><img src="media/gallery/temple-stairs-low-poly-768.webp" srcset="media/gallery/temple-stairs-low-poly-768.webp 430w, media/gallery/temple-stairs-low-poly.webp 688w" sizes="(min-width: 800px) 21vw, 42vw" width="688" height="1228" alt="Geometric digital interpretation of Teja at the temple staircase" loading="lazy" decoding="async"></a>
+          <figcaption>Low-poly interpretation</figcaption>
+        </figure>
+              </div>
+            </div>
+            <section class="education-section" aria-labelledby="education-title">
         <h3 id="education-title">Education</h3>
         <dl class="education-list">
           <div><dt>Sri Balaji Degree College</dt><dd>Undergraduate studies</dd></div>
           <div><dt>Alwardhas College</dt><dd>Intermediate · 2023</dd></div>
           <div><dt>Victory Public School</dt><dd>Secondary · 2020</dd></div>
         </dl>
-      </section>
-    </section>
-  </main>
+            </section>
+          </div>
+        </section>
 
+        <section class="minds" id="minds" aria-labelledby="minds-title">
+          <h2 id="minds-title" class="literary">The minds that shaped my curiosity.</h2>
+          <article class="minds-entry">
+            <figure>
+              <img src="media/editorial/tesla.webp" width="456" height="690" alt="Historical portrait of Nikola Tesla" loading="lazy" decoding="async">
+              <figcaption><a href="https://commons.wikimedia.org/wiki/File:Nikola_Tesla_by_Sarony_c1893.jpg">Napoleon Sarony, c. 1893</a></figcaption>
+            </figure>
+            <div>
+              <p class="eyebrow">Energy and invention</p>
+              <h3 class="literary">Nikola Tesla</h3>
+              <p>Tesla’s understanding of electricity and energy is one reason I’m building Electrophysics Lab. I want the freedom to explore electronics, invent logic systems, design chips and investigate unconventional architectures, including quantum computing.</p>
+              <p>I want tools that let me ask what technology could become.</p>
+              <a class="text-link" href="projects/electrophysics-lab.html">Electrophysics Lab <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="minds-entry">
+            <figure>
+              <img src="media/editorial/einstein.webp" width="553" height="690" alt="Historical portrait of Albert Einstein" loading="lazy" decoding="async">
+              <figcaption><a href="https://commons.wikimedia.org/wiki/File:Einstein_1921_portrait2.jpg">Ferdinand Schmutzer, 1921</a></figcaption>
+            </figure>
+            <div>
+              <p class="eyebrow">Space, gravity and time</p>
+              <h3 class="literary">Albert Einstein</h3>
+              <p>Einstein’s exploration of gravity, space and time inspires my curiosity about the fundamental nature of the universe. I want to understand the laws that govern reality and question what remains unexplained.</p>
+              <p>Mathematics, physics and intelligent systems are how I hope to explore those mysteries.</p>
+              <a class="text-link" href="#about-title">Everything is connected <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="minds-entry">
+            <figure>
+              <img src="media/editorial/leonardo.webp" width="480" height="690" alt="Historical portrait of Leonardo da Vinci" loading="lazy" decoding="async">
+              <figcaption><a href="https://commons.wikimedia.org/wiki/File:A_portrait_of_Leonardo,_by_Francesco_Melzi.jpg">Attributed to Francesco Melzi, c. 1515–18</a></figcaption>
+            </figure>
+            <div>
+              <p class="eyebrow">Engineering and imagination</p>
+              <h3 class="literary">Leonardo da Vinci</h3>
+              <p>Leonardo’s ability to unite art, mathematics and invention is one reason I’m building Aerodynamics Lab. I want to design and understand flying machines of many forms, from conventional aircraft to morphing wings and ornithopters inspired by nature.</p>
+              <p>I want imagination to be the starting point of engineering.</p>
+              <a class="text-link" href="projects/aerodynamics-lab.html">Aerodynamics Lab <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="minds-entry" id="inspiration-kalam">
+            <figure>
+              <img src="media/editorial/abdul-kalam.webp" width="547" height="820" alt="A. P. J. Abdul Kalam smiling in a dark jacket in 2008" loading="lazy" decoding="async">
+              <figcaption><a href="https://commons.wikimedia.org/wiki/File:A._P._J._Abdul_Kalam_in_2008.jpg">Lijesh K, 2008</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
+            </figure>
+            <div>
+              <p class="eyebrow">Flight, engineering and possibility</p>
+              <h3 class="literary">A. P. J. Abdul Kalam</h3>
+              <p>Kalam's journey in aerospace engineering inspires me to look beyond existing limitations and turn ambitious ideas into reality. His curiosity and dedication remind me that imagination becomes powerful when combined with knowledge and action.</p>
+              <p>Ideas should not remain confined to imagination.</p>
+              <a class="text-link" href="projects/aerodynamics-lab.html">Aerodynamics Lab</a>
+            </div>
+          </article>
+          <article class="minds-entry" id="inspiration-aryabhata">
+            <figure>
+              <img src="media/editorial/aryabhata.webp" width="573" height="820" alt="Sculpture depicting Aryabhata with one arm extended at IUCAA, Pune" loading="lazy" decoding="async">
+              <figcaption><a href="https://commons.wikimedia.org/wiki/File:2064_aryabhata-crp.jpg">IUCAA sculpture · Mukerjee, 2006</a></figcaption>
+            </figure>
+            <div>
+              <p class="eyebrow">Mathematics and the cosmos</p>
+              <h3 class="literary">Aryabhata</h3>
+              <p>Aryabhata's exploration of mathematics and astronomy inspires my curiosity about the hidden relationships that govern the universe. His work represents the power of mathematical thought to understand things far beyond our immediate reach.</p>
+              <p>Mathematics allows us to explore what our eyes cannot see.</p>
+              <a class="text-link" href="demos/solar-system.html">Solar observatory</a>
+            </div>
+          </article>
+        </section>
+
+        <section id="freedom" class="freedom" aria-labelledby="freedom-title">
+          <canvas data-chapter-art="freedom" aria-hidden="true"></canvas>
+          <div class="freedom-copy">
+            <h2 id="freedom-title" class="literary">Freedom.</h2>
+            <div class="freedom-lines">
+              <p>To think. To question. To explore.</p>
+              <p>To create. To choose who I become.</p>
+              <p>To live beyond the boundaries of what is expected.</p>
+            </div>
+          </div>
+        </section>
+        <section class="quotes" aria-labelledby="quotes-title">
+          <h2 id="quotes-title" class="literary">Words I live by</h2>
+          <div class="quote-grid">
+            <blockquote><p>“A ship is always safe at the shore, but that is not what it is built for.”</p></blockquote>
+            <blockquote><p>“I'd rather be hated for who I'm than loved for who I'm not.”</p></blockquote>
+            <blockquote><p>“Everything is impossible until someone makes it possible.”</p></blockquote>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
   <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-summary">
     <div class="dialog-top"><span id="dialog-status"></span><button type="button" id="dialog-close" aria-label="Close project details">×</button></div>
     <h2 id="dialog-title"></h2>
     <p id="dialog-summary"></p>
     <p class="project-stack" id="dialog-stack"></p>
+    <figure id="dialog-preview" hidden>
+      <img id="dialog-image" alt="" loading="lazy">
+      <figcaption>From the app’s Google Play listing</figcaption>
+    </figure>
     <a class="btn btn-primary" id="dialog-link" target="_blank" rel="noopener noreferrer">View project</a>
   </dialog>
 
-  <footer id="contact">
-    <div class="container footer-inner">
-      <a class="wordmark" href="#top"><span class="orbit-mark" aria-hidden="true"></span>Teja ManiKumar</a>
-      <div class="footer-links">
-        <a href="https://github.com/Teja-ManiKumar" target="_blank" rel="noopener noreferrer">@Teja-ManiKumar</a>
-        <a href="https://github.com/saikumar1982" target="_blank" rel="noopener noreferrer">Earlier GitHub projects</a>
-        <a href="https://play.google.com/store/apps/developer?id=GodDolphin" target="_blank" rel="noopener noreferrer">GodDolphin on Google Play</a>
-      </div>
+  <dialog id="gallery-dialog" class="gallery-dialog" aria-labelledby="gallery-caption">
+    <div class="gallery-toolbar">
+      <p id="gallery-position" role="status"></p>
+      <button type="button" id="gallery-close" autofocus>Close <span aria-hidden="true">×</span></button>
     </div>
+    <figure><img id="gallery-image" alt=""><figcaption id="gallery-caption"></figcaption></figure>
+    <div class="gallery-toolbar">
+      <button type="button" id="gallery-prev"><span aria-hidden="true">←</span> Previous</button>
+      <button type="button" id="gallery-next">Next <span aria-hidden="true">→</span></button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="signature" aria-label="Design philosophy">
+      <canvas data-chapter-art="signature" aria-hidden="true"></canvas>
+      <p>Art in its appearance.</p>
+      <p>Mathematics in its design.</p>
+      <p>Physics in its behavior.</p>
+      <p>Curiosity in its soul.</p>
+      <p>Freedom in its spirit.</p>
+    </div>
+    <section id="contact" class="container contact" aria-labelledby="contact-title">
+      <div class="contact-intro">
+        <h2 id="contact-title">Contact</h2>
+        <p class="contact-name">Teja ManiKumar</p>
+        <p>Visakhapatnam, India</p>
+      </div>
+      <div class="contact-details">
+        <address>
+          <div class="contact-row">
+            <span class="contact-icon" aria-hidden="true">✉︎</span>
+            <a id="contact-email" href="mailto:god88844@gmail.com">god88844@gmail.com</a>
+            <button type="button" data-copy="contact-email" aria-label="Copy email address" hidden>Copy</button>
+          </div>
+          <div class="contact-row">
+            <span class="contact-icon" aria-hidden="true">☎︎</span>
+            <span id="contact-phone">xxxxxxxxxx</span>
+          </div>
+        </address>
+        <p class="copy-status" role="status" id="contact-status"></p>
+        <ul class="contact-links">
+          <li><a id="contact-github" href="https://github.com/Teja-ManiKumar">Project GitHub</a></li>
+          <li><a href="media/teja-resume.pdf">Résumé</a> <a class="resume-pdf" href="media/teja-resume.pdf" download aria-label="Download résumé PDF">PDF</a></li>
+          <li><a href="https://github.com/saikumar1982">Earlier project archive</a></li>
+          <li><a href="https://play.google.com/store/apps/developer?id=GodDolphin">GodDolphin on Google Play</a></li>
+        </ul>
+      </div>
+      <div class="contact-end"><p>© <time id="copyright-year" datetime="2026">2026</time> Teja ManiKumar</p><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+    </section>
   </footer>
-
-  <script>
-    const canvas = document.getElementById('particles-canvas');
-    const ctx = canvas.getContext('2d');
-    
-    let starsArray = [];
-    const colors = [
-      [255, 255, 255], /* Pure White Star */
-      [255, 244, 224], /* Warm Stella Gold */
-      [224, 240, 255], /* Soft Cosmic Blue */
-      [255, 250, 240]  /* Deep Space Star */
-    ];
-
-    // Resize background canvas
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    resizeCanvas();
-    window.addEventListener('resize', () => {
-      resizeCanvas();
-      initStars();
-    });
-
-    // Twinkling Star class
-    class Star {
-      constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 2 + 0.3;
-        this.speedX = Math.random() * 0.1 - 0.05;
-        this.speedY = Math.random() * 0.1 - 0.05;
-        this.color = colors[Math.floor(Math.random() * colors.length)];
-        this.opacity = Math.random();
-        this.pulseSpeed = Math.random() * 0.02 + 0.005;
-      }
-
-      update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-
-        if (this.x > canvas.width) this.x = 0;
-        if (this.x < 0) this.x = canvas.width;
-        if (this.y > canvas.height) this.y = 0;
-        if (this.y < 0) this.y = canvas.height;
-
-        this.opacity += this.pulseSpeed;
-        if (this.opacity > 0.85 || this.opacity < 0.15) {
-          this.pulseSpeed = -this.pulseSpeed;
-        }
-      }
-
-      draw() {
-        ctx.fillStyle = 'rgba(' + this.color.join(',') + ',' + this.opacity + ')';
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    // Initialize cosmic clusters
-    function initStars() {
-      starsArray = [];
-      const numberOfStars = Math.floor((canvas.width * canvas.height) / 10000);
-      for (let i = 0; i < numberOfStars; i++) {
-        starsArray.push(new Star());
-      }
-    }
-    initStars();
-    window.addEventListener('resize', initStars);
-
-    // Cosmic animation loop
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      for (let i = 0; i < starsArray.length; i++) {
-        starsArray[i].update();
-        starsArray[i].draw();
-      }
-      requestAnimationFrame(animate);
-    }
-    animate();
-
-    // ----------------------------------------------------
-    // Hero Interactive Solar System Simulation (Inside Square)
-    // ----------------------------------------------------
-    const heroCanvas = document.getElementById('hero-cosmos');
-    const hctx = heroCanvas.getContext('2d');
-    let heroStars = [];
-    let heroPlanets = [];
-    let heroAsteroids = [];
-
-    function resizeHeroCanvas() {
-      heroCanvas.width = heroCanvas.clientWidth || 450;
-      heroCanvas.height = heroCanvas.clientHeight || 390;
-    }
-    resizeHeroCanvas();
-    window.addEventListener('resize', () => {
-      resizeHeroCanvas();
-      initHeroCosmos();
-    });
-
-    class HeroStar {
-      constructor() {
-        this.x = Math.random() * heroCanvas.width;
-        this.y = Math.random() * heroCanvas.height;
-        this.size = Math.random() * 1.2;
-        this.opacity = Math.random();
-        this.speed = Math.random() * 0.03 + 0.005;
-      }
-      draw() {
-        this.opacity += this.speed;
-        if (this.opacity > 1 || this.opacity < 0.2) this.speed *= -1;
-        hctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
-        hctx.fillRect(this.x, this.y, this.size, this.size);
-      }
-    }
-
-    class HeroPlanet {
-      constructor(name, dist, size, speed, color, hasMoon = false) {
-        this.name = name;
-        this.dist = dist;
-        this.size = size;
-        this.speed = speed;
-        this.color = color;
-        this.angle = Math.random() * Math.PI * 2;
-        this.hasMoon = hasMoon;
-        this.moonAngle = 0;
-      }
-      update() {
-        this.angle += this.speed;
-        if (this.hasMoon) this.moonAngle += 0.05;
-      }
-      draw() {
-        let cx = heroCanvas.width / 2;
-        let cy = heroCanvas.height / 2;
-        let baseScale = Math.min(heroCanvas.width, heroCanvas.height) / 380;
-        let x = cx + Math.cos(this.angle) * this.dist;
-        let y = cy + Math.sin(this.angle) * this.dist;
-
-        // Draw orbit line (glow)
-        hctx.strokeStyle = 'rgba(0, 242, 255, 0.035)';
-        hctx.lineWidth = 1 * baseScale;
-        hctx.beginPath();
-        hctx.arc(cx, cy, this.dist, 0, Math.PI * 2);
-        hctx.stroke();
-
-        // 3D Shading calculations: Shift light source towards the Sun
-        let dx = cx - x;
-        let dy = cy - y;
-        let len = Math.sqrt(dx * dx + dy * dy);
-        let shiftX = (dx / len) * this.size * 0.45;
-        let shiftY = (dy / len) * this.size * 0.45;
-
-        // Realistic atmospheric glow (for Earth, Venus)
-        if (this.name === 'Earth') {
-          let atmGlow = hctx.createRadialGradient(x, y, this.size - 1, x, y, this.size + 2.5 * baseScale);
-          atmGlow.addColorStop(0, 'rgba(51, 136, 204, 0.45)');
-          atmGlow.addColorStop(0.5, 'rgba(0, 160, 255, 0.2)');
-          atmGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-          hctx.fillStyle = atmGlow;
-          hctx.beginPath();
-          hctx.arc(x, y, this.size + 2.5 * baseScale, 0, Math.PI * 2);
-          hctx.fill();
-        } else if (this.name === 'Venus') {
-          let atmGlow = hctx.createRadialGradient(x, y, this.size - 1, x, y, this.size + 2 * baseScale);
-          atmGlow.addColorStop(0, 'rgba(221, 170, 102, 0.4)');
-          atmGlow.addColorStop(0.5, 'rgba(255, 200, 120, 0.15)');
-          atmGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-          hctx.fillStyle = atmGlow;
-          hctx.beginPath();
-          hctx.arc(x, y, this.size + 2 * baseScale, 0, Math.PI * 2);
-          hctx.fill();
-        }
-
-        // Draw planet core shadow gradient (3D phase lighting)
-        let grad = hctx.createRadialGradient(x + shiftX, y + shiftY, 0, x, y, this.size);
-        grad.addColorStop(0, this.color);
-        grad.addColorStop(0.35, this.color);
-        grad.addColorStop(1, '#05070a'); // Deep dark shadow
-        hctx.fillStyle = grad;
-        hctx.beginPath();
-        hctx.arc(x, y, this.size, 0, Math.PI * 2);
-        hctx.fill();
-
-        // Details: Draw Jupiter's stripes
-        if (this.name === 'Jupiter') {
-          hctx.save();
-          hctx.beginPath();
-          hctx.arc(x, y, this.size, 0, Math.PI * 2);
-          hctx.clip(); // Keep bands strictly within boundaries
-          
-          hctx.strokeStyle = 'rgba(100, 60, 30, 0.45)';
-          hctx.lineWidth = 1.5 * baseScale;
-          hctx.beginPath();
-          // Horizontal stripes
-          hctx.moveTo(x - this.size, y - 3 * baseScale);
-          hctx.lineTo(x + this.size, y - 3 * baseScale);
-          hctx.moveTo(x - this.size, y + 2 * baseScale);
-          hctx.lineTo(x + this.size, y + 2 * baseScale);
-          hctx.stroke();
-
-          hctx.strokeStyle = 'rgba(150, 100, 60, 0.35)';
-          hctx.lineWidth = 1 * baseScale;
-          hctx.beginPath();
-          hctx.moveTo(x - this.size, y - 1 * baseScale);
-          hctx.lineTo(x + this.size, y - 1 * baseScale);
-          hctx.moveTo(x - this.size, y + 4 * baseScale);
-          hctx.lineTo(x + this.size, y + 4 * baseScale);
-          hctx.stroke();
-          
-          hctx.restore();
-        }
-
-        // Details: Draw Saturn's Rings (Tilted & Multiple Lanes)
-        if (this.name === 'Saturn') {
-          hctx.save();
-          hctx.translate(x, y);
-          hctx.rotate(0.35); // 20 degree tilt
-          hctx.scale(2.1, 0.45); // Ellipse transform
-          
-          // Inner bright ring
-          hctx.strokeStyle = 'rgba(187, 170, 119, 0.65)';
-          hctx.lineWidth = 2.5 * baseScale;
-          hctx.beginPath();
-          hctx.arc(0, 0, this.size + 1.5 * baseScale, 0, Math.PI * 2);
-          hctx.stroke();
-
-          // Outer faint ring
-          hctx.strokeStyle = 'rgba(150, 135, 95, 0.3)';
-          hctx.lineWidth = 1.2 * baseScale;
-          hctx.beginPath();
-          hctx.arc(0, 0, this.size + 4.5 * baseScale, 0, Math.PI * 2);
-          hctx.stroke();
-          
-          hctx.restore();
-        }
-
-        // Shaded Moon
-        if (this.hasMoon) {
-          let mx = x + Math.cos(this.moonAngle) * (this.size + 7 * baseScale);
-          let my = y + Math.sin(this.moonAngle) * (this.size + 7 * baseScale);
-          
-          let mdx = cx - mx;
-          let mdy = cy - my;
-          let mlen = Math.sqrt(mdx * mdx + mdy * mdy);
-          let mshiftX = (mdx / mlen) * 0.5 * baseScale;
-          let mshiftY = (mdy / mlen) * 0.5 * baseScale;
-
-          let mgrad = hctx.createRadialGradient(mx + mshiftX, my + mshiftY, 0, mx, my, 1.3 * baseScale);
-          mgrad.addColorStop(0, '#e5e7eb');
-          mgrad.addColorStop(1, '#1f2937');
-          
-          hctx.fillStyle = mgrad;
-          hctx.beginPath();
-          hctx.arc(mx, my, 1.3 * baseScale, 0, Math.PI * 2);
-          hctx.fill();
-        }
-      }
-    }
-
-    function initHeroCosmos() {
-      heroStars = [];
-      heroPlanets = [];
-      heroAsteroids = [];
-
-      let baseScale = Math.min(heroCanvas.width, heroCanvas.height) / 380;
-
-      for (let i = 0; i < 200; i++) heroStars.push(new HeroStar());
-
-      heroPlanets.push(new HeroPlanet('Mercury', 35 * baseScale, 2.5 * baseScale, 0.018, '#888888'));
-      heroPlanets.push(new HeroPlanet('Venus', 55 * baseScale, 4.5 * baseScale, 0.014, '#ddaa66'));
-      heroPlanets.push(new HeroPlanet('Earth', 80 * baseScale, 5 * baseScale, 0.010, '#3388cc', true));
-      heroPlanets.push(new HeroPlanet('Mars', 105 * baseScale, 4 * baseScale, 0.008, '#cc6644'));
-      heroPlanets.push(new HeroPlanet('Jupiter', 140 * baseScale, 11 * baseScale, 0.004, '#ccaa88'));
-      heroPlanets.push(new HeroPlanet('Saturn', 180 * baseScale, 9 * baseScale, 0.0025, '#bbaa77'));
-
-      // Asteroid belt
-      for (let i = 0; i < 150; i++) {
-        heroAsteroids.push({
-          dist: (118 + Math.random() * 12) * baseScale,
-          angle: Math.random() * Math.PI * 2,
-          speed: 0.003 + Math.random() * 0.002,
-          size: Math.random() * 1 + 0.3
-        });
-      }
-    }
-
-    function drawHeroSun() {
-      let cx = heroCanvas.width / 2;
-      let cy = heroCanvas.height / 2;
-      let baseScale = Math.min(heroCanvas.width, heroCanvas.height) / 380;
-      
-      let time = Date.now() * 0.0015;
-      let pulse = Math.sin(time) * 2 * baseScale;
-
-      // Outer massive corona glow
-      let glow1 = hctx.createRadialGradient(cx, cy, 0, cx, cy, (42 * baseScale) + pulse);
-      glow1.addColorStop(0, 'rgba(255, 100, 0, 0.35)');
-      glow1.addColorStop(0.5, 'rgba(255, 160, 0, 0.15)');
-      glow1.addColorStop(1, 'rgba(255, 50, 0, 0)');
-      hctx.fillStyle = glow1;
-      hctx.beginPath();
-      hctx.arc(cx, cy, (42 * baseScale) + pulse, 0, Math.PI * 2);
-      hctx.fill();
-
-      // Inner solar heat glow
-      let glow2 = hctx.createRadialGradient(cx, cy, 0, cx, cy, 22 * baseScale);
-      glow2.addColorStop(0, 'rgba(255, 230, 0, 0.7)');
-      glow2.addColorStop(0.8, 'rgba(255, 130, 0, 0.3)');
-      glow2.addColorStop(1, 'rgba(255, 50, 0, 0)');
-      hctx.fillStyle = glow2;
-      hctx.beginPath();
-      hctx.arc(cx, cy, 22 * baseScale, 0, Math.PI * 2);
-      hctx.fill();
-
-      // Blistering white-hot core
-      let glowCore = hctx.createRadialGradient(cx, cy, 0, cx, cy, 13 * baseScale);
-      glowCore.addColorStop(0, '#ffffff');
-      glowCore.addColorStop(0.3, '#fff4cc');
-      glowCore.addColorStop(0.7, '#ffcc00');
-      glowCore.addColorStop(1, '#ff8800');
-      hctx.fillStyle = glowCore;
-      hctx.beginPath();
-      hctx.arc(cx, cy, 13 * baseScale, 0, Math.PI * 2);
-      hctx.fill();
-    }
-
-    function animateHeroCosmos() {
-      hctx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
-
-      heroStars.forEach(s => s.draw());
-      drawHeroSun();
-
-      hctx.fillStyle = 'rgba(200, 200, 200, 0.4)';
-      heroAsteroids.forEach(a => {
-        a.angle += a.speed;
-        let cx = heroCanvas.width / 2;
-        let cy = heroCanvas.height / 2;
-        let x = cx + Math.cos(a.angle) * a.dist;
-        let y = cy + Math.sin(a.angle) * a.dist;
-        hctx.fillRect(x, y, a.size, a.size);
-      });
-
-      heroPlanets.forEach(p => {
-        p.update();
-        p.draw();
-      });
-
-      requestAnimationFrame(animateHeroCosmos);
-    }
-
-    initHeroCosmos();
-    setTimeout(initHeroCosmos, 200);
-    animateHeroCosmos();
-  </script>
-  <script src="js/portfolio.js"></script>
-  <script src="js/project-terminal.js"></script>
 </body>
 </html>

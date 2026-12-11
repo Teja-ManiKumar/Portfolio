@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://teja-manikumar.github.io/Portfolio/sitemap.xml

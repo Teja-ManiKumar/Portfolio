@@ -1,9 +1,19 @@
 {
   "name": "teja-manikumar-portfolio",
-  "version": "2.0.0",
+  "version": "6.0.0",
   "private": true,
-  "description": "Space-themed developer portfolio with direct apps, source links and interactive demos",
+  "description": "Teja ManiKumar’s static portfolio, project case studies, photography, and interactive experiments",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test tests/experience.test.mjs tests/models.test.mjs tests/portfolio.test.mjs",
+    "test:browser": "node --test tests/browser.mjs",
+    "test:visual": "node --test tests/visual.mjs",
+    "test:audio": "node --test tests/local-soundtrack.mjs",
+    "test:refinement": "node --test --test-name-pattern=\"Numerical identity|The wing|Compact Playground|Reality / Geometry|Intellectual inspirations\" tests/refinement.mjs",
+    "test:resonance": "node --test --test-name-pattern=\"Local Resonance|Without Web Audio|actual PCM silence\" tests/refinement.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright": "1.65.2",
+    "pngjs": "7.0.0"
   }
 }

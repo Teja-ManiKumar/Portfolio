@@ -1,0 +1,111 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <title>Aerodynamics Lab | Teja ManiKumar</title>
+  <meta name="description" content="A local desktop workbench for aircraft geometry, airflow analysis, and simulated flight.">
+  <link rel="canonical" href="https://teja-manikumar.github.io/Portfolio/projects/aerodynamics-lab.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Aerodynamics Lab | Teja ManiKumar">
+  <meta property="og:description" content="A local desktop workbench for aircraft geometry, airflow analysis, and simulated flight.">
+  <meta property="og:url" content="https://teja-manikumar.github.io/Portfolio/projects/aerodynamics-lab.html">
+  <meta property="og:image" content="https://teja-manikumar.github.io/Portfolio/media/projects/aero-native-trainer.webp">
+  <meta property="og:image:alt" content="Aerodynamics Lab native CAD viewport with a fixed-wing trainer aircraft">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../media/orbit.png" type="image/png">
+  <link rel="stylesheet" href="../styles/portfolio.css">
+  <link rel="stylesheet" href="../styles/editorial.css">
+  <script src="../js/site-config.js" defer></script>
+  <script src="../js/soundtrack.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container nav-bar" aria-label="Main navigation">
+      <a class="wordmark" href="../index.html"><span class="orbit-mark" aria-hidden="true"></span>Teja ManiKumar</a>
+      <a class="text-link" href="../index.html#work">All selected work</a>
+    </nav>
+  </header>
+  <main class="container case-page" id="main" tabindex="-1">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div>
+        <div class="exhibit-meta"><span class="project-emblem aero-emblem"><img src="../media/projects/aerodynamics-lab.webp" alt="Aerodynamics Lab aircraft emblem" width="560" height="560"></span><p class="eyebrow">C++20 / OpenGL</p></div>
+        <h1 id="case-title">Aerodynamics Lab</h1>
+        <p class="lede">A local desktop workbench for aircraft geometry, airflow analysis, and simulated flight.</p>
+        <a class="btn btn-primary" href="https://github.com/Teja-ManiKumar/aerodynamics-lab">View source on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="exhibit-media">
+        <a href="../media/projects/aero-native-trainer.webp">
+          <img src="../media/projects/aero-native-trainer.webp" alt="Aerodynamics Lab native CAD viewport showing a fixed-wing trainer aircraft beside its feature tree" width="1530" height="934" decoding="async">
+        </a>
+        <figcaption>Native Windows workbench · Fixed-wing trainer preset</figcaption>
+      </figure>
+    </section>
+    <section class="case-motivation"><h2>Why I’m building it</h2><p>Leonardo da Vinci’s combination of engineering and imagination makes me want the freedom to design flying machines of many forms. Aerodynamics Lab gives me a place to explore wing geometry and conventional designs. I want to extend that exploration to more unconventional morphing wings and ornithopters.</p></section>
+    <div class="case-body">
+      <div>
+        <section aria-labelledby="intent-title">
+          <h2 id="intent-title">What I wanted to explore</h2>
+          <p>I wanted a way to examine the effect of changes in geometry and test conditions before building a physical model.</p>
+        </section>
+        <section aria-labelledby="design-title">
+          <h2 id="design-title">How it’s built</h2>
+          <p>A native OpenGL interface puts design and visualization around a C++20 engineering kernel. The documented workflow carries geometry and run conditions into modeling and simulation, with separate verification artifacts for specific comparisons.</p>
+          <ol class="system-flow" aria-label="System flow" role="list">
+            <li>Geometry and conditions</li>
+            <li>Engineering kernel</li>
+            <li>Visualization</li>
+            <li>Verification artifacts</li>
+          </ol>
+        </section>
+        <section aria-labelledby="challenge-title">
+          <h2 id="challenge-title">Technical challenge</h2>
+          <p>A useful comparison needs matching geometry, units, and conditions. Agreement on one controlled reference case leaves open questions about behavior under different conditions or in an installed configuration.</p>
+        </section>
+      </div>
+      <section aria-labelledby="result-title">
+        <h2 id="result-title">Evidence and limits</h2>
+        <p>In the project’s UIUC shaft-power figure, predicted and measured power both climb with RPM, and the prediction runs increasingly high toward the right-hand side. The source ledger leaves wider qualification gates open. The portfolio wing demonstration uses an ideal thin-airfoil model and runs independently of the desktop workbench.</p>
+        <ul>
+          <li><a href="https://github.com/Teja-ManiKumar/aerodynamics-lab/blob/63528f64229de71654313ff20c19726332d004a5/docs/user_manual.md">User manual</a></li>
+          <li><a href="https://github.com/Teja-ManiKumar/aerodynamics-lab/blob/63528f64229de71654313ff20c19726332d004a5/docs/ACCEPTANCE_LEDGER.md">Verification and open issues</a></li>
+          <li><a href="https://github.com/Teja-ManiKumar/aerodynamics-lab/blob/63528f64229de71654313ff20c19726332d004a5/docs/audit/phase5_blind_uiuc.png">Original UIUC comparison figure</a></li>
+          <li><a href="../demos/playground.html#wing">Explore the wing model</a></li>
+        </ul>
+      </section>
+    </div>
+    <section id="verification" class="case-recording" aria-labelledby="verification-plot-title">
+      <h2 id="verification-plot-title">Wind-tunnel comparison</h2>
+      <figure class="exhibit-media">
+        <a href="../media/projects/aero-uiuc-original.png" aria-label="Open the original full-resolution UIUC comparison">
+          <img src="../media/projects/aero-uiuc.webp" alt="Shaft power against RPM. Predicted power rises increasingly above the measured values at higher speeds." width="910" height="585" loading="lazy" decoding="async">
+        </a>
+        <figcaption>Upstream verification plot for an APC SF 10×5 propeller using UIUC wind-tunnel data. Open the figure for the original PNG. The comparison applies to the conditions shown.</figcaption>
+      </figure>
+    </section>
+  <article class="code-article case-source" id="code-aero">
+          <div class="code-story">
+            <p class="eyebrow">Aerodynamics Lab</p>
+            <h3>Vortex-lattice influence matrix</h3>
+            <p>Each entry is the velocity induced by one horseshoe vortex, dotted with the normal of the affected panel. Those coefficients feed the wing circulation solve. This is an inviscid lifting-surface approximation within the native workbench.</p>
+            <div class="evidence-links"><a href="https://github.com/Teja-ManiKumar/aerodynamics-lab/blob/63528f64229de71654313ff20c19726332d004a5/docs/ACCEPTANCE_LEDGER.md">Public acceptance ledger</a><a href="#verification">UIUC comparison and scope</a></div>
+          </div>
+          <details class="code-excerpt">
+            <summary>View C++ excerpt</summary>
+            <pre tabindex="0" aria-label="C++ source excerpt"><code>    <span class="syntax-keyword">std::vector&lt;double&gt;</span> A_base(n_panels * n_panels, 0.0);
+    <span class="syntax-keyword">for</span> (int i = 0; i &lt; n_panels; ++i) {
+        <span class="syntax-keyword">for</span> (int j = 0; j &lt; n_panels; ++j) {
+            <span class="syntax-keyword">const</span> auto vel = horseshoe_vel(panels[i].cp, panels[j].va, panels[j].vb, 25.0 * b);
+            A_base[i * n_panels + j] = dot3(vel, panels[i].nhat);
+        }
+    }</code></pre>
+            <p><a href="https://github.com/Teja-ManiKumar/aerodynamics-lab/blob/63528f64229de71654313ff20c19726332d004a5/packages/engineering-core/src/live_aero_vlm_cad.cpp#L211-L217">packages/engineering-core/src/live_aero_vlm_cad.cpp</a></p>
+            <p class="license-caption"><a href="https://github.com/Teja-ManiKumar/aerodynamics-lab/blob/63528f64229de71654313ff20c19726332d004a5/LICENSE">Elastic License 2.0 · Teja-ManiKumar</a> <code>63528f6</code> · lines 211–217</p>
+          </details>
+        </article>
+  </main>
+</body>
+</html>

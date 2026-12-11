@@ -1,5 +1,6 @@
 (() => {
   const terminal = document.getElementById('terminal');
+  const disclosure = terminal.closest('details');
   const instrument = terminal.querySelector('.instrument');
   const stage = terminal.querySelector('.model-stage');
   const art = terminal.querySelector('.model-art');
@@ -111,10 +112,8 @@
   };
   let active = 'aero';
   let angle = models.aero.start;
-  let playing = !reducedMotion.matches;
+  let playing = true;
   let visible = false;
-  let frame = 0;
-  let lastDraw = 0;
 
   function draw() {
     const model = models[active];
@@ -183,20 +182,15 @@
     return 'rgb(' + value + ',' + value + ',' + value + ')';
   }
 
-  function tick(now) {
-    if (now - lastDraw >= 1000 / 12) {
-      if (lastDraw) angle += Math.min(now - lastDraw, 150) * .00019;
-      lastDraw = now;
-      draw();
-    }
-    frame = requestAnimationFrame(tick);
-  }
+  const job = portfolioMotion.register('Terminal', 12, elapsed => {
+    angle += elapsed * .19;
+    draw();
+  });
 
   function syncMotion() {
-    cancelAnimationFrame(frame);
-    lastDraw = 0;
-    motionButton.textContent = playing ? 'Pause rotation' : 'Resume rotation';
-    if (playing && visible && !document.hidden) frame = requestAnimationFrame(tick);
+    const rotating = playing && portfolioMotion.enabled;
+    motionButton.textContent = rotating ? 'Pause rotation' : 'Resume rotation';
+    job.set(rotating && visible && disclosure.open);
   }
 
   function selectModel(id) {
@@ -216,8 +210,8 @@
     link.href = source.href;
     link.textContent = source.hostname === 'play.google.com' ? 'View on Google Play' : 'Open repository';
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.feature === id));
-    draw();
-    if (changed && playing && !reducedMotion.matches) {
+    if (visible) draw();
+    if (changed && playing && portfolioMotion.enabled && !reducedMotion.matches) {
       for (const reveal of art.getAnimations()) reveal.cancel();
       art.animate([{clipPath: 'inset(0 100% 0 0)'}, {clipPath: 'inset(0 0 0 0)'}],
         {duration: 320, easing: 'ease-out'});
@@ -226,11 +220,16 @@
   }
 
   for (const button of buttons) button.addEventListener('click', () => selectModel(button.dataset.feature));
-  motionButton.addEventListener('click', () => { playing = !playing; syncMotion(); });
-  reducedMotion.addEventListener('change', () => { playing = !reducedMotion.matches; syncMotion(); });
-  document.addEventListener('visibilitychange', syncMotion);
+  motionButton.addEventListener('click', () => {
+    playing = !playing || !portfolioMotion.enabled;
+    if (playing && !portfolioMotion.enabled) portfolioMotion.setVisuals(true);
+    syncMotion();
+  });
+  document.addEventListener('portfolio:motion', syncMotion);
+  disclosure.addEventListener('toggle', syncMotion);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
+    if (visible) draw();
     syncMotion();
   }).observe(stage);
 
@@ -258,16 +257,34 @@
     rotateTo(angle + step);
   });
 
-  const help = 'ls lists the featured projects. Try view aero, view meg, or view notes to change the model. Use find followed by a word to search the project index.';
+  const help = 'ls — list models\nview meg — choose a model (meg, aero, or notes)\nfind offline — search the archive\nsource — focus the selected project link\nclear — clear this output';
+  const extendedHelp = 'projects · open meg/aero/notes · about · resume · history · theme · pause';
+  const history = [];
+  let historyIndex = 0;
+  let draft = '';
+  command.addEventListener('keydown', event => {
+    if (!history.length || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+    event.preventDefault();
+    if (historyIndex === history.length) draft = command.value;
+    const delta = event.key === 'ArrowUp' ? -1 : 1;
+    historyIndex = Math.max(0, Math.min(history.length, historyIndex + delta));
+    command.value = history[historyIndex] ?? draft;
+  });
   document.getElementById('command-line').addEventListener('submit', event => {
     event.preventDefault();
     const [verb, ...words] = command.value.trim().toLowerCase().split(/\s+/);
     const argument = words.join(' ');
     if (!verb) return;
+    if (history.at(-1) !== command.value.trim()) {
+      history.push(command.value.trim());
+      if (history.length > 30) history.shift();
+    }
+    historyIndex = history.length;
+    draft = '';
     let reply;
     switch (verb) {
       case 'help':
-        reply = help;
+        reply = help + '\n' + extendedHelp;
         break;
       case 'ls':
         reply = buttons.map(button => button.dataset.feature + '  ·  ' + button.textContent).join('\n');
@@ -280,6 +297,53 @@
         } else reply = 'Choose a model with view aero, view meg, or view notes.';
         break;
       }
+      case 'projects':
+        document.getElementById('work').scrollIntoView();
+        reply = 'Project showcases and archive.';
+        break;
+      case 'open': {
+        const choice = buttons.find(button => button.dataset.feature === argument);
+        if (choice) {
+          selectModel(choice.dataset.feature);
+          const card = document.getElementById('project-' + choice.dataset.feature);
+          const link = card.querySelector('a[href^="projects/"]') || card.querySelector('.source-link');
+          location.assign(link.href);
+          return;
+        }
+        reply = 'Try open meg, open aero, or open notes.';
+        break;
+      }
+      case 'about':
+      case 'resume': {
+        const id = verb === 'about' ? 'highlights' : 'btn-download-resume';
+        const target = document.getElementById(id);
+        target.scrollIntoView();
+        if (verb === 'about') target.tabIndex = -1;
+        target.focus({preventScroll:true});
+        reply = verb === 'about' ? 'Everything is connected.' : 'Résumé link focused.';
+        break;
+      }
+      case 'history':
+        reply = history.join('\n');
+        break;
+      case 'theme': {
+        const softened = document.body.classList.toggle('terminal-soft');
+        reply = softened ? 'Soft terminal contrast.' : 'Standard terminal contrast.';
+        break;
+      }
+      case 'pause':
+        portfolioMotion.setVisuals(!portfolioMotion.enabled);
+        reply = portfolioMotion.enabled ? 'Resumed visual motion.' : 'Paused visual motion.';
+        break;
+      case 'source':
+        document.getElementById('feature-source').focus();
+        reply = 'Source link focused for ' + document.getElementById('feature-title').textContent + '.';
+        break;
+      case 'clear':
+        command.value = '';
+        result.textContent = '';
+        result.hidden = true;
+        return;
       case 'find':
         if (argument) {
           document.dispatchEvent(new CustomEvent('portfolio:search', {detail: argument}));
@@ -295,6 +359,7 @@
   });
 
   terminal.hidden = false;
-  selectModel(active);
+  const requested = new URLSearchParams(location.search).get('model');
+  selectModel(Object.hasOwn(models, requested) ? requested : active);
   document.documentElement.classList.add('terminal-ready');
 })();

@@ -1,0 +1,111 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <title>Electrophysics Lab | Teja ManiKumar</title>
+  <meta name="description" content="A workbench for exploring electronics, computing, and simulated circuit behavior.">
+  <link rel="canonical" href="https://teja-manikumar.github.io/Portfolio/projects/electrophysics-lab.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Electrophysics Lab | Teja ManiKumar">
+  <meta property="og:description" content="A workbench for exploring electronics, computing, and simulated circuit behavior.">
+  <meta property="og:url" content="https://teja-manikumar.github.io/Portfolio/projects/electrophysics-lab.html">
+  <meta property="og:image" content="https://teja-manikumar.github.io/Portfolio/media/projects/electro-board.webp">
+  <meta property="og:image:alt" content="Electrophysics Lab with a 3D breadboard, component palette, and active WebAssembly kernel indicator">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../media/orbit.png" type="image/png">
+  <link rel="stylesheet" href="../styles/portfolio.css">
+  <link rel="stylesheet" href="../styles/editorial.css">
+  <script src="../js/site-config.js" defer></script>
+  <script src="../js/soundtrack.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container nav-bar" aria-label="Main navigation">
+      <a class="wordmark" href="../index.html"><span class="orbit-mark" aria-hidden="true"></span>Teja ManiKumar</a>
+      <a class="text-link" href="../index.html#work">All selected work</a>
+    </nav>
+  </header>
+  <main class="container case-page" id="main" tabindex="-1">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div>
+        <div class="exhibit-meta"><p class="eyebrow">Rust / WebAssembly</p></div>
+        <h1 id="case-title">Electrophysics Lab</h1>
+        <p class="lede">A workbench for exploring electronics, computing, and simulated circuit behavior.</p>
+        <a class="btn btn-primary" href="https://github.com/Teja-ManiKumar/electrophysics-lab">View source on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="exhibit-media">
+        <a href="../media/projects/electro-board.webp">
+          <img src="../media/projects/electro-board.webp" alt="Electrophysics Lab with a 3D breadboard, component palette, and active WebAssembly kernel indicator" width="1440" height="900" decoding="async">
+        </a>
+        <figcaption>Browser build · Board Lab running the project’s WebAssembly kernel</figcaption>
+      </figure>
+    </section>
+    <section class="case-motivation"><h2>Why I’m building it</h2><p>Nikola Tesla’s ideas about electricity and energy inspire me to build an environment where I can explore electronics, invent logic systems and design chips. Custom architectures and new approaches to computing, including quantum computing, are directions I want to investigate.</p></section>
+    <div class="case-body">
+      <div>
+        <section aria-labelledby="intent-title">
+          <h2 id="intent-title">What I wanted to explore</h2>
+          <p>I wanted to see how a circuit’s structure and behavior relate across its breadboard, schematic, and PCB views.</p>
+        </section>
+        <section aria-labelledby="design-title">
+          <h2 id="design-title">How it’s built</h2>
+          <p>A Rust kernel exposes numerical operations to the browser through WebAssembly. The board workspace feeds a netlist into the simulation and surfaces the resulting voltage and current values in the interface. A separate logic workspace displays gates and truth tables.</p>
+          <ol class="system-flow" aria-label="System flow" role="list">
+            <li>Board or schematic</li>
+            <li>Netlist</li>
+            <li>Rust/WASM kernel</li>
+            <li>Circuit results</li>
+          </ol>
+        </section>
+        <section aria-labelledby="challenge-title">
+          <h2 id="challenge-title">Technical challenge</h2>
+          <p>The interface has to preserve the correspondence between the placed components and the netlist being analyzed. Numerical output also needs a well-defined model boundary so a software result does not imply validation against hardware.</p>
+        </section>
+      </div>
+      <section aria-labelledby="result-title">
+        <h2 id="result-title">Evidence and limits</h2>
+        <p>For this portfolio, the pinned source was built locally to WebAssembly. The upstream SPICE test passed its operating-point, DC sweep, and AC checks. The recording shows the live board and logic workspaces. These checks cover the software model. Physical validation requires measurements from hardware.</p>
+        <ul>
+          <li><a href="https://github.com/Teja-ManiKumar/electrophysics-lab/releases">Desktop releases</a></li>
+          <li><a href="https://github.com/Teja-ManiKumar/electrophysics-lab/blob/449cd00582bb69ed0e8db77168444d7d8bc436e4/docs/VERIFICATION_STATUS.md">Verification notes</a></li>
+          <li><a href="https://github.com/Teja-ManiKumar/electrophysics-lab/blob/449cd00582bb69ed0e8db77168444d7d8bc436e4/tests/v9-t3-spice-wasm.test.mjs">WASM test source</a></li>
+          <li><a href="../demos/playground.html#rc">Explore the charging circuit</a></li>
+        </ul>
+      </section>
+    </div>
+    <section id="verification" class="case-recording" aria-labelledby="recording-title">
+      <h2 id="recording-title">Board and logic workspaces</h2>
+      <video controls playsinline preload="none" poster="../media/projects/electro-board.webp" width="960" height="600" aria-label="Silent recording of the Electrophysics Lab browser build" aria-describedby="recording-summary">
+        <source src="../media/projects/electro-board-to-logic.mp4" type="video/mp4">
+      </video>
+      <p class="proof-caption" id="recording-summary">The silent recording begins in Board Lab with a three-part breadboard. It then switches to Logic &amp; ICs, where a 3D chip and its quaternary truth table appear. Both views report a running WASM kernel.</p>
+      <p><a class="text-link" href="../media/projects/electro-logic.webp">Open the Logic &amp; ICs screenshot</a></p>
+    </section>
+  <article class="code-article case-source" id="code-electro">
+          <div class="code-story">
+            <p class="eyebrow">Electrophysics Lab</p>
+            <h3>Current stamping into node residuals</h3>
+            <p>This helper adds current to the source-node residual and subtracts it at the destination node. Ground has no independent residual. The transient solver combines these contributions with other device equations. This excerpt is a current stamp.</p>
+            <div class="evidence-links"><a href="https://github.com/Teja-ManiKumar/electrophysics-lab/releases/tag/v10.1.0">Release v10.1.0</a><a href="#verification">WASM verification and demonstration</a></div>
+          </div>
+          <details class="code-excerpt">
+            <summary>View Rust excerpt</summary>
+            <pre tabindex="0" aria-label="Rust source excerpt"><code><span class="syntax-keyword">fn</span> stamp_kcl(out: &amp;mut [f64], from: usize, to: usize, current: f64) {
+    <span class="syntax-keyword">if</span> from != 0 {
+        out[from - 1] += current;
+    }
+    <span class="syntax-keyword">if</span> to != 0 {
+        out[to - 1] -= current;
+    }
+}</code></pre>
+            <p><a href="https://github.com/Teja-ManiKumar/electrophysics-lab/blob/449cd00582bb69ed0e8db77168444d7d8bc436e4/crates/ep-kernel/ep-circuit/src/transient.rs#L1030-L1037">crates/ep-kernel/ep-circuit/src/transient.rs</a></p>
+            <p class="license-caption"><a href="https://github.com/Teja-ManiKumar/electrophysics-lab/blob/449cd00582bb69ed0e8db77168444d7d8bc436e4/LICENSE">MIT · Invention Lab contributors</a> <code>449cd00</code> · lines 1030–1037</p>
+          </details>
+        </article>
+  </main>
+</body>
+</html>

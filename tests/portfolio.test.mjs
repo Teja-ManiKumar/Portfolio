@@ -1,37 +1,86 @@
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createHash} from 'node:crypto';
-import {readFileSync} from 'node:fs';
-const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-const css=html.match(/<style>([\s\S]*?)<\/style>/)?.[1];
-const sha=s=>createHash('sha256').update(s).digest('hex');
-test('Original CSS is preserved byte-for-byte',()=>{
- assert.equal(sha(css),'479ad17cafd0a8ba6952e22b24472b4e8e3365415d719e9e53577c8e2060c005');
- for(const v of ['--accent-neon: #00f2ff','--accent-purple: #bd93f9','--accent-sun: #ffcc00','--accent-nebula: #ff79c6',"url('media/another space img.jpg')"])assert.ok(css.includes(v),v);
+import {readFileSync, statSync} from 'node:fs';
+
+const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const homepage = read('index.html');
+const pages = ['index.html', 'demos/solar-system.html', 'demos/playground.html', 'projects/meg.html',
+  'projects/aerodynamics-lab.html', 'projects/electrophysics-lab.html'];
+const publicBase = 'https://teja-manikumar.github.io/Portfolio/';
+const filesBase = new URL('../', import.meta.url);
+
+test('Identity and updated résumé appear on the homepage', () => {
+  assert.match(homepage, /<title>Teja ManiKumar/);
+  assert.doesNotMatch(homepage, /github\.com\/TejaAlla|your-email@example\.com|Teja Alla/);
+  const resume = 'media/teja-resume.pdf';
+  assert.equal(homepage.split(resume).length - 1, 4);
+  assert.match(homepage, /<span id="contact-phone">xxxxxxxxxx<\/span>/);
+  assert.doesNotMatch(homepage, /href="tel:|data-copy="contact-phone"/);
 });
-test('Original cosmic structure and animations',()=>{
- for(const id of ['id="particles-canvas"','id="hero-cosmos"','class="hero-graphic-card"','class="stats-bar"','class="highlight-grid"','class="education-section"','class="project-card"'])assert.ok(html.includes(id),id);
- assert.match(html,/class HeroPlanet/);assert.match(html,/function animateHeroCosmos/);
+
+test('The catalog retains all thirteen upstream destinations', () => {
+  const cards = [...homepage.matchAll(/<article class="project-card"[^>]+>[\s\S]+?<\/article>/g)];
+  assert.equal(cards.length, 13);
+  const destinations = cards.map(([card]) => card.match(/class="source-link" href="([^"]+)"/)[1]);
+  const android = ['com.ffsensiai.app', 'com.aimforge.aimforge_ai', 'com.god88.snapnotes', 'com.god88.tap_slice', 'com.god88.numbernest'];
+  const repos = ['Teja-ManiKumar/MEG', 'Teja-ManiKumar/aerodynamics-lab', 'Teja-ManiKumar/electrophysics-lab',
+    'Teja-ManiKumar/where-is-my-bus', 'Teja-ManiKumar/universal-decoder', 'saikumar1982/CrowdSync', 'saikumar1982/store', 'saikumar1982/Level-Up'];
+  assert.deepEqual(destinations.sort(), [
+    ...android.map(id => 'https://play.google.com/store/apps/details?id=' + id),
+    ...repos.map(name => 'https://github.com/' + name)
+  ].sort());
 });
-test('Identity corrected, no unrelated source links',()=>{
- assert.match(html,/<title>Teja ManiKumar/);
- assert.doesNotMatch(html,/github\.com\/TejaAlla|your-email@example\.com|linkedin\.com\/in\/teja-alla-dev|Teja Alla/);
+
+test('Every local link, asset, and fragment resolves under the repository subpath', () => {
+  for (const path of pages) {
+    const html = read(path);
+    const source = new URL(path, publicBase);
+    const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(new Set(ids).size, ids.length, path + ' has duplicate IDs');
+    const references = [...html.matchAll(/\b(?:href|src|poster|data-track|data-screenshot)="([^"]+)"/g)].map(match => match[1]);
+    for (const [, candidates] of html.matchAll(/\bsrcset="([^"]+)"/g)) {
+      references.push(...candidates.split(',').map(candidate => candidate.trim().split(' ')[0]));
+    }
+    for (const reference of references) {
+      if (/^(https?:|mailto:|tel:)/.test(reference)) continue;
+      const target = new URL(reference, source);
+      assert.ok(target.href.startsWith(publicBase), reference + ' escaped the repository subpath');
+      const targetPath = target.pathname.slice(new URL(publicBase).pathname.length) || 'index.html';
+      assert.ok(statSync(new URL(targetPath, filesBase)).isFile(), targetPath);
+      if (target.hash) assert.ok(read(targetPath).includes('id="' + target.hash.slice(1) + '"'), reference);
+    }
+  }
 });
-test('Five direct Google Play releases',()=>{
- for(const id of ['com.ffsensiai.app','com.aimforge.aimforge_ai','com.god88.snapnotes','com.god88.tap_slice','com.god88.numbernest'])assert.ok(html.includes('https://play.google.com/store/apps/details?id='+id),id);
+
+test('Canonical URLs, sitemap, and a social preview cover the public pages', () => {
+  const sitemap = read('sitemap.xml');
+  for (const path of pages) {
+    const canonical = publicBase + (path === 'index.html' ? '' : path);
+    assert.ok(read(path).includes('rel="canonical" href="' + canonical + '"'), path);
+    assert.ok(sitemap.includes('<loc>' + canonical + '</loc>'), path);
+  }
+  assert.match(homepage, /property="og:image" content="https:\/\/[^"]+\/media\/social-preview.jpg"/);
+  assert.ok(statSync(new URL('media/social-preview.jpg', filesBase)).size > 1000);
 });
-test('Project links use the current primary account and the original archive account',()=>{
- for(const r of ['Teja-ManiKumar/MEG','Teja-ManiKumar/aerodynamics-lab','Teja-ManiKumar/electrophysics-lab','Teja-ManiKumar/where-is-my-bus','Teja-ManiKumar/universal-decoder','saikumar1982/CrowdSync','saikumar1982/store','saikumar1982/Level-Up'])assert.ok(html.includes('https://github.com/'+r),r);
- for(const file of ['index.html','resume.txt','instagram_bio.txt','README.md']) {
-   const text = readFileSync(new URL('../'+file, import.meta.url),'utf8');
-   assert.ok(text.includes('https://github.com/Teja-ManiKumar'), file);
-   assert.doesNotMatch(text, /github\.com\/god88844-hub\b/i, file);
- }
+
+test('Critical first-render assets stay below 245 KiB uncompressed', () => {
+  const files = ['index.html', 'styles/portfolio.css', 'styles/editorial.css', 'js/portfolio.js',
+    'js/solar.js', 'js/orbits.js', 'js/sky.js', 'js/motion.js', 'js/visual-math.js',
+    'js/atmosphere.js', 'js/waves.js', 'js/site-config.js', 'js/contact.js', 'js/gallery.js', 'js/soundtrack.js',
+    'media/solar-still.webp', 'media/fonts/inter.woff2',
+    'media/fonts/InstrumentSerif-Regular.woff2', 'media/orbit.png'];
+  const bytes = files.reduce((total, path) => total + statSync(new URL(path, filesBase)).size, 0);
+  assert.ok(bytes <= 245 * 1024, bytes + ' bytes');
 });
-test('Thirteen discoverable projects and playable paths',()=>{
- assert.equal((html.match(/class="project-card"/g)||[]).length,13);
- for(const s of ['id="project-search"','data-filter="games"','id="project-dialog"','id="tap-start"','id="tap-target"','href="demos/solar-system.html"'])assert.ok(html.includes(s),s);
- assert.ok(html.includes('id="cosmic-audio"'));
- assert.ok(html.includes('media/audio khaleja.mp3'));
- assert.ok(!html.includes('hero-cosmos-3d') && !html.includes('js/cosmic-three.mjs'));
+test('Each flagship displays a pinned source excerpt and repository provenance', () => {
+  for(const [id,prefix] of [['meg','MEG'],['aero','aerodynamics-lab'],['electro','electrophysics-lab']]) {
+    const page = read('projects/' + prefix.toLowerCase() + '.html');
+    const excerpt = page.split('id="code-' + id + '"')[1].split('</article>')[0];
+    assert.match(excerpt, /<pre tabindex="0"/);
+    const links=[...excerpt.matchAll(/href="([^"]+)"/g)].map(match=>match[1]);
+    assert.ok(links.some(url=>url.startsWith('https://github.com/Teja-ManiKumar/'+prefix+'/blob/') && /\/blob\/[a-f0-9]{40}\/.+#L\d+-L\d+$/.test(url)));
+    assert.ok(links.some(url=>/\/blob\/[a-f0-9]{40}\/LICENSE$/.test(url)));
+  }
+  assert.match(homepage,/Git Wrapped 2026 · third-party recap/);
 });
